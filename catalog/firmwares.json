@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/aroum/fm1-custom-fw",
- "generated": "2026-11-14 05:05",
+ "generated": "2026-11-15 05:07",
  "firmwares": [
   {
    "name": "FM-1 original firmware",
@@ -255,13 +255,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+22156c96.fwsc",
+   "pkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+da5238eb.fwsc",
    "pkgVersion": "1.1.5-rb",
    "license": "GPL-3.0",
    "added": "2026-10-12",
    "clock": 102,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+22156c96.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+da5238eb.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "fm1-chord",
@@ -1315,12 +1316,13 @@
    "url": "https://raw.githubusercontent.com/dmajka/elixir/gh-pages/try/elixir.wasm",
    "abi": "web",
    "size": 999572,
-   "pkg": "https://thefirmwarehub.com/fw/elixir-1.3.1.fwsc",
+   "pkg": "https://thefirmwarehub.com/fw/elixir-1.4.fwsc",
    "added": "2026-11-05",
-   "pkgVersion": "1.3.1",
+   "pkgVersion": "1.4",
    "clock": 52,
    "midiCh": 639,
-   "calibPkg": "https://thefirmwarehub.com/fw/elixir-1.3.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/elixir-1.4.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "PALEOTONE",
@@ -2418,13 +2420,14 @@
    "url": "https://raw.githubusercontent.com/patttf/fm-106/main/emu/fm106.wasm",
    "abi": "web",
    "size": 203719,
-   "pkg": "https://thefirmwarehub.com/fw/fm106-1.0.fwsc",
-   "pkgVersion": "1.0",
+   "pkg": "https://thefirmwarehub.com/fw/fm106-1.02+f3a1229b.fwsc",
+   "pkgVersion": "1.02",
    "license": "GPL-3.0",
    "added": "2026-10-13",
-   "clock": 102,
+   "clock": 90,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/fm106-1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fm106-1.02+f3a1229b.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "ETCH",
@@ -2635,13 +2638,14 @@
    "url": "https://raw.githubusercontent.com/RustyPawz/fm1-HYP1/gh-pages/emu/amb.wasm",
    "abi": "web",
    "size": 88402,
-   "pkg": "https://thefirmwarehub.com/fw/hyp1-1.5.62.fwsc",
-   "pkgVersion": "1.5.62",
+   "pkg": "https://thefirmwarehub.com/fw/hyp1-1.5.65.fwsc",
+   "pkgVersion": "1.5.65",
    "license": "GPL-3.0",
    "added": "2026-10-15",
-   "clock": 115,
+   "clock": 102,
    "midiCh": 65534,
-   "calibPkg": "https://thefirmwarehub.com/fw/hyp1-1.5.62.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/hyp1-1.5.65.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "Tonitor",
@@ -2826,13 +2830,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/sidou-1.9.0.fwsc",
-   "pkgVersion": "1.9.0",
+   "pkg": "https://thefirmwarehub.com/fw/sidou-1.10.0.fwsc",
+   "pkgVersion": "1.10.0",
    "license": "GPL-3.0",
    "added": "2026-10-23",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/sidou-1.9.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/sidou-1.10.0.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "TripDeck",
@@ -3022,14 +3027,14 @@
    "url": "https://raw.githubusercontent.com/charlesvestal/fm1-loom/gh-pages/emu/app.wasm",
    "abi": "web",
    "size": 1116987,
-   "pkg": "https://thefirmwarehub.com/fw/loom-0.15.1.fwsc",
-   "pkgVersion": "0.15.1",
+   "pkg": "https://thefirmwarehub.com/fw/loom-0.16.2.fwsc",
+   "pkgVersion": "0.16.2",
    "license": "MPL-2.0",
    "added": "2026-10-22",
    "clock": 52,
    "midiCh": 254,
-   "calibPkg": "https://thefirmwarehub.com/fw/loom-0.15.1.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/loom-0.16.2.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "Hersen MPC (庄赫森)",
@@ -3749,14 +3754,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/fizz-0.12.0-beta.17.fwsc",
-   "pkgVersion": "0.12.0-beta.17",
+   "pkg": "https://thefirmwarehub.com/fw/fizz-0.12.0.fwsc",
+   "pkgVersion": "0.12.0",
    "license": "MPL-2.0",
    "added": "2026-10-25",
    "clock": 52,
    "midiCh": 16511,
-   "calibPkg": "https://thefirmwarehub.com/fw/fizz-0.12.0-beta.17.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/fizz-0.12.0.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "S1Vave",
@@ -3909,13 +3914,13 @@
    "url": "https://raw.githubusercontent.com/Philip-Bos/echofield-fm1/main/companion/emulator/app.wasm",
    "abi": "web",
    "size": 428145,
-   "pkg": "https://thefirmwarehub.com/fw/echofield-0.2.12.fwsc",
+   "pkg": "https://thefirmwarehub.com/fw/echofield-0.2.13.fwsc",
    "added": "2026-11-09",
-   "pkgVersion": "0.2.12",
+   "pkgVersion": "0.2.13",
    "clock": 77,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/echofield-0.2.12.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/echofield-0.2.13.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "CHOPPAH",
@@ -3931,14 +3936,14 @@
    "abi": "web",
    "size": 645939,
    "verified": "exports (site), start-up checked by FM-9 at install",
-   "pkg": "https://thefirmwarehub.com/fw/choppah-1.3.2.fwsc",
-   "pkgVersion": "1.3.2",
+   "pkg": "https://thefirmwarehub.com/fw/choppah-1.4.1.fwsc",
+   "pkgVersion": "1.4.1",
    "license": "MPL-2.0",
    "added": "2026-11-04",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/choppah-1.3.2.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/choppah-1.4.1.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "Amenity",
@@ -3953,13 +3958,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/amenity-2.0.0.fwsc",
-   "pkgVersion": "2.0.0",
+   "pkg": "https://thefirmwarehub.com/fw/amenity-2.1.0.fwsc",
+   "pkgVersion": "2.1.0",
    "license": "GPL-3.0 + SDK exception",
    "added": "2026-11-01",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/amenity-2.0.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/amenity-2.1.0.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "Miku-FM",
@@ -4421,14 +4427,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/matryoshka-1.14.0.fwsc",
-   "pkgVersion": "1.14.0",
+   "pkg": "https://thefirmwarehub.com/fw/matryoshka-1.15.0.fwsc",
+   "pkgVersion": "1.15.0",
    "license": "GPL-3.0",
    "added": "2026-10-26",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/matryoshka-1.14.0.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/matryoshka-1.15.0.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "FORGE ONE & Forge Phoenix",
@@ -4873,15 +4879,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/arctic-2.0.fwsc",
-   "pkgVersion": "2.0",
+   "pkg": "https://thefirmwarehub.com/fw/arctic-2.1.fwsc",
+   "pkgVersion": "2.1",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-10-26",
-   "updated": "2026-11-12",
-   "clock": 115,
+   "updated": "2026-11-15",
+   "clock": 102,
    "midiCh": 65534,
-   "calibPkg": "https://thefirmwarehub.com/fw/arctic-2.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/arctic-2.1.fwsc"
   },
   {
    "name": "Arcturus S6",
@@ -4918,14 +4924,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/b3organ-0.3.fwsc",
-   "pkgVersion": "0.3",
+   "pkg": "https://thefirmwarehub.com/fw/b3organ-0.4.fwsc",
+   "pkgVersion": "0.4",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-11-05",
-   "clock": 152,
+   "clock": 115,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/b3organ-0.3.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/b3organ-0.4.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "BEETLE BLUE",
@@ -5073,14 +5080,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/dark1-1.0.6.fwsc",
-   "pkgVersion": "1.0.6",
+   "pkg": "https://thefirmwarehub.com/fw/dark1-1.0.7.fwsc",
+   "pkgVersion": "1.0.7",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-11-01",
-   "clock": 90,
+   "clock": 102,
    "midiCh": 65534,
-   "calibPkg": "https://thefirmwarehub.com/fw/dark1-1.0.6.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/dark1-1.0.7.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "Daurade",
@@ -5448,14 +5456,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/nachtfahrt-1.0.0.fwsc",
-   "pkgVersion": "1.0.0",
+   "pkg": "https://thefirmwarehub.com/fw/nachtfahrt-1.0.2.fwsc",
+   "pkgVersion": "1.0.2",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-10-29",
    "clock": 102,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/nachtfahrt-1.0.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/nachtfahrt-1.0.2.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "Nauclerus",
@@ -5492,15 +5501,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/penumbra-1.4.fwsc",
-   "pkgVersion": "1.4",
+   "pkg": "https://thefirmwarehub.com/fw/penumbra-1.5.fwsc",
+   "pkgVersion": "1.5",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-10-30",
-   "clock": 65,
-   "midiCh": 2,
-   "calibPkg": "https://thefirmwarehub.com/fw/penumbra-1.4.fwsc",
-   "updated": "2026-11-14"
+   "clock": 77,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/penumbra-1.5.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "PT/FM",
@@ -5923,14 +5932,14 @@
    "url": "",
    "abi": "",
    "size": 610080,
-   "pkg": "https://thefirmwarehub.com/fw/piterfly-1.1.0.fwsc",
-   "pkgVersion": "1.1.0",
+   "pkg": "https://thefirmwarehub.com/fw/piterfly-1.2.0.fwsc",
+   "pkgVersion": "1.2.0",
    "license": "GPL-3.0",
    "added": "2026-11-09",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/piterfly-1.1.0.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/piterfly-1.2.0.fwsc",
+   "updated": "2026-11-15"
   },
   {
    "name": "Sardine",
@@ -5987,11 +5996,11 @@
    "url": "",
    "abi": "",
    "size": 613178,
-   "pkg": "https://thefirmwarehub.com/fw/audiorouter-0.4.0.fwsc",
-   "pkgVersion": "0.4.0",
+   "pkg": "https://thefirmwarehub.com/fw/audiorouter-0.5.0.fwsc",
+   "pkgVersion": "0.5.0",
    "license": "MPL-2.0",
    "added": "2026-11-09",
-   "updated": "2026-11-12"
+   "updated": "2026-11-15"
   },
   {
    "name": "Drumlab",
@@ -6473,10 +6482,11 @@
    "url": "",
    "abi": "",
    "size": 613178,
-   "pkg": "https://thefirmwarehub.com/fw/dubbox-1.0.8.fwsc",
-   "pkgVersion": "1.0.8",
+   "pkg": "https://thefirmwarehub.com/fw/dubbox-1.0.9.fwsc",
+   "pkgVersion": "1.0.9",
    "license": "MPL-2.0",
-   "added": "2026-11-11"
+   "added": "2026-11-11",
+   "updated": "2026-11-15"
   },
   {
    "name": "DEEP FIELD",
@@ -6598,14 +6608,14 @@
    "url": "",
    "abi": "",
    "size": 614938,
-   "pkg": "https://thefirmwarehub.com/fw/paperlagoon-1.0.1.fwsc",
-   "pkgVersion": "1.0.1",
+   "pkg": "https://thefirmwarehub.com/fw/paperlagoon-1.1.fwsc",
+   "pkgVersion": "1.1",
    "license": "GPL-3.0",
    "added": "2026-11-13",
-   "updated": "2026-11-13",
+   "updated": "2026-11-15",
    "clock": 65,
    "midiCh": 32768,
-   "calibPkg": "https://thefirmwarehub.com/fw/paperlagoon-1.0.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/paperlagoon-1.1.fwsc"
   },
   {
    "name": "Tack",
@@ -6620,14 +6630,14 @@
    "url": "",
    "abi": "",
    "size": 611496,
-   "pkg": "https://thefirmwarehub.com/fw/tack-0.14.1.fwsc",
-   "pkgVersion": "0.14.1",
+   "pkg": "https://thefirmwarehub.com/fw/tack-0.15.0.fwsc",
+   "pkgVersion": "0.15.0",
    "license": "GPL-3.0",
    "added": "2026-11-13",
-   "updated": "2026-11-13",
+   "updated": "2026-11-15",
    "clock": 52,
    "midiCh": 255,
-   "calibPkg": "https://thefirmwarehub.com/fw/tack-0.14.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/tack-0.15.0.fwsc"
   },
   {
    "name": "Manifold",
@@ -6664,14 +6674,14 @@
    "url": "",
    "abi": "",
    "size": 621478,
-   "pkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.31.fwsc",
-   "pkgVersion": "0.9.31",
+   "pkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.46.fwsc",
+   "pkgVersion": "0.9.46",
    "license": "MPL-2.0",
    "added": "2026-11-13",
-   "updated": "2026-11-13",
+   "updated": "2026-11-15",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.31.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.46.fwsc"
   },
   {
    "name": "FM1 YOGA",
@@ -6862,14 +6872,14 @@
    "url": "",
    "abi": "",
    "size": 614938,
-   "pkg": "https://thefirmwarehub.com/fw/adrift-0.1.0.fwsc",
-   "pkgVersion": "0.1.0",
+   "pkg": "https://thefirmwarehub.com/fw/adrift-0.3.0.fwsc",
+   "pkgVersion": "0.3.0",
    "license": "MPL-2.0",
    "added": "2026-11-13",
-   "updated": "2026-11-13",
+   "updated": "2026-11-15",
    "clock": 52,
    "midiCh": 1,
-   "calibPkg": "https://thefirmwarehub.com/fw/adrift-0.1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/adrift-0.3.0.fwsc"
   },
   {
    "name": "AISLING FX-1",
@@ -6903,14 +6913,102 @@
    "url": "",
    "abi": "",
    "size": 613179,
-   "pkg": "https://thefirmwarehub.com/fw/drumtonic-0.2.2.fwsc",
-   "pkgVersion": "0.2.2",
+   "pkg": "https://thefirmwarehub.com/fw/drumtonic-0.2.4.fwsc",
+   "pkgVersion": "0.2.4",
    "license": "GPL-3.0",
    "added": "2026-11-13",
-   "updated": "2026-11-13",
+   "updated": "2026-11-15",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/drumtonic-0.2.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/drumtonic-0.2.4.fwsc"
+  },
+  {
+   "name": "ARP WAV 09",
+   "author": "Wav.09.02",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Minimalist, instinctive FirmWare: no menu, no sound presets, everything is played with the knobs. Six voices to play alone or chain together: ARP, WA…",
+   "repo": "wav0902/wav-fm1",
+   "page": "https://github.com/wav0902/wav-fm1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612224,
+   "pkg": "https://thefirmwarehub.com/fw/arpwav09-1.0.5.fwsc",
+   "pkgVersion": "1.0.5",
+   "license": "GPL-3.0",
+   "added": "2026-11-14",
+   "updated": "2026-11-14",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/arpwav09-1.0.5.fwsc"
+  },
+  {
+   "name": "Golf",
+   "author": "BARNIR",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A wavetable synthesizer: two oscillators that morph through 130 wavetables, with unison and warps, a ladder filter, a modulation matrix and effects.…",
+   "repo": "barnierg76/golf-fm1",
+   "page": "https://github.com/barnierg76/golf-fm1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616003,
+   "pkg": "https://thefirmwarehub.com/fw/golf-1.0.fwsc",
+   "pkgVersion": "1.0",
+   "license": "MPL-2.0",
+   "added": "2026-11-14",
+   "updated": "2026-11-14",
+   "clock": 152,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/golf-1.0.fwsc"
+  },
+  {
+   "name": "Tekstuur",
+   "author": "BARNIR",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "An instrument for slow, evolving sound. Four layers play recorded sources as drifting loops, grains, time-stretch or resonating strings, mixed by a v…",
+   "repo": "barnierg76/tekstuur-fm1",
+   "page": "https://github.com/barnierg76/tekstuur-fm1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616003,
+   "pkg": "https://thefirmwarehub.com/fw/tekstuur-2.0.fwsc",
+   "pkgVersion": "2.0",
+   "license": "MPL-2.0",
+   "added": "2026-11-14",
+   "updated": "2026-11-14",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/tekstuur-2.0.fwsc"
+  },
+  {
+   "name": "Kurzhaar, der Basshund",
+   "author": "JazzMasterT",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A monophonic analog-style bass synth with a step sequencer: two oscillators and a sub into a resonant ladder filter, two LFOs, drive and reverb, 16 p…",
+   "repo": "kurzhaar168/kurzhaar",
+   "page": "https://github.com/kurzhaar168/kurzhaar",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612254,
+   "pkg": "https://thefirmwarehub.com/fw/kurzhaar-1.1.fwsc",
+   "pkgVersion": "1.1",
+   "license": "GPL-3.0",
+   "added": "2026-11-15",
+   "updated": "2026-11-15",
+   "clock": 52,
+   "midiCh": 65534,
+   "calibPkg": "https://thefirmwarehub.com/fw/kurzhaar-1.1.fwsc"
   }
  ],
  "hwSource": "https://github.com/joakimeriksson/fm1-emu (web/firmwares.json)"

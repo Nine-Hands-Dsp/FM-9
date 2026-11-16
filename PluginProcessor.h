@@ -192,6 +192,7 @@ private:
     int fwKeyCount[27] {};                                 // notes qui tiennent chaque touche (deux notes repliees sur la meme)
     std::atomic<double> lastNoteSec { 0.0 };
     int profVersion = -1, slowSecs = 0, lateSecs = 0, starvedSecs = 0; double lastTuneSec = 0.0;
+    int lateFloor = 0; juce::String lastTunedName;          // horloge Auto : jamais en dessous (le firmware y a manque de calcul pendant cette session)
     void loadBanksFromDisk();
     void saveBankToDisk (int bank) const;
     void handleMidi (const juce::MidiMessage& m, int pos, juce::MidiBuffer& toEngine);

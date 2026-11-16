@@ -40,6 +40,7 @@ extern "C"
     uint64_t fm1hw_late (Fm1Machine*);
     int fm1hw_calibrate2 (const uint8_t* pkg, size_t len, uint32_t* minMhz, uint32_t* channels, uint32_t* slice);
     void fm1hw_set_slice (Fm1Machine* m, uint32_t slice);
+    int fm1hw_set_mhz (Fm1Machine* m, uint32_t mhz);
     void fm1hw_abort_calibration (int on);
 }
 
@@ -116,15 +117,23 @@ int FirmwareHost::recommendedMhz (int minMhz)
 {
     if (minMhz < 0) return 240;                     // inconnue : l'horloge de la FM-1
     if (minMhz == 0) return maxMhz;                 // en retard meme a 480 MHz : le maximum
-    if (minMhz > 240) return juce::jmin (maxMhz, minMhz);
-    // marge x2 (des accords plus charges que ceux du calibrage, des effets...), par pas de 40 MHz, de 120 a 240
-    return juce::jlimit (120, 240, (int) std::ceil (2.0 * minMhz / 40.0) * 40);
+    if (minMhz > 240) return clockAtLeast (minMhz);
+    // marge x1,5 (des presets plus charges que celui du calibrage : effets, accords), par pas de 20 MHz, de 80 a 240.
+    // Le moins d'horloge possible : le calcul de l'emulation suit l'horloge (le 2e coeur de la puce ne s'arrete
+    // jamais), une horloge trop haute fait manquer de calcul a l'ordinateur et hache le son (SHRUB 094 : 80 MHz suffit,
+    // 120 MHz ne tient plus le temps reel sur un PC modeste).
+    return juce::jlimit (80, 240, clockAtLeast ((int) std::ceil (1.5 * minMhz)));
 }
+
+static const int liveClocks[] = { 60, 80, 90, 120, 144, 160, 180, 240, 288, 320, 360, 480 };
+int FirmwareHost::clockAtLeast (int mhz) { for (int c : liveClocks) if (c >= mhz) return c; return maxMhz; }
+int FirmwareHost::clockUp (int mhz) { for (int c : liveClocks) if (c > mhz) return juce::jmin (c, (int) maxMhz); return maxMhz; }
+int FirmwareHost::clockDown (int mhz) { int r = 60; for (int c : liveClocks) if (c < mhz) r = c; return r; }
 
 int FirmwareHost::clockFor (const Profile& p)
 {
     if (const int m = hwMhz().load(); m > 0) return m;                 // reglage manuel
-    if (p.pcMhz > 0) return p.pcMhz;                                    // horloge retenue sur cet ordinateur
+    if (p.pcMhz > 0) return clockAtLeast (p.pcMhz);                     // horloge retenue sur cet ordinateur (une de la liste)
     return recommendedMhz (p.minMhz);
 }
 
@@ -191,6 +200,7 @@ public:
         char err[256] = {};
         if (mhz <= 0) mhz = FirmwareHost::hwMhz().load() > 0 ? FirmwareHost::hwMhz().load() : 240;
         liveMhz.store (mhz);
+        bootMhz = mhz;
         machine = fm1hw_boot ((const uint8_t*) data, size, (uint32_t) mhz, err, (int) sizeof (err));
         if (machine == nullptr) { error = juce::String (err).isNotEmpty() ? juce::String (err) : juce::String ("the package does not start"); return false; }
         if (slice > 0) fm1hw_set_slice (machine, (uint32_t) slice);        // tranche des deux coeurs retenue au calibrage
@@ -256,6 +266,7 @@ public:
         lastTakeMs.store (juce::Time::getMillisecondCounter());
         const double step = fwRate / rate;
         const int64_t avail = writePos.load (std::memory_order_acquire);
+        bool starvedNow = false;
         for (int i = 0; i < n; ++i)
         {
             const int64_t i0 = (int64_t) readPos;
@@ -263,7 +274,7 @@ public:
             {
                 // la machine est en retard : on retombe doucement a zero au lieu d'un trou sec (pas de clic)
                 holdL *= 0.995f; holdR *= 0.995f;
-                left[i] = holdL; right[i] = holdR; starved.fetch_add (1, std::memory_order_relaxed); continue;
+                left[i] = holdL; right[i] = holdR; starved.fetch_add (1, std::memory_order_relaxed); starvedNow = true; continue;
             }
             const float t = (float) (readPos - (double) i0);
             auto h = [t] (const std::vector<float>& b, int64_t k)
@@ -278,6 +289,13 @@ public:
             readPos += step;
         }
         readFrame.store ((int64_t) readPos, std::memory_order_release);
+        // trou (la machine a pris du retard, pic de calcul au debut d'une note...) : marge automatique +512, jusqu'a
+        // 4096 (93 ms) ; un ordinateur qui suit en moyenne ne manque alors plus de son (sinon l'horloge Auto descend)
+        if (starvedNow && readPos > 3.0 * fwRate && FirmwareHost::hwAutoMargin().load() && lastRenderMs - lastGrowMs > 300.0)   // (pas au demarrage)
+        {
+            auto& mg = FirmwareHost::hwMargin();
+            if (const int m = mg.load(); m < 4096) { mg.store (juce::jmin (4096, m + 512)); FirmwareHost::hwLatencyChanged().store (true); lastGrowMs = lastRenderMs; }
+        }
     }
 
     void handleMidi (const juce::MidiMessage& m) override
@@ -304,6 +322,14 @@ public:
         push ({ evEnc, encOf[juce::jlimit (0, 6, role)], steps, 0 });
     }
     void master (float v) override { masterNorm.store (juce::jlimit (0.0f, 1.0f, v)); }
+    bool setClock (int mhz) override
+    {
+        // (l'emulation compte en tics de 2880 MHz : horloges de demarrage et d'arrivee qui la divisent)
+        if (mhz <= 0 || 2880 % mhz != 0 || bootMhz <= 0 || 2880 % bootMhz != 0) return false;
+        push ({ evClock, mhz, 0, 0 });
+        liveMhz.store (mhz);
+        return true;
+    }
     void releaseAll() override { push ({ evRelease, 0, 0, 0 }); }
 
     void copyScreen (juce::Image& dest) override
@@ -344,7 +370,7 @@ public:
     }
 
 private:
-    enum { evKey, evEnc, evMidi, evRelease };
+    enum { evKey, evEnc, evMidi, evRelease, evClock };
     struct Event { int type, a, b; int64_t due; };
     static constexpr int ring = 32768;
 
@@ -372,6 +398,7 @@ private:
         {
             if (e.type == evKey) { fm1hw_key (machine, e.a, e.b, 100); keysDown[(size_t) e.a] = e.b != 0; }
             else if (e.type == evEnc) fm1hw_encoder (machine, e.a, e.b);
+            else if (e.type == evClock) fm1hw_set_mhz (machine, (uint32_t) e.a);
             else if (e.type == evMidi) midi.push_back (e);
             else if (e.type == evRelease) { for (int k = 0; k < 41; ++k) if (keysDown[(size_t) k]) { fm1hw_key (machine, k, 0, 0); keysDown[(size_t) k] = false; } }
         };
@@ -570,7 +597,8 @@ private:
     HANDLE mmcss = nullptr;
    #endif
     float holdL = 0.0f, holdR = 0.0f;
-    double lastRenderMs = 0.0, ahead = 0.0;
+    double lastRenderMs = 0.0, ahead = 0.0, lastGrowMs = 0.0;
+    int bootMhz = 0;
 
     std::array<uint16_t, fbW * fbH> screen {};
     juce::SpinLock screenLock;

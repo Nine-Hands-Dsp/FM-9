@@ -490,10 +490,11 @@ fn probe_loop(cpu: &mut Cpu, soc: &mut Soc, budget: u32) -> u32 {
             let l = l as u64;
             let c = soc.periph.cycles;
             let due = soc.periph.next_due;
-            let by_event = due.saturating_sub(c + 1) / l;
+            let tpi = soc.periph.tpi;
+            let by_event = due.saturating_sub(c + 1) / (l * tpi);
             let by_budget = (budget - i) as u64 / l;
             let k = by_event.min(by_budget);
-            soc.periph.cycles += k * l;
+            soc.periph.cycles += k * l * tpi;
             cpu.insn_count += k * l;
             let worth = if cpu.jit_on { 16 } else { 4 };
             ls.credit = (ls.credit + (k * l / worth) as i64 - i as i64).min(CREDIT_MAX);
@@ -607,7 +608,7 @@ pub fn run_blocks(cpu: &mut Cpu, soc: &mut Soc, n: u32, pending_tick: &mut bool)
         // not while a release is latched: run_fast's return must break below where it would
         // without the skip (lib.rs latches again on any later 0 -> 1 of 0x10008 bit 3)
         if soc.loop_skip.enabled && !soc.cpu1_release && n - done >= PROBE_MIN && !soc.periph.any_pending() && soc.loop_skip.may_probe(now) {
-            if soc.periph.next_due < soc.periph.cycles + PROBE_MIN as u64 {
+            if soc.periph.next_due < soc.periph.cycles + PROBE_MIN as u64 * soc.periph.tpi {
                 soc.loop_skip.next_try = soc.periph.next_due; // too close to the next event
             } else {
                 let k = probe_loop(cpu, soc, n - done);
@@ -880,7 +881,7 @@ fn run_dual_from(
         while k > 0 {
             let c0 = soc.periph.cycles;
             let ran = if soc.core_paused(0) && !soc.reset_due() {
-                soc.advance(k as u64); // held by cpu1 (C0_CON bit 2): time runs on
+                soc.advance(k as u64 * soc.periph.tpi); // held by cpu1 (C0_CON bit 2): time runs on
                 if soc.reset_due() {
                     run0(soc, 0)?; // (a reset is cpu0's to carry out, held or not)
                 }
@@ -893,8 +894,10 @@ fn run_dual_from(
             }
             done += ran;
             k -= ran;
-            let dt = soc.periph.cycles - c0;
-            run_cpu1_on(c1, soc, dt, None)?;
+            // (cpu1 runs the instructions of the ticks cpu0's slice took, the remainder carried)
+            let dt = soc.periph.cycles - c0 + soc.c1_tick_rem;
+            soc.c1_tick_rem = dt % soc.periph.tpi;
+            run_cpu1_on(c1, soc, dt / soc.periph.tpi, None)?;
             // (a denial at the slice's last instruction: taken, and the next slice's try sets it again or not)
             let wait = soc.waits[0].take();
             if k == 0 {
@@ -911,7 +914,7 @@ fn run_dual_from(
                 spun = k as u64; // core 1 stopped still holding it (asleep, polling, a lock of its own): the rest of the slice would spin too
             }
             if spun > 0 {
-                soc.advance(spun);
+                soc.advance(spun * soc.periph.tpi);
                 done += spun as u32;
                 k -= spun as u32;
                 if soc.reset_due() {

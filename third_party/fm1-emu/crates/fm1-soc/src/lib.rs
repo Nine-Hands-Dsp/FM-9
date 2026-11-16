@@ -365,6 +365,8 @@ pub struct Soc {
     /// run faster with a longer one (FM-9's calibration picks it per firmware).
     pub slice: u32,
     pub c1_chunk: u64,
+    /// (ticks of cpu0's last slice short of a whole instruction for cpu1: `Periph::tpi`)
+    pub c1_tick_rem: u64,
     /// What each core spins on, with `cpu1_running`: the hardware lock the other core holds
     /// (`lockset` denied) or a byte lock it found taken (`testset`). Set by the instruction,
     /// taken by the runner that acts on it (`machine::run_dual`, `run_cpu1`): the core's next
@@ -538,6 +540,7 @@ impl Soc {
             cpu1_running: false,
             slice: crate::machine::default_slice(),
             c1_chunk: crate::machine::default_c1_chunk(),
+            c1_tick_rem: 0,
             waits: [None; 2],
             crc: 0,
             rand: 0x9e37_79b9_7f4a_7c15,
@@ -921,7 +924,7 @@ impl Soc {
     /// over `Periph::cycle_ticks`
     #[inline]
     fn unit_clock(&self) -> u64 {
-        self.periph.cycles / self.periph.cycle_ticks.max(1)
+        self.periph.unit_cycles()
     }
 
     /// A misaligned 16- / 32-bit RAM access (`strict_align`): EMU_MSG bit 0 and the exception
@@ -1167,7 +1170,7 @@ impl Bus for Soc {
     }
     #[inline]
     fn add_ticks(&mut self, n: u64) {
-        self.periph.cycles += n;
+        self.periph.cycles += n * self.periph.tpi;
     }
     #[inline]
     fn next_tick_due(&self) -> bool {

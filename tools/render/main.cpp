@@ -533,9 +533,16 @@ int main (int argc, char** argv)
         const double t1 = juce::Time::getMillisecondCounterHiRes();
         const int secs = args[args.indexOf ("--tunetest") + 2].getIntValue();
         int lastMhz = -1;
+        const int preset = args.contains ("--preset") ? args[args.indexOf ("--preset") + 1].getIntValue() : -1;
         for (int i = 0; i < secs * 94; ++i)
         {
             juce::MidiBuffer e;
+            // --preset N : PRESETS +N crans a 7 s, puis des accords de 4 notes toutes les 0,5 s (comme en jouant)
+            if (preset >= 0 && i == 7 * 94 && p.firmware() != nullptr) p.firmware()->encoder (2, preset);
+            if (preset >= 0 && i > 8 * 94 && i % 47 == 0)
+                for (int k = 0; k < 4; ++k) e.addEvent (juce::MidiMessage::noteOn (1, 48 + (i / 47) % 5 + 4 * k, (juce::uint8) 100), 0);
+            if (preset >= 0 && i > 8 * 94 && i % 47 == 40)
+                for (int k = 0; k < 4; ++k) e.addEvent (juce::MidiMessage::noteOff (1, 48 + ((i - 40) / 47) % 5 + 4 * k), 0);
             p.processBlock (b, e);
             const double due = t1 + (i + 1) * 512.0 / 48.0, now = juce::Time::getMillisecondCounterHiRes();
             if (due > now) juce::Thread::sleep ((int) (due - now));
@@ -543,10 +550,10 @@ int main (int argc, char** argv)
             {
                 p.tickForTest();
                 auto* fw = p.firmware();
-                if (fw->liveMhz.load() != lastMhz || i % (94 * 10) == 0)
+                if (fw->liveMhz.load() != lastMhz || i % (94 * (preset >= 0 ? 2 : 10)) == 0)
                 {
                     lastMhz = fw->liveMhz.load();
-                    std::printf ("t=%3ds  %3d MHz  vitesse %.2f  trous %d  calibrage %s\n", i / 94, lastMhz, fw->liveSpeed.load(), fw->liveStarved.load(),
+                    std::printf ("t=%3ds  %3d MHz  vitesse %.2f  trous %d  retard %d  calibrage %s\n", i / 94, lastMhz, fw->liveSpeed.load(), fw->liveStarved.load(), fw->liveLate.load(),
                                  fm9::FirmwareHost::isCalibrating (dest.getFileNameWithoutExtension()) ? "en cours" : "fini");
                     std::fflush (stdout);
                 }
@@ -617,12 +624,14 @@ int main (int argc, char** argv)
         juce::MemoryBlock mb; juce::String err;
         if (args.contains ("--mhz")) fm9::FirmwareHost::hwMhz().store (args[args.indexOf ("--mhz") + 1].getIntValue());
         juce::File (args[args.indexOf ("--hwrt") + 1]).loadFileAsData (mb);
-        auto fw = fm9::FirmwareHost::createHardware (mb.getData(), mb.getSize(), juce::File(), err);
+        // --store f : sauvegardes du firmware (secteurs de flash) lues au demarrage et ecrites a la fin
+        auto fw = fm9::FirmwareHost::createHardware (mb.getData(), mb.getSize(), args.contains ("--store") ? juce::File (args[args.indexOf ("--store") + 1]) : juce::File(), err,
+                                                     args.contains ("--mhz") ? args[args.indexOf ("--mhz") + 1].getIntValue() : 0);
         if (fw == nullptr) { std::printf ("hwrt fail %s\n", err.toRawUTF8()); return 1; }
         const int bs = 512; const double sr = 48000.0;
         if (args.contains ("--margin")) fm9::FirmwareHost::hwMargin().store (args[args.indexOf ("--margin") + 1].getIntValue());
         fw->prepare (sr, bs);
-        juce::AudioBuffer<float> out (2, (int) (sr * 12));
+        juce::AudioBuffer<float> out (2, (int) (sr * (args.contains ("--preset") ? 16 : 12)));
         std::vector<float> l (bs), r (bs);
         const double t0 = juce::Time::getMillisecondCounterHiRes();
         int pos = 0, blk = 0;
@@ -634,8 +643,17 @@ int main (int argc, char** argv)
             if (bursty) { const int ph = blk % 47; due = t0 + (blk - ph) * bs / sr * 1000.0 + (ph < 9 ? 90.0 + ph * 1.0 : ph * bs / sr * 1000.0); }
             while (juce::Time::getMillisecondCounterHiRes() < due) juce::Thread::sleep (1);
             const double sec = pos / sr;
-            if (blk % 47 == 0 && sec > 3.0) fw->handleMidi (juce::MidiMessage::noteOn (1, 60 + (blk / 47) % 7, (juce::uint8) 100));
-            if (blk % 47 == 30 && sec > 3.0) fw->handleMidi (juce::MidiMessage::noteOff (1, 60 + (blk / 47) % 7));
+            // --preset N : PRESETS tourne de N crans a 6 s (capture de l'ecran a 7,5 s dans <wav>.png, notes a partir de 8 s)
+            if (args.contains ("--preset") && blk == (int) (6.0 * sr / bs)) fw->encoder (2, args[args.indexOf ("--preset") + 1].getIntValue());
+            if (args.contains ("--preset") && blk == (int) (7.5 * sr / bs))
+            {
+                juce::Image img; fw->copyScreen (img);
+                juce::File pf (args[args.indexOf ("--hwrt") + 2] + ".png"); pf.deleteFile();
+                juce::FileOutputStream fo (pf); juce::PNGImageFormat().writeImageToStream (img, fo);
+            }
+            const double from = args.contains ("--preset") ? 8.0 : 3.0;
+            if (blk % 47 == 0 && sec > from) fw->handleMidi (juce::MidiMessage::noteOn (1, 60 + (blk / 47) % 7, (juce::uint8) 100));
+            if (blk % 47 == 30 && sec > from) fw->handleMidi (juce::MidiMessage::noteOff (1, 60 + (blk / 47) % 7));
             fw->render (l.data(), r.data(), bs, sr);
             out.copyFrom (0, pos, l.data(), bs); out.copyFrom (1, pos, r.data(), bs);
             pos += bs; ++blk;
@@ -644,6 +662,7 @@ int main (int argc, char** argv)
         juce::File f (args[args.indexOf ("--hwrt") + 2]); f.deleteFile();
         std::unique_ptr<juce::AudioFormatWriter> w (wav.createWriterFor (new juce::FileOutputStream (f), sr, 2, 16, {}, 0));
         w->writeFromAudioSampleBuffer (out, 0, pos);
+        fw->saveIfDirty();
         std::printf ("hwrt ok %s\n", fw->status().toRawUTF8());
         return 0;
     }

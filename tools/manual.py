@@ -14,7 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS, OUT = sys.argv[1], sys.argv[2]
-VERSION = "1.4.4"
+VERSION = "1.5.1"
 TMP = os.path.join(ROOT, "tools", "manual_assets"); os.makedirs(TMP, exist_ok=True)
 FONTS = os.path.join(ROOT, "assets", "fonts")
 for n, f in (("Pop", "Poppins-Regular"), ("PopL", "Poppins-Light"), ("PopM", "Poppins-Medium"), ("PopB", "Poppins-Bold"),
@@ -331,17 +331,19 @@ T = dict(
         "(le paquet matériel reste installé). Un double-clic sur une fiche ouvre la page du projet. "
         "<b>Firmwares matériels et DAW</b> : l'émulation de la puce tourne en avance sur le son. Par défaut (Firmware &gt; Emulation buffer &gt; "
         "<b>Automatic</b>), cette avance est courte quand vous jouez en direct et grandit seule quand Reaper calcule en avance (lecture, "
-        "calcul anticipé) ; Reaper compense le décalage. Low latency, Normal et Safe fixent une avance de 35, 70 ou 140 ms. "
+        "calcul anticipé) ou quand un pic de calcul (début de note d'un preset chargé) fait manquer du son ; Reaper compense le décalage. Low latency, Normal et Safe fixent une avance de 35, 70 ou 140 ms. "
         "<b>Chip clock</b> règle l'horloge de la puce émulée. Par défaut, <b>Auto</b> la choisit pour chaque firmware : la plus petite horloge où il "
         "remplit tous ses blocs de son à temps est mesurée (chaque nuit pour le catalogue, sinon au premier chargement, en arrière-plan), et FM-9 prend "
-        "le double, de 120 à 240 MHz. Une horloge plus haute n'améliore pas le son : elle demande plus de calcul à l'ordinateur et peut faire craquer. "
+        "une fois et demie cette horloge, de 80 à 240 MHz. Une horloge plus haute n'améliore pas le son : elle demande plus de calcul à l'ordinateur et peut faire craquer. "
         "Pendant le jeu, FM-9 surveille l'émulation (ligne <b>Emulation</b> en bas du menu Firmware : vitesse par rapport au temps réel, trous) : "
         "si le firmware manque de temps, il monte l'horloge ; si l'ordinateur ne suit plus, il la baisse, sans descendre sous le minimum du firmware. "
         "Pour un firmware inconnu, l'horloge mesurée s'applique dès la fin de son calibrage ; si l'ordinateur ne suit pas, FM-9 descend directement "
         "à ce qu'il peut tenir, jusqu'à 60 MHz pour les firmwares les plus gourmands. "
         "Le calibrage règle aussi l'"
         "sans retard) ; un firmware calibré par une version précédente est recalibré une fois en arrière-plan. "
-        "Le changement se fait quand rien ne joue (le firmware redémarre en une à deux secondes, ses sauvegardes restent) et reste retenu pour ce firmware. "
+        "Le changement d'horloge se fait en marche, en quelques secondes et sans redémarrer le firmware : il garde son preset, ses notes et son motif "
+        "(un preset plus gourmand fait remonter l'horloge, qui ne redescend plus en dessous pendant la séance). L'horloge retenue l'est pour ce firmware "
+        "sur cet ordinateur. Choisir une horloge dans le menu l'applique aussi en marche. "
         "On peut aussi fixer 60, 80, 120, 160, 240, 360 ou 480 MHz. "
         "En bas de chaque sous-menu, <b>Save ... as default</b> enregistre l'horloge ou l'avance choisie : toute nouvelle instance de FM-9 démarre avec "
         "(un projet garde ses propres réglages) ; la ligne devient alors « Default: ... ». "

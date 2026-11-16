@@ -567,6 +567,25 @@ fn h_op<B: Bus, const PROF: bool>(ctx: *mut Ctx, op: *const Fast, idx: u32, next
 }
 
 code_abi! {
+/// FM-9 : `h_op` for an op that only reads and writes registers (`Fast::pure`: a 64-bit pair op
+/// of `exec_raw`'s route 21, a division, a unary op): no ticks to sync first, no bus to check
+/// after, no stop-io mark (it touches no peripheral). The executor's own code, so the same result.
+fn h_op_pure<B: Bus, const PROF: bool>(ctx: *mut Ctx, op: *const Fast, _idx: u32, next_pc: u32) -> u64 {
+    // SAFETY: as h_op.
+    let ctx = unsafe { &mut *ctx };
+    let bus = unsafe { &mut *(ctx.bus as *mut B) };
+    let cpu = unsafe { &mut *ctx.cpu };
+    if PROF {
+        cpu.profile_helper(unsafe { &*op });
+    }
+    match cpu.exec_fast(bus, unsafe { *op }, next_pc) {
+        Some(t) => (1u64 << 32) | t as u64,
+        None => 0,
+    }
+}
+}
+
+code_abi! {
 /// `h_op` for a `Fast::quiet` op (`cli`, `R = icfg`): CPU state only, so as for an op compiled
 /// inline, no ticks to sync first and nothing due after (it cannot change either).
 fn h_op_quiet<const PROF: bool>(ctx: *mut Ctx, op: *const Fast, _idx: u32, _next_pc: u32) -> u64 {
@@ -630,6 +649,9 @@ fn insns(ops: &[crate::BOp]) -> u32 {
 /// The helper compiled code calls for an op it has no code of its own for: `h_op`, or for a
 /// quiet one `h_op_quiet` (the same arguments and result).
 fn op_helper<B: Bus>(op: &Fast, profile: bool) -> u64 {
+    if op.pure() {
+        return if profile { h_op_pure::<B, true> as *const () as u64 } else { h_op_pure::<B, false> as *const () as u64 };
+    }
     match (op.quiet(), profile) {
         (true, true) => h_op_quiet::<true> as *const () as u64,
         (true, false) => h_op_quiet::<false> as *const () as u64,
@@ -754,7 +776,7 @@ fn stop_io(ctx: &mut Ctx) {
         cpu.stop_io = 1;
     }
 }
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "x86_64"))]
 fn off_ie() -> u32 {
     std::mem::offset_of!(Cpu, ie) as u32
 }
@@ -2674,6 +2696,15 @@ mod tests {
             Fast::SetIe { on: false }, Fast::SetIe { on: true }, Fast::IcfgRd { d: 3 }, Fast::IcfgWr { s: 4 }]);
         // (route 22: rev8, rev16, revs inline, popcnt through the executor; into another and the same register)
         for form in 0..4u32 { for d in [0u32, 1] { cases.push(Fast::Raw { route: 22, raw: d << 28 | 1 << 24 | form << 22 | 0xe070 }); } }
+        // FM-9 : the 64-bit pair ops compiled on x86-64 (and the others of route 21 through h_op_pure)
+        for p in [0u32, 1, 3, 7] {
+            for op in 0..4u32 { for n in [0u32, 1, 15, 16, 31, 32, 33, 63] {
+                cases.push(Fast::Raw { route: 21, raw: p << 29 | op << 26 | (n >> 4) << 24 | (n & 15) << 16 | 0xe1d0 });
+            } }
+            for s in 0..2u32 { for (a, b) in [(1u32, 2u32), (2, 2), (0, 3), (2 * p, 2 * p + 1)] { for lo in [0xf8u32, 0xfc, 0xfe, 0xf6, 0xd8, 0xdf, 0xd4] {
+                cases.push(Fast::Raw { route: 21, raw: p << 29 | s << 28 | b << 24 | a << 20 | 0xe100 | lo });
+            } } }
+        }
         let mut jit = Jit::new(false).unwrap();
         for (j, mut fast) in cases.into_iter().enumerate() {
             for round in 0..24 {

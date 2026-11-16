@@ -56,6 +56,7 @@ FM-9 est distribué sous **GPL-3.0** (voir `LICENSE`), pour pouvoir accueillir l
 
 ## Historique
 
+- **1.4.4** : émulation deux fois plus rapide sur Windows et Mac Intel (SHRUB et les firmwares gourmands ne saturent plus), réglage de l'émulation des deux cœurs calibré pour chaque firmware, fermeture de FM-9 instantanée même pendant un téléchargement.
 - **1.4.3** : firmwares très gourmands (ex. SHRUB) : l'horloge Auto mesurée s'applique dès la fin du calibrage, et si l'ordinateur ne suit pas FM-9 descend directement à l'horloge tenable (jusqu'à 60 MHz) ; horloges manuelles 60 et 80 MHz.
 - **1.4.2** : clavier maître et firmwares qui n'écoutent pas les notes MIDI (76 firmwares du catalogue, ex. Veffbox, Kawa, TRIBE, Vector37, B1) : en **Auto**, chaque note appuie sur la touche correspondante de la FM-1, comme sur l'appareil ; nouveau sous-menu Firmware > Master keyboard plays (Auto, FM-1 keys, MIDI notes).
 - **1.4.1** : moins de craquements avec les firmwares matériels : horloge **Auto** mesurée pour chaque firmware (catalogue calibré chaque nuit, sinon au premier chargement), surveillance en direct de l'émulation (vitesse, trous) et réglage automatique quand rien ne joue, priorité temps réel (Pro Audio sous Windows, groupe audio du DAW sous macOS) ; canal MIDI **Auto** (canaux détectés pour chaque firmware) ; horloges 720 et 960 MHz retirées.

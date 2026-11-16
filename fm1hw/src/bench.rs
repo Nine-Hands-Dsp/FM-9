@@ -55,6 +55,7 @@ fn main() {
             }
         }
     }
+    if std::env::var_os("FM1_PROFILE").is_some() { print!("{}", fm1hw::profile_dump(m)); }
     let (h1, c1, s1) = fm1hw::stats(m);
     let halves = (h1 - hm0).max(1);
     let meas = &audio[audio_from..];

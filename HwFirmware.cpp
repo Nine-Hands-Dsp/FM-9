@@ -38,7 +38,9 @@ extern "C"
     void fm1hw_error (Fm1Machine*, char* out, int cap);
     int fm1hw_probe (const uint8_t* pkg, size_t len);
     uint64_t fm1hw_late (Fm1Machine*);
-    int fm1hw_calibrate (const uint8_t* pkg, size_t len, uint32_t* minMhz, uint32_t* channels);
+    int fm1hw_calibrate2 (const uint8_t* pkg, size_t len, uint32_t* minMhz, uint32_t* channels, uint32_t* slice);
+    void fm1hw_set_slice (Fm1Machine* m, uint32_t slice);
+    void fm1hw_abort_calibration (int on);
 }
 
 namespace fm9
@@ -87,6 +89,7 @@ FirmwareHost::Profile FirmwareHost::profileOf (const juce::String& name)
         p.minMhz = (int) o.getProperty ("minMhz", -1);
         p.channels = (uint32_t) (juce::int64) o.getProperty ("channels", 0);
         p.pcMhz = (int) o.getProperty ("pcMhz", 0);
+        p.slice = (int) o.getProperty ("slice", 0);
     }
     return p;
 }
@@ -101,6 +104,7 @@ void FirmwareHost::storeProfile (const juce::String& name, const Profile& p)
         o->setProperty ("minMhz", p.minMhz);
         o->setProperty ("channels", (juce::int64) p.channels);
         o->setProperty ("pcMhz", p.pcMhz);
+        if (p.slice > 0) o->setProperty ("slice", p.slice);
         v.getDynamicObject()->setProperty (name, juce::var (o));
         profilesFile().getParentDirectory().createDirectory();
         profilesFile().replaceWithText (juce::JSON::toString (v));
@@ -124,16 +128,17 @@ int FirmwareHost::clockFor (const Profile& p)
     return recommendedMhz (p.minMhz);
 }
 
-bool FirmwareHost::calibrate (const void* fwsc, size_t size, int& minMhz, uint32_t& channels)
+bool FirmwareHost::calibrate (const void* fwsc, size_t size, int& minMhz, uint32_t& channels, int& slice)
 {
-    uint32_t m = 0, ch = 0;
-    if (fm1hw_calibrate ((const uint8_t*) fwsc, size, &m, &ch) != 1) return false;
-    minMhz = (int) m; channels = ch;
+    uint32_t m = 0, ch = 0, sl = 0;
+    if (fm1hw_calibrate2 ((const uint8_t*) fwsc, size, &m, &ch, &sl) != 1) return false;
+    minMhz = (int) m; channels = ch; slice = (int) sl;
     return true;
 }
 
 static std::set<juce::String>& calibrating() { static std::set<juce::String> s; return s; }
 static juce::SpinLock calibratingLock;
+void FirmwareHost::abortCalibration (bool on) { fm1hw_abort_calibration (on ? 1 : 0); }
 bool FirmwareHost::isCalibrating (const juce::String& name) { const juce::SpinLock::ScopedLockType sl (calibratingLock); return calibrating().count (name) > 0; }
 
 void FirmwareHost::calibrateAsync (const juce::String& name, juce::MemoryBlock pkg)
@@ -144,14 +149,15 @@ void FirmwareHost::calibrateAsync (const juce::String& name, juce::MemoryBlock p
     }
     std::thread ([name, pkg]
     {
+        Net::Task task;                                                       // attendu (brievement) au dechargement de FM-9
        #if JUCE_WINDOWS
         SetThreadPriority (GetCurrentThread(), THREAD_PRIORITY_LOWEST);     // ne gene pas le son
        #endif
-        int mhz = -1; uint32_t ch = 0;
-        if (calibrate (pkg.getData(), pkg.getSize(), mhz, ch))
+        int mhz = -1, slice = 0; uint32_t ch = 0;
+        if (calibrate (pkg.getData(), pkg.getSize(), mhz, ch, slice) && ! Net::closing().load())
         {
             auto p = profileOf (name);
-            p.minMhz = mhz; p.channels = ch;
+            p.minMhz = mhz; p.channels = ch; p.slice = slice;
             storeProfile (name, p);
         }
         const juce::SpinLock::ScopedLockType sl (calibratingLock);
@@ -179,7 +185,7 @@ class HwFirmware final : public FirmwareHost
 public:
     HwFirmware() { kind = Abi::hw; }
 
-    bool start (const void* data, size_t size, const juce::File& storage, juce::String& error, int mhz)
+    bool start (const void* data, size_t size, const juce::File& storage, juce::String& error, int mhz, int slice)
     {
         storageFile = storage;
         char err[256] = {};
@@ -187,6 +193,8 @@ public:
         liveMhz.store (mhz);
         machine = fm1hw_boot ((const uint8_t*) data, size, (uint32_t) mhz, err, (int) sizeof (err));
         if (machine == nullptr) { error = juce::String (err).isNotEmpty() ? juce::String (err) : juce::String ("the package does not start"); return false; }
+        if (slice > 0) fm1hw_set_slice (machine, (uint32_t) slice);        // tranche des deux coeurs retenue au calibrage
+        liveSlice.store (slice);
         // sauvegardes du firmware (patterns, reglages) : secteurs de flash ecrits lors des sessions precedentes
         juce::MemoryBlock saved;
         if (storageFile.existsAsFile() && storageFile.loadFileAsData (saved))
@@ -576,10 +584,10 @@ private:
 };
 } // namespace
 
-std::unique_ptr<FirmwareHost> FirmwareHost::createHardware (const void* fwsc, size_t size, const juce::File& storage, juce::String& error, int mhz)
+std::unique_ptr<FirmwareHost> FirmwareHost::createHardware (const void* fwsc, size_t size, const juce::File& storage, juce::String& error, int mhz, int slice)
 {
     auto h = std::make_unique<HwFirmware>();
-    if (! h->start (fwsc, size, storage, error, mhz)) return nullptr;
+    if (! h->start (fwsc, size, storage, error, mhz, slice)) return nullptr;
     return h;
 }
 
@@ -597,7 +605,7 @@ static juce::Image rgb565ToImage (const uint16_t* fb, bool swapped)
     return img;
 }
 
-juce::Image FirmwareHost::renderPreview (const void* data, size_t size, double seconds, std::function<void (float)> progress)
+juce::Image FirmwareHost::renderPreview (const void* data, size_t size, double seconds, std::function<void (float)> progress, const std::atomic<bool>* cancel)
 {
     if (isHardwarePackage (data, size))
     {
@@ -609,7 +617,7 @@ juce::Image FirmwareHost::renderPreview (const void* data, size_t size, double s
         const double t0 = juce::Time::getMillisecondCounterHiRes();
         while (fm1hw_ms (m) < until && juce::Time::getMillisecondCounterHiRes() - t0 < 15000.0)
         {
-            if (fm1hw_run (m, 20000, nullptr, 0) < 0) break;
+            if (fm1hw_run (m, 20000, nullptr, 0) < 0 || Net::stopped (cancel)) break;
             if (progress) progress (juce::jlimit (0.0f, 1.0f, (float) fm1hw_ms (m) / (float) until));
         }
         juce::Image img;
@@ -624,7 +632,7 @@ juce::Image FirmwareHost::renderPreview (const void* data, size_t size, double s
     fw->master (0.0f);
     std::vector<float> l (512), r (512);
     const int blocks = (int) (seconds * fwRate / 512.0);
-    for (int i = 0; i < blocks; ++i)
+    for (int i = 0; i < blocks && ! Net::stopped (cancel); ++i)
     {
         fw->render (l.data(), r.data(), 512, fwRate);
         if (progress && (i & 15) == 0) progress ((float) i / (float) blocks);

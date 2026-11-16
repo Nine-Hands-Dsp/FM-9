@@ -14,7 +14,7 @@
 //! host (the interpreter); conversions to integers saturate as Rust's `as` does (cvttss2si alone
 //! gives 0x8000_0000 for NaN and out of range); min / max through the interpreter's executor.
 
-use super::{h_pair, h_ram_ok, h_read, h_write, insns, off_hold, off_pc, off_probe, off_reg, off_rets, off_sp, off_stop_io, off_stop_pc, off_stop_rest, op_helper, JitMem, RamGuard, ITAB_BITS, OFF_BRK, OFF_PRED, OFF_SLOT, OFF_VER};
+use super::{h_pair, h_ram_ok, h_read, h_sti, h_write, insns, off_ie, off_hold, off_pc, off_probe, off_reg, off_rets, off_sp, off_stop_io, off_stop_pc, off_stop_rest, op_helper, JitMem, RamGuard, ITAB_BITS, OFF_BRK, OFF_PRED, OFF_SLOT, OFF_VER};
 use crate::jit_x64::{m, mx, Alu, Asm, Cc, Fop, Label, Mem, Reg, Sh, RAX, RBP, RBX, RCX, RDI, RDX, RSI, RSP, R10, R11, R12, R13, R14, R15, R8, R9};
 use crate::{Base, Bus, Cond, Fast, Op, RmwOp};
 
@@ -954,6 +954,168 @@ fn emit_op<B: Bus>(g: &mut Gen, fast: Fast, idx: u32, next_pc: u32, profile: boo
             g.st_sp(RDX);
             g.ind_brk(count, true);
         }
+        // ---- FM-9 : ops compiled inline as the AArch64 code does (jit.rs)
+        // `cli`: the flag alone ; `sti` opens the bus's interrupt window: its own helper, without the executor's dispatch
+        Fast::SetIe { on: false } => {
+            g.a.alu_rr(Alu::Xor, RCX, RCX);
+            g.a.st8(m(CPU, off_ie() as i32), RCX);
+        }
+        Fast::SetIe { on: true } => {
+            g.a.mov_rr64(RDI, CTX);
+            g.idx(RSI, idx);
+            g.call(h_sti::<B> as *const () as u64);
+            bus_used = true;
+        }
+        Fast::Div { d, a, b, k } => {
+            // 0 for a divisor of 0; i32::MIN / -1 = i32::MIN, remainder 0 (x86 would trap): as the interpreter
+            let (zero, fin) = (g.a.label(), g.a.label());
+            g.ld_reg(RAX, a);
+            g.ld_reg(RCX, b);
+            g.a.test_rr(RCX, RCX);
+            g.a.jcc(Cc::E, zero);
+            if k == 0 || k == 2 {
+                let normal = g.a.label();
+                g.a.alu_ri(Alu::Cmp, RCX, 0xffff_ffff);
+                g.a.jcc(Cc::Ne, normal);
+                if k == 0 { g.a.neg(RAX); } else { g.a.alu_rr(Alu::Xor, RAX, RAX); }
+                g.a.jmp(fin);
+                g.a.bind(normal);
+                g.a.cdq();
+                g.a.idiv(RCX);
+            } else {
+                g.a.alu_rr(Alu::Xor, RDX, RDX);
+                g.a.div(RCX);
+            }
+            if k >= 2 {
+                g.a.mov_rr(RAX, RDX);
+            }
+            g.a.jmp(fin);
+            g.a.bind(zero);
+            g.a.alu_rr(Alu::Xor, RAX, RAX);
+            g.a.bind(fin);
+            g.st_reg(RAX, d);
+        }
+        Fast::Un { d, s, k } => {
+            g.ld_reg(RAX, s);
+            match k {
+                0 => g.a.not(RAX),
+                1 => g.a.neg(RAX),
+                // (i32::MIN stays i32::MIN, as wrapping_abs)
+                2 => {
+                    g.a.mov_rr(RCX, RAX);
+                    g.a.neg(RCX);
+                    g.a.test_rr(RAX, RAX);
+                    g.a.cmov(Cc::L, RAX, RCX);
+                }
+                3 => g.a.bswap(RAX),
+                // clz: 31 - bsr, 32 for 0 (bsr sets ZF and leaves its destination undefined)
+                4 => {
+                    g.a.mov_ri(RCX, 63);
+                    g.a.bsr(RAX, RAX);
+                    g.a.cmov(Cc::E, RAX, RCX);
+                    g.a.alu_ri(Alu::Xor, RAX, 31);
+                }
+                5 => {
+                    g.a.mov_ri(RCX, 32767);
+                    g.a.alu_rr(Alu::Cmp, RAX, RCX);
+                    g.a.cmov(Cc::G, RAX, RCX);
+                    g.a.mov_ri(RCX, (-32768i32) as u32);
+                    g.a.alu_rr(Alu::Cmp, RAX, RCX);
+                    g.a.cmov(Cc::L, RAX, RCX);
+                }
+                _ => {
+                    g.a.alu_rr(Alu::Xor, RCX, RCX);
+                    g.a.alu_rr(Alu::Cmp, RAX, RCX);
+                    g.a.cmov(Cc::L, RAX, RCX);
+                    g.a.mov_ri(RCX, 65535);
+                    g.a.alu_rr(Alu::Cmp, RAX, RCX);
+                    g.a.cmov(Cc::G, RAX, RCX);
+                }
+            }
+            g.st_reg(RAX, d);
+        }
+        // 64-bit register pairs (exec_raw's route 21), the DSP code's hot ones: the pair rP = r(2P+1):r(2P),
+        // one 64-bit word in Cpu::regs. `d0`: rP <<= | >>= | >>>= n ; `f8`: rP = rA * rB (u|s) ;
+        // `fc`: rP += rA * rB ; `fe`: rP -= rA * rB
+        Fast::Raw { route: 21, raw } if matches!(raw & 0xff, 0xd0 | 0xf8 | 0xfc | 0xfe) => {
+            let p = ((raw >> 29) & 7) as u8;
+            let pair = m(CPU, off_reg(2 * p) as i32);
+            if raw & 0xff == 0xd0 {
+                let n = (((raw >> 16) & 0xf) | (((raw >> 24) & 3) << 4)) as u8;
+                if n != 0 {
+                    g.a.ld64(RAX, pair);
+                    let op = match (raw >> 26) & 3 { 0 | 1 => Sh::Shl, 2 => Sh::Shr, _ => Sh::Sar };
+                    g.a.sh_i64(op, RAX, n);
+                    g.a.st64(pair, RAX);
+                }
+            } else {
+                let signed = (raw >> 28) & 1 != 0;
+                g.ld_reg(RAX, ((raw >> 20) & 0xf) as u8);
+                g.ld_reg(RCX, ((raw >> 24) & 0xf) as u8);
+                if signed {
+                    g.a.movsxd(RAX, RAX);
+                    g.a.movsxd(RCX, RCX);
+                }
+                // (unsigned: the 32-bit loads left the high halves 0)
+                g.a.imul64(RAX, RCX);
+                match raw & 0xff {
+                    0xfc => {
+                        g.a.ld64(RCX, pair);
+                        g.a.alu_rr64(Alu::Add, RAX, RCX);
+                    }
+                    0xfe => {
+                        g.a.ld64(RCX, pair);
+                        g.a.alu_rr64(Alu::Sub, RCX, RAX);
+                        g.a.mov_rr64(RAX, RCX);
+                    }
+                    _ => {}
+                }
+                g.a.st64(pair, RAX);
+            }
+        }
+        // rev8 / rev16 / revs (exec_raw's route 22; popcnt, form 3, stays with the executor)
+        Fast::Raw { route: 22, raw } if (raw >> 22) & 3 != 3 => {
+            g.ld_reg(RAX, ((raw >> 24) & 0xf) as u8);
+            g.a.bswap(RAX);
+            if (raw >> 22) & 3 != 0 {
+                g.a.rol_i(RAX, 16);                         // bytes swapped within each halfword
+                if (raw >> 22) & 3 == 2 {
+                    g.a.movsx16(RAX, RAX);
+                }
+            }
+            g.st_reg(RAX, ((raw >> 28) & 0xf) as u8);
+        }
+        Fast::LdPair { p, b, off } => {
+            match b {
+                Base::Reg(r) => g.ld_reg(RAX, r),
+                Base::Sp => g.ld_sp(RAX),
+            }
+            // (the address kept across both loads, as the interpreter takes it before either)
+            g.add_imm(RAX, off);
+            g.a.st(m(RSP, KEEP), RAX);
+            g.load(4, false, idx);
+            g.st_reg(RAX, 2 * (p & 7));
+            g.a.ld(RAX, m(RSP, KEEP));
+            g.add_imm(RAX, 4);
+            g.load(4, false, idx);
+            g.st_reg(RAX, 2 * (p & 7) + 1);
+            bus_used = true;
+        }
+        Fast::StPair { p, b, off } => {
+            match b {
+                Base::Reg(r) => g.ld_reg(RAX, r),
+                Base::Sp => g.ld_sp(RAX),
+            }
+            g.add_imm(RAX, off);
+            g.a.st(m(RSP, KEEP), RAX);
+            g.ld_reg(RCX, 2 * (p & 7));
+            g.store(4, idx);
+            g.a.ld(RAX, m(RSP, KEEP));
+            g.add_imm(RAX, 4);
+            g.ld_reg(RCX, 2 * (p & 7) + 1);
+            g.store(4, idx);
+            bus_used = true;
+        }
         // ---- everything else: the interpreter's executor for this one op
         other => {
             let p: &'static Fast = Box::leak(Box::new(other));
@@ -962,12 +1124,16 @@ fn emit_op<B: Bus>(g: &mut Gen, fast: Fast, idx: u32, next_pc: u32, profile: boo
             g.idx(RDX, idx);
             g.a.mov_ri(RCX, next_pc);
             g.call(op_helper::<B>(&other, profile));
-            let fall = g.a.label();
-            g.a.bt64(RAX, 32); // bit 32: jumped (target in eax)
-            g.a.jcc(Cc::Ae, fall);
-            g.ind_brk(count, true);
-            g.a.bind(fall);
-            bus_used = true;
+            if other.pure() {
+                // registers only (`h_op_pure`): no jump, nothing due after it
+            } else {
+                let fall = g.a.label();
+                g.a.bt64(RAX, 32); // bit 32: jumped (target in eax)
+                g.a.jcc(Cc::Ae, fall);
+                g.ind_brk(count, true);
+                g.a.bind(fall);
+                bus_used = true;
+            }
             if other.may_jump() {
                 // a jump through the interpreter (`pop` with pc in its mask) that fell
                 // through: leave first if the next tick is due, as after any bus access

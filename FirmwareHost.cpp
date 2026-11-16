@@ -1,3 +1,4 @@
+#include <map>
 // FM-9 (NINE HANDS | DSP) - hote de firmwares de la FM-1 (voir FirmwareHost.h)
 #include "FirmwareHost.h"
 extern "C" {
@@ -518,17 +519,66 @@ int FirmwareInstaller::abiOf (const void* data, size_t size)
     return 0;
 }
 
+// ------------------------------------------------------------------------------------------------ internet
+std::atomic<bool>& Net::closing() { static std::atomic<bool> b { false }; return b; }
+std::atomic<int>& Net::busy() { static std::atomic<int> n { 0 }; return n; }
+static juce::CriticalSection& netLock() { static juce::CriticalSection c; return c; }
+static std::map<juce::WebInputStream*, const std::atomic<bool>*>& netOpen() { static std::map<juce::WebInputStream*, const std::atomic<bool>*> m; return m; }
+
+bool Net::get (const juce::String& url, juce::MemoryBlock& out, juce::String& error, const juce::String& extraHeaders,
+               std::function<void (float)> progress, const std::atomic<bool>* cancel, int* status, int connectTimeoutMs)
+{
+    if (stopped (cancel)) { error = "cancelled"; return false; }
+    juce::WebInputStream w (juce::URL (url), false);
+    w.withExtraHeaders ("User-Agent: FM-9 (NINE HANDS | DSP)" + (extraHeaders.isNotEmpty() ? "\r\n" + extraHeaders : juce::String()))
+     .withConnectionTimeout (connectTimeoutMs).withNumRedirectsToFollow (5);
+    {
+        const juce::ScopedLock sl (netLock());
+        if (stopped (cancel)) { error = "cancelled"; return false; }
+        netOpen()[&w] = cancel;                   // coupable depuis un autre thread (cancelFor / shutdown)
+    }
+    struct Unregister { juce::WebInputStream* p; ~Unregister() { const juce::ScopedLock sl (netLock()); netOpen().erase (p); } } unreg { &w };
+    const bool ok = w.connect (nullptr);
+    if (status != nullptr) *status = w.getStatusCode();
+    if (! ok || w.isError()) { error = stopped (cancel) ? juce::String ("cancelled") : "network error (" + url + ")"; return false; }
+    if (w.getStatusCode() >= 400) { error = "download failed (HTTP " + juce::String (w.getStatusCode()) + ")"; return false; }
+    out.reset();
+    const auto total = w.getTotalLength();
+    juce::HeapBlock<char> chunk (65536);
+    for (;;)
+    {
+        if (stopped (cancel)) { error = "cancelled"; return false; }
+        const int n = w.read (chunk, 65536);
+        if (n <= 0) break;
+        out.append (chunk, (size_t) n);
+        if (progress && total > 0) progress (juce::jlimit (0.0f, 1.0f, (float) out.getSize() / (float) total));
+    }
+    if (stopped (cancel)) { error = "cancelled"; return false; }
+    return out.getSize() > 0 || w.getStatusCode() < 400;
+}
+
+void Net::cancelFor (const std::atomic<bool>* cancel)
+{
+    const juce::ScopedLock sl (netLock());
+    for (auto& [w, c] : netOpen()) if (cancel == nullptr || c == cancel) w->cancel();
+}
+
+void Net::shutdown (int waitMs)
+{
+    closing().store (true);
+    cancelFor (nullptr);                                   // toutes les connexions
+    FirmwareHost::abortCalibration (true);                 // calibrage en cours : s'arrete aussitot
+    for (int t = 0; busy().load() > 0 && t < waitMs; t += 10) juce::Thread::sleep (10);
+}
+
 static bool fetch (const juce::String& url, juce::MemoryBlock& out, juce::String& error)
 {
-    juce::URL u (url);
     int status = 0;
-    auto opts = juce::URL::InputStreamOptions (juce::URL::ParameterHandling::inAddress)
-                    .withExtraHeaders ("User-Agent: FM-9 (NINE HANDS | DSP)\r\nAccept: application/vnd.github+json")
-                    .withConnectionTimeoutMs (20000).withStatusCode (&status).withNumRedirectsToFollow (5);
-    auto in = u.createInputStream (opts);
-    if (in == nullptr) { error = "network error (" + url + ")"; return false; }
-    out.reset();
-    in->readIntoMemoryBlock (out);
+    if (! Net::get (url, out, error, "Accept: application/vnd.github+json", {}, nullptr, &status, 20000))
+    {
+        if (error.isEmpty()) error = "network error (" + url + ")";
+        return false;
+    }
     if (status >= 400) { error = "HTTP " + juce::String (status); return false; }
     return true;
 }

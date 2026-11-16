@@ -14,7 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS, OUT = sys.argv[1], sys.argv[2]
-VERSION = "1.4.3"
+VERSION = "1.4.4"
 TMP = os.path.join(ROOT, "tools", "manual_assets"); os.makedirs(TMP, exist_ok=True)
 FONTS = os.path.join(ROOT, "assets", "fonts")
 for n, f in (("Pop", "Poppins-Regular"), ("PopL", "Poppins-Light"), ("PopM", "Poppins-Medium"), ("PopB", "Poppins-Bold"),
@@ -339,6 +339,8 @@ T = dict(
         "si le firmware manque de temps, il monte l'horloge ; si l'ordinateur ne suit plus, il la baisse, sans descendre sous le minimum du firmware. "
         "Pour un firmware inconnu, l'horloge mesurée s'applique dès la fin de son calibrage ; si l'ordinateur ne suit pas, FM-9 descend directement "
         "à ce qu'il peut tenir, jusqu'à 60 MHz pour les firmwares les plus gourmands. "
+        "Le calibrage règle aussi l'"
+        "sans retard) ; un firmware calibré par une version précédente est recalibré une fois en arrière-plan. "
         "Le changement se fait quand rien ne joue (le firmware redémarre en une à deux secondes, ses sauvegardes restent) et reste retenu pour ce firmware. "
         "On peut aussi fixer 60, 80, 120, 160, 240, 360 ou 480 MHz. "
         "En bas de chaque sous-menu, <b>Save ... as default</b> enregistre l'horloge ou l'avance choisie : toute nouvelle instance de FM-9 démarre avec "

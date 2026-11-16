@@ -22,7 +22,8 @@ struct CatalogEntry
     bool compatible = false, vendor = false, preferWeb = false;   // preferWeb : la version native (web) est plus legere que la puce emulee
     juce::int64 size = 0;
     int clock = -1;              // calibrage : plus petite horloge sans retard (MHz ; -1 inconnue, 0 en retard meme a 480)
-    int midiCh = 0;              // calibrage : canaux MIDI qui le font jouer (bit k = canal k+1)
+    int midiCh = 0;
+    int slice = 0;               // calibrage : tranche des deux coeurs (0 inconnue)              // calibrage : canaux MIDI qui le font jouer (bit k = canal k+1)
     // nom des fichiers installes : le nom du firmware (les forks partagent souvent le nom du depot)
     juce::String fileName() const
     {
@@ -79,6 +80,7 @@ struct FirmwareCatalog
                 e.updated = f.getProperty ("updated", {}).toString();
                 e.clock = (int) f.getProperty ("clock", -1);
                 e.midiCh = (int) f.getProperty ("midiCh", 0);
+                e.slice = (int) f.getProperty ("slice", 0);
                 e.preferWeb = f.getProperty ("prefer", {}).toString() == "web";
                 if (e.name.isNotEmpty()) out.push_back (e);
             }
@@ -248,25 +250,8 @@ struct FirmwareCatalog
     static bool download (const juce::String& url, juce::MemoryBlock& out, juce::String& error, std::function<void (float)> progress = {},
                           const std::atomic<bool>* cancel = nullptr)
     {
-        juce::URL u (url);
-        int status = 0;
-        auto in = u.createInputStream (juce::URL::InputStreamOptions (juce::URL::ParameterHandling::inAddress)
-                                           .withExtraHeaders ("User-Agent: FM-9 (NINE HANDS | DSP)").withConnectionTimeoutMs (20000)
-                                           .withStatusCode (&status).withNumRedirectsToFollow (5));
-        if (in == nullptr || status >= 400) { error = "download failed (HTTP " + juce::String (status) + ")"; return false; }
-        out.reset();
-        // par morceaux, pour suivre la progression (taille annoncee par le serveur)
-        const auto total = in->getTotalLength();
-        juce::HeapBlock<char> chunk (65536);
-        for (;;)
-        {
-            if (cancel != nullptr && cancel->load()) { error = "cancelled"; return false; }
-            const int n = in->read (chunk, 65536);
-            if (n <= 0) break;
-            out.append (chunk, (size_t) n);
-            if (progress && total > 0) progress (juce::jlimit (0.0f, 1.0f, (float) out.getSize() / (float) total));
-        }
-        return out.getSize() > 0;
+        // par morceaux (progression), connexion coupee net si on ferme le catalogue ou FM-9
+        return Net::get (url, out, error, {}, std::move (progress), cancel, nullptr, 20000) && out.getSize() > 0;
     }
 
     // installe le paquet materiel (.fwsc) et la version web (.wasm) quand ils existent ; thread d'arriere-plan
@@ -296,6 +281,7 @@ struct FirmwareCatalog
         auto t = std::make_shared<Trial>(); t->data = wasm;
         std::thread ([t]
         {
+            Net::Task task;
             juce::String e;
             auto h = FirmwareHost::create (t->data.getData(), t->data.getSize(), juce::File(), e);
             t->msg = e;
@@ -304,7 +290,7 @@ struct FirmwareCatalog
         for (int waited = 0; t->state.load() == 0; waited += 50)
         {
             if (waited >= timeoutMs) { err = "did not start (skipped)"; return false; }
-            if (cancel != nullptr && cancel->load()) { err = "cancelled"; return false; }
+            if (Net::stopped (cancel)) { err = "cancelled"; return false; }
             juce::Thread::sleep (50);
         }
         if (t->state.load() == 2) { err = t->msg; return false; }
@@ -455,6 +441,7 @@ public:
     ~FirmwareCatalogView() override
     {
         stop = true;
+        Net::cancelFor (&stop);                 // connexions du catalogue coupees net : la fermeture n'attend pas le reseau
         if (worker.joinable()) worker.join();
         if (previewThread.joinable()) previewThread.join();
         if (loadThread.joinable()) loadThread.join();
@@ -1108,11 +1095,12 @@ private:
         if (worker.joinable()) worker.join();
         worker = std::thread ([this]
         {
-            juce::URL u (FirmwareCatalog::remoteUrl);
             int st = 0;
             juce::String txt;
-            if (auto in = u.createInputStream (juce::URL::InputStreamOptions (juce::URL::ParameterHandling::inAddress).withConnectionTimeoutMs (15000).withStatusCode (&st)))
-                txt = in->readEntireStreamAsString();
+            {
+                juce::MemoryBlock mb; juce::String e0;
+                if (Net::get (FirmwareCatalog::remoteUrl, mb, e0, {}, {}, &stop, &st, 15000)) txt = mb.toString();
+            }
             // listes ajoutees : copie locale de chacune
             int listsOk = 0;
             for (auto& url : FirmwareCatalog::userLists())
@@ -1272,7 +1260,7 @@ public:
         for (size_t i = 0; i < entries.size(); ++i)
             if (entries[i].name == name)
             {
-                auto img = makePreview (entries[i]);
+                auto img = makePreview (entries[i], {}, &stop);
                 const juce::ScopedLock sl (previewLock);
                 if (img.isValid()) previews[(int) i] = img; else previewFailed.insert ((int) i);
                 nameHover = shown = (int) i; previewAt = at; hover = (int) i;
@@ -1308,7 +1296,7 @@ public:
     static juce::File previewFile (const CatalogEntry& e) { return FirmwareInstaller::folder().getChildFile ("Previews").getChildFile (e.fileName() + ".png"); }
 
     // l'apercu d'un firmware : fichier en cache, sinon le firmware (installe ou telecharge) demarre hors ecran
-    static juce::Image makePreview (const CatalogEntry& e, std::function<void (int, float)> progress = {})
+    static juce::Image makePreview (const CatalogEntry& e, std::function<void (int, float)> progress = {}, const std::atomic<bool>* cancel = nullptr)
     {
         auto stage = [progress] (int st) { return [progress, st] (float f) { if (progress) progress (st, f); }; };
         const auto cache = previewFile (e);
@@ -1316,11 +1304,11 @@ public:
         juce::MemoryBlock data; juce::String err;
         const auto folder = FirmwareInstaller::folder();
         if (folder.getChildFile (e.fileName() + ".fwsc").loadFileAsData (data) || folder.getChildFile (e.fileName() + ".wasm").loadFileAsData (data)) {}
-        else if (e.web()) { FirmwareCatalog::download (e.url, data, err, stage (0)); FirmwareCatalog::extractWasm (data); }   // la version web est plus legere a telecharger
-        else if (e.hardware()) FirmwareCatalog::download (e.pkg, data, err, stage (0));
-        if (data.getSize() == 0) return {};
-        auto img = FirmwareHost::renderPreview (data.getData(), data.getSize(), 3.0, stage (1));
-        if (img.isValid())
+        else if (e.web()) { FirmwareCatalog::download (e.url, data, err, stage (0), cancel); FirmwareCatalog::extractWasm (data); }   // la version web est plus legere a telecharger
+        else if (e.hardware()) FirmwareCatalog::download (e.pkg, data, err, stage (0), cancel);
+        if (data.getSize() == 0 || Net::stopped (cancel)) return {};
+        auto img = FirmwareHost::renderPreview (data.getData(), data.getSize(), 3.0, stage (1), cancel);
+        if (img.isValid() && ! Net::stopped (cancel))
         {
             cache.getParentDirectory().createDirectory();
             juce::FileOutputStream os (cache);
@@ -1350,7 +1338,7 @@ private:
         const bool local = anyInstalled (e);
         previewThread = std::thread ([this, self, idx, e, local]
         {
-            auto img = galleryPreview (e, local);
+            auto img = galleryPreview (e, local, &stop);
             {
                 const juce::ScopedLock sl (previewLock);
                 if (img.isValid()) previews[idx] = img; else previewFailed.insert (idx);
@@ -1362,19 +1350,19 @@ private:
 
 public:
     static constexpr const char* previewBase = "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/previews/";
-    static juce::Image galleryPreview (const CatalogEntry& e, bool local)
+    static juce::Image galleryPreview (const CatalogEntry& e, bool local, const std::atomic<bool>* cancel = nullptr)
     {
         const auto cache = previewFile (e);
         if (cache.existsAsFile()) if (auto img = juce::ImageFileFormat::loadFrom (cache); img.isValid()) return img;
         juce::MemoryBlock data; juce::String err;
-        if (FirmwareCatalog::download (previewBase + juce::URL::addEscapeChars (e.fileName() + ".png", false), data, err))
+        if (FirmwareCatalog::download (previewBase + juce::URL::addEscapeChars (e.fileName() + ".png", false), data, err, {}, cancel))
             if (auto img = juce::ImageFileFormat::loadFrom (data.getData(), data.getSize()); img.isValid())
             {
                 cache.getParentDirectory().createDirectory();
                 cache.replaceWithData (data.getData(), data.getSize());
                 return img;
             }
-        return local ? makePreview (e) : juce::Image();      // firmware installe : son ecran calcule ici
+        return local && ! Net::stopped (cancel) ? makePreview (e, {}, cancel) : juce::Image();      // firmware installe : son ecran calcule ici
     }
 private:
 

@@ -832,7 +832,7 @@ void FM9Processor::handleMidi (const juce::MidiMessage& m, int pos, juce::MidiBu
         toEngine.addEvent (m, pos);
         return;
     }
-    if (m.isProgramChange()) { pendingProgram.store (m.getProgramChangeNumber() % (numBanks * bankSize)); return; }
+    if (m.isProgramChange()) return;                // Program Change ignore (menu final)
     if (m.isPitchWheel() || m.isChannelPressure() || m.isAllNotesOff() || m.isAllSoundOff())
         toEngine.addEvent (m, pos);
 }

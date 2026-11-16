@@ -14,7 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS, OUT = sys.argv[1], sys.argv[2]
-VERSION = "1.4.1"
+VERSION = "1.4.2"
 TMP = os.path.join(ROOT, "tools", "manual_assets"); os.makedirs(TMP, exist_ok=True)
 FONTS = os.path.join(ROOT, "assets", "fonts")
 for n, f in (("Pop", "Poppins-Regular"), ("PopL", "Poppins-Light"), ("PopM", "Poppins-Medium"), ("PopB", "Poppins-Bold"),
@@ -350,6 +350,10 @@ T = dict(
         "Chaque touche prend la luminosité exacte voulue par le firmware (rétroéclairage faible, pas programmés, accents) et un éclair, même de quelques "
         "millisecondes (frappe d'une boîte à rythmes, tête de lecture d'un séquenceur), reste visible un court instant comme une vraie LED. "
         "<b>Canal MIDI</b> : certains firmwares ne jouent une piste que sur son canal (Melodee : canal 1 pour la piste 1, 2 pour la piste 2...). "
+        "Certains firmwares n'écoutent pas les notes MIDI et ne réagissent qu'aux touches de la FM-1. Clic droit &gt; Firmware &gt; "
+        "<b>Master keyboard plays</b> : par défaut, <b>Auto</b> envoie les notes MIDI aux firmwares qui les écoutent, et pour les autres "
+        "chaque note de votre clavier maître appuie sur la touche correspondante de la FM-1, comme sur l'appareil (les 27 touches suivent"
+        "l'octave de votre clavier). <b>FM-1 keys</b> et <b>MIDI notes</b> forcent l'un ou l'autre. "
         "Clic droit &gt; Firmware &gt; <b>MIDI channel sent to firmware</b> : par défaut, <b>Auto</b> utilise les canaux détectés pour le firmware "
         "(affichés dans le menu) : une note sur un canal qu'il écoute passe telle quelle (vous choisissez la piste depuis votre clavier), "
         "sinon elle part sur son premier canal, si bien que votre clavier joue toujours. <b>As received</b> garde le canal d'origine ; "

@@ -10,6 +10,7 @@ using namespace fm9;
 FM9Processor::FM9Processor()
     : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true)), apvts (*this, nullptr, "FM9", createLayout())
 {
+    std::memset (fwKeyOf, -1, sizeof (fwKeyOf));      // aucune touche de la FM-1 tenue par le clavier maitre
     for (int op = 1; op <= 6; ++op)
         for (int f = 0; f < 21; ++f)
             voiceParams[(size_t) (vp::opBase (op) + f)] = apvts.getRawParameterValue (opParamId (op, f));
@@ -210,7 +211,13 @@ void FM9Processor::activatePrepared (const juce::String& name, std::unique_ptr<f
     if (old != nullptr) old->saveIfDirty();
     fwOwner = std::move (next);
     firmwareName = name;
-    fwChannels.store (name.endsWith (fm9::FirmwareInstaller::hardwareSuffix) ? fm9::FirmwareHost::profileOf (firmwareStem()).channels : 0u);
+    {
+        const auto prof = name.endsWith (fm9::FirmwareInstaller::hardwareSuffix) ? fm9::FirmwareHost::profileOf (firmwareStem()) : fm9::FirmwareHost::Profile {};
+        fwChannels.store (prof.channels);
+        fwMidiKnown.store (prof.minMhz >= 0);
+    }
+    std::memset (fwKeyOf, -1, sizeof (fwKeyOf));
+    std::fill (std::begin (fwKeyCount), std::end (fwKeyCount), 0);
     slowSecs = lateSecs = starvedSecs = 0; wantMhz.store (0);
     // le firmware materiel tourne un peu en avance : Reaper compense ce decalage
     setLatencySamples (fwOwner != nullptr ? fwOwner->latencySamples (sr) : 0);
@@ -556,7 +563,12 @@ void FM9Processor::timerCallback()
     if (const int pv = fm9::FirmwareHost::profilesVersion().load(); pv != profVersion)
     {
         profVersion = pv;
-        if (const auto stem = firmwareStem(); stem.isNotEmpty()) fwChannels.store (fm9::FirmwareHost::profileOf (stem).channels);
+        if (const auto stem = firmwareStem(); stem.isNotEmpty())
+        {
+            const auto prof = fm9::FirmwareHost::profileOf (stem);
+            fwChannels.store (prof.channels);
+            fwMidiKnown.store (prof.minMhz >= 0);
+        }
     }
     autoTune (now);
     if (kbOctChanged.exchange (false))                       // l'octave a suivi le clavier maitre
@@ -835,6 +847,40 @@ void FM9Processor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuf
             if (m.isNoteOn()) setKey (m.getNoteNumber(), true);          // la touche jouee s'eclaire aussi en mode firmware
             else if (m.isNoteOff()) setKey (m.getNoteNumber(), false);
             else if (m.isAllNotesOff() || m.isAllSoundOff()) for (auto& w : keyBits) w.store (0);
+            if (m.isNoteOnOrOff() && masterPlaysKeys())
+            {
+                // le firmware n'ecoute pas les notes MIDI (ou choix"FM-1 keys") : la note appuie sur la touche de la FM-1,
+                // comme sur l'appareil. Les 27 touches suivent l'octave du clavier maitre (FM-9 keys follow your keyboard's octave).
+                const int ch = juce::jlimit (1, 16, m.getChannel()) - 1, in = m.getNoteNumber();
+                if (m.isNoteOn())
+                {
+                    if (kbFollow.load())
+                    {
+                        const int oct = kbOct.load();
+                        int no = oct;
+                        while (in < 53 + 12 * no && no > -3) --no;
+                        while (in > 53 + 12 * no + 26 && no < 3) ++no;
+                        if (no != oct) { kbOct.store (no); kbOctChanged.store (true); }
+                    }
+                    int idx = in - 53 - 12 * kbOct.load();
+                    while (idx < 0) idx += 12;
+                    while (idx > 26) idx -= 12;
+                    if (fwKeyOf[ch][in] >= 0 && --fwKeyCount[fwKeyOf[ch][in]] == 0) fw->key (fwKeyOf[ch][in], false);   // note rejouee sans note off
+                    fwKeyOf[ch][in] = (int8_t) idx;
+                    if (fwKeyCount[idx]++ == 0) fw->key (idx, true);
+                }
+                else if (const int idx = fwKeyOf[ch][in]; idx >= 0)
+                {
+                    fwKeyOf[ch][in] = -1;
+                    if (--fwKeyCount[idx] <= 0) { fwKeyCount[idx] = 0; fw->key (idx, false); }
+                }
+                continue;
+            }
+            if ((m.isAllNotesOff() || m.isAllSoundOff()) && masterPlaysKeys())
+            {
+                for (int k = 0; k < 27; ++k) if (fwKeyCount[k] > 0) { fwKeyCount[k] = 0; fw->key (k, false); }
+                std::memset (fwKeyOf, -1, sizeof (fwKeyOf));
+            }
             if (const int oc = fwOutCh.load(); oc == fwChAuto && m.getChannel() > 0)
             {
                 // Auto : un canal que le firmware ecoute passe tel quel (piste choisie au clavier), sinon son premier canal
@@ -1080,6 +1126,7 @@ void FM9Processor::getStateInformation (juce::MemoryBlock& destData)
     state.setProperty ("midiMap", midiMapString(), nullptr);
     state.setProperty ("ctlProfile", ctlProfile.load(), nullptr);
     state.setProperty ("fwOutCh", fwOutCh.load(), nullptr);
+    state.setProperty ("fwKeys", fwKeysMode.load(), nullptr);
     state.removeChild (state.getChildWithName ("UI"), nullptr);
     state.appendChild (uiState.createCopy(), nullptr);
     if (auto xml = state.createXml()) copyXmlToBinary (*xml, destData);
@@ -1117,6 +1164,7 @@ void FM9Processor::setStateInformation (const void* data, int sizeInBytes)
     }
     if (state.hasProperty ("ctlProfile")) ctlProfile.store ((int) state.getProperty ("ctlProfile"));
     fwOutCh.store (juce::jlimit (0, 17, (int) state.getProperty ("fwOutCh", fwChAuto)));
+    fwKeysMode.store (juce::jlimit (0, 2, (int) state.getProperty ("fwKeys", 0)));
     applyMidiMapString (state.getProperty ("midiMap").toString());
     pendingDefaultMap = false;                       // le projet a sa propre configuration
     kbShift.store (12 * (int) uiState.getProperty ("octave", 0) + (int) uiState.getProperty ("transpose", 0));

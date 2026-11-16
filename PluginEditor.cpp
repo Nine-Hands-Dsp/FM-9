@@ -2162,6 +2162,15 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             och.addItem (860, "As received", true, oc == 0);
             och.addSeparator();
             for (int c = 1; c <= 16; ++c) och.addItem (860 + c, "Channel " + String (c), true, oc == c);
+            // clavier maitre : notes MIDI, ou touches de la FM-1 pour les firmwares qui n'ecoutent pas le MIDI
+            PopupMenu kbm;
+            const int km = proc.fwKeysMode.load();
+            const String autoWhat = ! (hwNow && proc.fwMidiKnown.load()) ? String ("MIDI notes") : proc.fwChannels.load() == 0 ? String ("FM-1 keys") : String ("MIDI notes");
+            kbm.addItem (880, "Auto  (" + autoWhat + ")", true, km == 0);
+            kbm.addSeparator();
+            kbm.addItem (881, "FM-1 keys (like playing on the FM-1)", true, km == 1);
+            kbm.addItem (882, "MIDI notes", true, km == 2);
+            firmware.addSubMenu ("Master keyboard plays", kbm);
             firmware.addSubMenu ("MIDI channel sent to firmware", och);
             // surveillance en direct de l'emulation
             if (hwNow)
@@ -2412,6 +2421,11 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
                 fm9::FirmwareHost::hwMargin().store (r == 855 ? 1536 : r == 856 ? 3072 : 6144);
                 pr.updateFirmwareLatency();
                 ed.popup ("Emulation buffer", r == 855 ? "35 ms" : r == 856 ? "70 ms" : "140 ms");
+            }
+            else if (r >= 880 && r <= 882)
+            {
+                pr.fwKeysMode.store (r - 880);
+                ed.popup ("Master keyboard plays", r == 880 ? String ("Auto") : r == 881 ? String ("FM-1 keys") : String ("MIDI notes"));
             }
             else if (r == 877)
             {

@@ -158,6 +158,15 @@ public:
     std::atomic<int> fwOutCh { 17 };                       // canal MIDI envoye au firmware (0 = tel que recu, 1-16 force, 17 = Auto)
     static constexpr int fwChAuto = 17;
     std::atomic<uint32_t> fwChannels { 0 };                // canaux qui font jouer le firmware en cours (calibrage ; 0 inconnu)
+    std::atomic<bool> fwMidiKnown { false };               // le firmware en cours a ete calibre (fwChannels = 0 : il n'ecoute pas les notes MIDI)
+    // clavier maitre vers le firmware : 0 Auto (notes MIDI s'il les ecoute, sinon les touches de la FM-1),
+    // 1 touches de la FM-1 (comme jouer sur l'appareil), 2 notes MIDI
+    std::atomic<int> fwKeysMode { 0 };
+    bool masterPlaysKeys() const
+    {
+        const int md = fwKeysMode.load();
+        return md == 1 || (md == 0 && fwMidiKnown.load() && fwChannels.load() == 0);
+    }
     // reglage automatique en direct (firmware materiel) : horloge a appliquer des que rien ne joue, message pour l'ecran
     std::atomic<int> wantMhz { 0 };
     juce::String takeAutoNote() { const juce::SpinLock::ScopedLockType sl (noteLock); auto n = autoNote; autoNote.clear(); return n; }
@@ -178,6 +187,8 @@ private:
     void timerCallback() override;
     void autoTune (double nowSec);                         // surveillance de l'emulation et reglages automatiques
     juce::String autoNote; juce::SpinLock noteLock;
+    int8_t fwKeyOf[16][128];                               // touche de la FM-1 tenue par chaque note du clavier maitre (-1 aucune)
+    int fwKeyCount[27] {};                                 // notes qui tiennent chaque touche (deux notes repliees sur la meme)
     std::atomic<double> lastNoteSec { 0.0 };
     int profVersion = -1, slowSecs = 0, lateSecs = 0, starvedSecs = 0; double lastTuneSec = 0.0;
     void loadBanksFromDisk();

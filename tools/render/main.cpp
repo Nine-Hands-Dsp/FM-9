@@ -489,6 +489,36 @@ int main (int argc, char** argv)
                      p.firmware()->liveSpeed.load(), p.firmware()->liveStarved.load(), p.firmware()->liveLate.load());
         return 0;
     }
+    if (args.contains ("--keystest"))
+    {
+        // clavier maitre sur un firmware qui n'ecoute pas le MIDI : notes MIDI (avant) puis Auto = touches de la FM-1
+        juce::String err;
+        const auto dest = fm9::FirmwareInstaller::installPackage (juce::File (args[args.indexOf ("--keystest") + 1]), err);
+        const auto name = dest.getFileNameWithoutExtension() + fm9::FirmwareInstaller::hardwareSuffix;
+        fm9::FirmwareHost::Profile prof; prof.minMhz = 120; prof.channels = 0;          // calibre : n'ecoute pas les notes MIDI
+        fm9::FirmwareHost::storeProfile (dest.getFileNameWithoutExtension(), prof);
+        for (int mode : { 2, 0 })
+        {
+            FM9Processor p; p.setRateAndBufferSizeDetails (48000.0, 512); p.prepareToPlay (48000.0, 512);
+            p.fwKeysMode.store (mode);
+            if (! p.activateFirmware (name, err)) { std::printf ("keystest fail %s\n", err.toRawUTF8()); return 1; }
+            juce::AudioBuffer<float> b (2, 512);
+            float before = 0, after = 0;
+            const double t1 = juce::Time::getMillisecondCounterHiRes();
+            for (int i = 0; i < 520; ++i)
+            {
+                juce::MidiBuffer e;
+                if (i == 330) for (int nn : { 60, 64, 67 }) e.addEvent (juce::MidiMessage::noteOn (1, nn, (juce::uint8) 110), 0);
+                if (i == 470) for (int nn : { 60, 64, 67 }) e.addEvent (juce::MidiMessage::noteOff (1, nn), 0);
+                p.processBlock (b, e);
+                if (i > 200) (i < 330 ? before : after) = juce::jmax (i < 330 ? before : after, b.getMagnitude (0, 0, 512));
+                const double due = t1 + (i + 1) * 512.0 / 48.0, now = juce::Time::getMillisecondCounterHiRes();
+                if (due > now) juce::Thread::sleep ((int) (due - now));
+            }
+            std::printf ("%-12s silence %.3f  accord C-E-G %.3f\n", mode == 2 ? "notes MIDI" : (p.masterPlaysKeys() ? "Auto=touches" : "Auto=MIDI"), before, after);
+        }
+        return 0;
+    }
     if (args.contains ("--hubkeys"))
     {
         for (auto l : { "https://thefirmwarehub.com/firmware/argo/", "https://play.thefirmwarehub.com/?fw=zp12n", "https://thefirmwarehub.com/fw/argo-1.8.3.fwsc", "Argo", "https://thefirmwarehub.com/" })
@@ -813,7 +843,7 @@ int main (int argc, char** argv)
                 const auto mainMenu2 = fe->buildContextMenu ({}, -1);
                 if (auto* fm = find (mainMenu2, "Firmware"))
                 {
-                    auto* c2 = find (*fm, "Chip clock"); auto* mc = find (*fm, "MIDI channel sent");
+                    auto* c2 = find (*fm, std::getenv ("SUB1") ? std::getenv ("SUB1") : "Chip clock"); auto* mc = find (*fm, std::getenv ("SUB2") ? std::getenv ("SUB2") : "MIDI channel sent");
                     auto fi = fe->renderMenuPreview (*fm, "Chip clock", scale), ci2 = fe->renderMenuPreview (*c2, {}, scale), mi2 = fe->renderMenuPreview (*mc, {}, scale);
                     const int pad = juce::roundToInt (20 * scale);
                     juce::Image canvas (juce::Image::ARGB, fi.getWidth() + ci2.getWidth() + mi2.getWidth() + pad * 4, juce::jmax (fi.getHeight(), juce::jmax (ci2.getHeight(), mi2.getHeight())) + pad * 2, true);

@@ -56,6 +56,7 @@ FM-9 est distribué sous **GPL-3.0** (voir `LICENSE`), pour pouvoir accueillir l
 
 ## Historique
 
+- **1.4.2** : clavier maître et firmwares qui n'écoutent pas les notes MIDI (76 firmwares du catalogue, ex. Veffbox, Kawa, TRIBE, Vector37, B1) : en **Auto**, chaque note appuie sur la touche correspondante de la FM-1, comme sur l'appareil ; nouveau sous-menu Firmware > Master keyboard plays (Auto, FM-1 keys, MIDI notes).
 - **1.4.1** : moins de craquements avec les firmwares matériels : horloge **Auto** mesurée pour chaque firmware (catalogue calibré chaque nuit, sinon au premier chargement), surveillance en direct de l'émulation (vitesse, trous) et réglage automatique quand rien ne joue, priorité temps réel (Pro Audio sous Windows, groupe audio du DAW sous macOS) ; canal MIDI **Auto** (canaux détectés pour chaque firmware) ; horloges 720 et 960 MHz retirées.
 - **1.4.0** : menus du tronc commun NINE HANDS | DSP (presets, MIDI, Plugin size, Glow), taille de fenêtre gardée par instance, fenêtre du DAW bloquée entre 60 et 150 %.
 - **1.3.19** : catalogue : catégorie Updates (firmwares installés qui ont une nouvelle version), tri Sort par date de modification ou par nom (A → Z, Z → A, plus anciens d'abord), filtres et tri sous le titre, recherche à droite ; texte du menu Add... à la taille du sous-titre ; Baud Girl FM-1+VA installable.

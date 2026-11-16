@@ -48,7 +48,11 @@ public:
     static Profile profileOf (const juce::String& name);
     static void storeProfile (const juce::String& name, const Profile& p);
     static std::atomic<int>& profilesVersion();     // change a chaque profil enregistre (calibrage termine)
-    static int recommendedMhz (int minMhz);         // le double de l'horloge mini, de 120 a 240 MHz (240 si inconnue)
+    static int recommendedMhz (int minMhz);         // 1,5 x l'horloge mini, de 80 a 240 MHz (240 si inconnue)
+    // horloges que la puce emulee peut prendre en marche (diviseurs de 2880 MHz) : l'Auto passe de l'une a l'autre
+    static int clockUp (int mhz);                   // la suivante au-dessus (maxMhz au plus)
+    static int clockDown (int mhz);                 // la precedente en dessous (60 au moins)
+    static int clockAtLeast (int mhz);              // la plus petite >= mhz
     static int clockFor (const Profile& p);         // horloge a utiliser : reglage manuel, sinon Auto
     // calibrage hors temps reel (quelques dizaines de secondes) : horloge mini et canaux MIDI ; false si le paquet ne demarre pas
     static bool calibrate (const void* fwsc, size_t size, int& minMhz, uint32_t& channels, int& slice);
@@ -70,6 +74,9 @@ public:
     virtual void render (float* left, float* right, int numSamples, double hostRate) = 0;
     virtual void handleMidi (const juce::MidiMessage& m) = 0;
     virtual int latencySamples (double /*hostRate*/) const { return 0; }
+    // change l'horloge de la puce en marche (le firmware garde son etat : preset, motif...) ; false si ce firmware
+    // doit redemarrer pour cela (horloge de demarrage hors de la liste)
+    virtual bool setClock (int /*mhz*/) { return false; }
 
     // ---- interface (n'importe quel thread) ----
     virtual void button (int index, bool down) = 0;     // 0-11 touches de fonction, 12 OCT-, 13 OCT+

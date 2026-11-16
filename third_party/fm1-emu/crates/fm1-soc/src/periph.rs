@@ -160,6 +160,13 @@ pub struct Periph {
     /// eighths of a cycle (`hz` is then 8 x the CPU's). What is costed in CPU cycles (the HW
     /// DSP / EQ / SRC units' jobs) takes this many ticks a cycle.
     pub cycle_ticks: u64,
+    /// FM-9 : the clock's ticks per instruction (1 : an instruction is a cycle). With `hz` a fixed
+    /// tick rate, the CPU's clock is `hz / tpi` and can change while the firmware runs
+    /// (`set_tpi`): the peripherals keep their time, only the instructions a second change.
+    pub tpi: u64,
+    /// (the HW units' clock across a `set_tpi`: its value at `unit_at` ticks, see `unit_cycles`)
+    unit_base: u64,
+    unit_at: u64,
     /// Jump over TIMER4 polling loops (see the module notes).
     pub skip_idle: bool,
     /// Set by the runner while cpu0 is inside an ISR (no skipping there).
@@ -343,6 +350,9 @@ impl Default for Periph {
             cycles: 0,
             hz: CPU_HZ,
             cycle_ticks: 1,
+            tpi: 1,
+            unit_base: 0,
+            unit_at: 0,
             skip_idle: false,
             in_isr: false,
             last_cnt_read: 0,
@@ -628,6 +638,9 @@ impl Periph {
             cycles: old.cycles,
             hz: old.hz,
             cycle_ticks: old.cycle_ticks,
+            tpi: old.tpi,
+            unit_base: old.unit_base,
+            unit_at: old.unit_at,
             skip_idle: old.skip_idle,
             room_cap: old.room_cap,
             skipped: old.skipped,
@@ -768,22 +781,37 @@ impl Periph {
         (self.adc_con, self.adc_done, self.adc_irq, self.adc_sample, self.adc_noise) = (con, done, irq, sample, noise);
     }
 
-    /// One cycle; true when something timed is due (call `advance(0)`).
+    /// One instruction (`tpi` ticks); true when something timed is due (call `advance(0)`).
     #[inline(always)]
     pub fn tick(&mut self) -> bool {
-        self.cycles += 1;
+        self.cycles += self.tpi;
         self.cycles >= self.next_due
     }
 
-    /// Ticks that can pass before one is due (a tick is due once cycles reach next_due).
+    /// Instructions that can run before one is due (a tick is due once cycles reach next_due).
     #[inline]
     pub fn tick_room(&self) -> u64 {
-        self.next_due.saturating_sub(self.cycles + 1).min(self.room_cap)
+        (self.next_due.saturating_sub(self.cycles + 1) / self.tpi).min(self.room_cap)
     }
 
     #[inline]
     pub fn next_tick_due(&self) -> bool {
-        self.cycles + 1 >= self.next_due
+        self.cycles + self.tpi >= self.next_due
+    }
+
+    /// FM-9 : the CPU's clock is now `hz / tpi` (the HW units' clock goes on from where it is).
+    pub fn set_tpi(&mut self, tpi: u64) {
+        let tpi = tpi.max(1);
+        if tpi == self.tpi { return; }
+        self.unit_base = self.unit_cycles();
+        self.unit_at = self.cycles;
+        self.tpi = tpi;
+    }
+
+    /// The HW DSP / EQ / SRC units' clock: CPU cycles (their jobs' costs are).
+    #[inline]
+    pub fn unit_cycles(&self) -> u64 {
+        self.unit_base + self.cycles.saturating_sub(self.unit_at) / (self.cycle_ticks.max(1) * self.tpi)
     }
 
     /// Any interrupt source pending at all (before enables and priorities).
@@ -873,7 +901,7 @@ impl Periph {
                 // main-loop read right after the tick ISR's own read once
                 // skipped time in ui_input and the notes went silent.)
                 if self.skip_idle && !self.in_isr {
-                    if self.cycles - self.last_cnt_read < 64 {
+                    if self.cycles - self.last_cnt_read < 64 * self.tpi {
                         self.cnt_streak += 1;
                     } else {
                         self.cnt_streak = 0;
@@ -883,9 +911,9 @@ impl Periph {
                         // time: the loop re-checks its own deadline (an
                         // uncapped jump once crossed a whole boot delay)
                         let next = self.next_event().min(self.cycles + self.hz / 50_000);
-                        if next > self.cycles + 1 {
-                            self.skipped += next - 1 - self.cycles;
-                            self.cycles = next - 1;
+                        if next > self.cycles + self.tpi {
+                            self.skipped += next - self.tpi - self.cycles;
+                            self.cycles = next - self.tpi;
                             self.next_due = 0;
                         }
                     }
@@ -1243,9 +1271,9 @@ impl Periph {
             return;
         }
         let next = self.next_event();
-        if next != u64::MAX && next > self.cycles + 1 {
-            self.skipped += next - 1 - self.cycles;
-            self.cycles = next - 1;
+        if next != u64::MAX && next > self.cycles + self.tpi {
+            self.skipped += next - self.tpi - self.cycles;
+            self.cycles = next - self.tpi;
             self.next_due = 0;
         }
     }

@@ -2411,8 +2411,14 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
                 static const int vals[] = { 60, 80, 0, 120, 160, 240, 360, 480 };
                 const int v = vals[r - 843];
                 fm9::FirmwareHost::hwMhz().store (v);
-                const auto cur = pr.getFirmwareName();                               // redemarre le firmware a la nouvelle horloge
-                if (cur.endsWith (fm9::FirmwareInstaller::hardwareSuffix)) ed.activateFirmware (cur);
+                const auto cur = pr.getFirmwareName();
+                if (cur.endsWith (fm9::FirmwareInstaller::hardwareSuffix))
+                {
+                    // en marche si possible (le firmware garde son etat), sinon il redemarre a la nouvelle horloge
+                    const int c = v > 0 ? v : fm9::FirmwareHost::clockFor (fm9::FirmwareHost::profileOf (cur.dropLastCharacters (fm9::FirmwareInstaller::hardwareSuffix.length())));
+                    auto* f = pr.firmware();
+                    if (f == nullptr || ! f->setClock (c)) ed.activateFirmware (cur);
+                }
                 const int now = pr.firmware() != nullptr ? pr.firmware()->liveMhz.load() : 0;
                 ed.popup ("Chip clock", v == 0 ? "Auto" + String (now > 0 ? " (" + String (now) + " MHz)" : String()) : String (v) + " MHz");
             }

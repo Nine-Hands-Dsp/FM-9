@@ -56,6 +56,7 @@ FM-9 est distribué sous **GPL-3.0** (voir `LICENSE`), pour pouvoir accueillir l
 
 ## Historique
 
+- **1.5.1** : plus de son haché (« bitcrusher ») avec les presets gourmands des firmwares (ex. SHRUB 094 ANGRY ORGAN) : l'horloge de la puce change en marche, sans redémarrer le firmware (il garde son preset), l'horloge Auto suit le jeu en quelques secondes et part plus bas (1,5 x le minimum mesuré, SHRUB à 80 MHz), l'avance de l'émulation grandit seule en cas de trou.
 - **1.4.4** : émulation deux fois plus rapide sur Windows et Mac Intel (SHRUB et les firmwares gourmands ne saturent plus), réglage de l'émulation des deux cœurs calibré pour chaque firmware, fermeture de FM-9 instantanée même pendant un téléchargement.
 - **1.4.3** : firmwares très gourmands (ex. SHRUB) : l'horloge Auto mesurée s'applique dès la fin du calibrage, et si l'ordinateur ne suit pas FM-9 descend directement à l'horloge tenable (jusqu'à 60 MHz) ; horloges manuelles 60 et 80 MHz.
 - **1.4.2** : clavier maître et firmwares qui n'écoutent pas les notes MIDI (76 firmwares du catalogue, ex. Veffbox, Kawa, TRIBE, Vector37, B1) : en **Auto**, chaque note appuie sur la touche correspondante de la FM-1, comme sur l'appareil ; nouveau sous-menu Firmware > Master keyboard plays (Auto, FM-1 keys, MIDI notes).

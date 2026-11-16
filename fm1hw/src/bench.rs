@@ -16,7 +16,10 @@ fn main() {
     let mut buf = vec![0i16; 65536];
     let mut audio: Vec<i16> = Vec::new();
     let (h0, c0, _) = fm1hw::stats(m);
-    let warm = 3.0 * 44100.0;
+    // PRESET=n : l'encodeur PRESETS tourne de n crans a 6 s (apres l'ecran d'accueil), accords a partir de 7,5 s
+    let preset: Option<i32> = std::env::var("PRESET").ok().and_then(|v| v.parse().ok());
+    let first: u64 = if preset.is_some() { 30 } else { 8 };
+    let warm = if preset.is_some() { 8.0 } else { 3.0 } * 44100.0;
     let (mut frames, mut step) = (0u64, 0u64);
     let mut t_meas: Option<Instant> = None;
     let (mut d_min, mut lead, mut wall_meas) = (0f64, 0f64, 0f64);
@@ -47,7 +50,15 @@ fn main() {
             step = t;
             if t == 4 { fm1hw::fm1hw_key(m, 12, 1, 0); }
             if t == 5 { fm1hw::fm1hw_key(m, 12, 0, 0); }
-            if t >= 8 {
+            if let Some(p) = preset { if t == 24 { fm1hw::fm1hw_encoder(m, 6, p); } }
+            // SETMHZ=mhz@t : horloge changee en marche au quart de seconde t
+            if let Ok(v) = std::env::var("SETMHZ") {
+                let mut it = v.split('@');
+                if let (Some(a), Some(b)) = (it.next(), it.next()) {
+                    if b.parse::<u64>().ok() == Some(t) { println!("set_mhz {} -> {}", a, fm1hw::fm1hw_set_mhz(m, a.parse().unwrap_or(0))); }
+                }
+            }
+            if t >= first {
                 let base = 48 + ((t / 4) % 4) as u8 * 3;
                 let nn: u8 = std::env::var("NOTES").ok().and_then(|v| v.parse().ok()).unwrap_or(4);
                 for k in 0..nn { for b in [0x80u8, base.wrapping_sub(3) + k * 4, 0] { fm1hw::fm1hw_midi(m, b); } }
@@ -72,6 +83,17 @@ fn main() {
     let peak = meas.iter().map(|v| v.unsigned_abs()).max().unwrap_or(0);
     let clip = meas.iter().filter(|v| v.unsigned_abs() >= 32000).count();
     println!("clip {} / {}", clip, meas.len());
+    if let Ok(path) = std::env::var("WAV") {
+        // stereo 16 bits 44,1 kHz : la sortie du DAC telle quelle
+        let mut f = Vec::with_capacity(44 + meas.len() * 2);
+        let data = (meas.len() * 2) as u32;
+        f.extend_from_slice(b"RIFF"); f.extend_from_slice(&(36 + data).to_le_bytes()); f.extend_from_slice(b"WAVEfmt ");
+        f.extend_from_slice(&16u32.to_le_bytes()); f.extend_from_slice(&1u16.to_le_bytes()); f.extend_from_slice(&2u16.to_le_bytes());
+        f.extend_from_slice(&44100u32.to_le_bytes()); f.extend_from_slice(&(44100u32 * 4).to_le_bytes()); f.extend_from_slice(&4u16.to_le_bytes());
+        f.extend_from_slice(&16u16.to_le_bytes()); f.extend_from_slice(b"data"); f.extend_from_slice(&data.to_le_bytes());
+        for v in meas { f.extend_from_slice(&v.to_le_bytes()); }
+        let _ = std::fs::write(path, f);
+    }
     let _ = (h0, c0);
     println!("speed {:.2} lead {:.0}ms late {}/{} half {} skip {:.0}% peak {}", emu / wall_meas.max(1e-9), lead * 1000.0, late, halves, per / 2,
              100.0 * (s1 - sm0) as f64 / (c1 - cm0).max(1) as f64, peak);

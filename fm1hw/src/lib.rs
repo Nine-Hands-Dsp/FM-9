@@ -55,16 +55,26 @@ impl LateMeter {
     }
 }
 
+/// Horloge de base des tics (MHz) : 60, 80, 90, 96, 120, 144, 160, 180, 240, 288, 320, 360, 480, 576, 720, 960 la divisent.
+pub const BASE_MHZ: u64 = 2880;
+
 fn boot(pkg: &[u8], mhz: u64) -> Result<Machine, String> {
     let st = std::panic::catch_unwind(|| fm1_soc::stock_from_package(pkg, None))
         .map_err(|_| "malformed firmware package".to_owned())??;
     if st.board != Board::Fm1 { return Err("this package is for the SMK-37, not the FM-1".into()); }
     let mut soc = Soc::new(RAM_SIZE, st.xip);
-    soc.periph.hz = mhz * 1_000_000;
+    // FM-9 : une horloge de base fixe (2880 MHz de tics) et un nombre de tics par instruction, pour changer l'horloge
+    // de la puce en marche (`fm1hw_set_mhz`) ; une horloge qui ne divise pas 2880 (calibrage) : 1 tic par instruction
+    if BASE_MHZ % mhz == 0 && std::env::var_os("FM1_NOTPI").is_none() {
+        soc.periph.hz = BASE_MHZ * 1_000_000;
+        soc.periph.tpi = BASE_MHZ / mhz;
+    } else {
+        soc.periph.hz = mhz * 1_000_000;
+    }
     soc.periph.skip_idle = true;
     soc.lcd_timed = false;
     let mut cpu = Cpu::new(st.entry);
-    cpu.jit_on = true;
+    cpu.jit_on = std::env::var_os("FM1_NOJIT").is_none();      // FM1_NOJIT : interpreteur seul (mesures, comparaisons)
     cpu.profile = std::env::var_os("FM1_PROFILE").is_some();
     cpu.user = true;
     let params = RAM_BASE + 0x7fc00;
@@ -142,6 +152,17 @@ pub extern "C" fn fm1hw_key(m: *mut Machine, id: c_int, down: c_int, velocity: c
 #[no_mangle]
 pub extern "C" fn fm1hw_encoder(m: *mut Machine, enc: c_int, clicks: c_int) {
     if let Some(m) = unsafe { m.as_mut() } { m.soc.periph.apply(&Action::Enc { enc: enc.clamp(0, 6) as u8, clicks }); }
+}
+
+/// Change l'horloge de la puce en marche (sans redemarrer : le firmware garde son etat). 1 si fait, 0 si cette machine
+/// ou cette horloge ne le permet pas (`BASE_MHZ` doit la diviser, et l'horloge de demarrage aussi).
+#[no_mangle]
+pub extern "C" fn fm1hw_set_mhz(m: *mut Machine, mhz: u32) -> c_int {
+    let Some(m) = (unsafe { m.as_mut() }) else { return 0 };
+    let mhz = mhz as u64;
+    if mhz == 0 || BASE_MHZ % mhz != 0 || m.soc.periph.hz != BASE_MHZ * 1_000_000 { return 0; }
+    m.soc.periph.set_tpi(BASE_MHZ / mhz);
+    1
 }
 
 /// Potentiometre MASTER (0..1023, voie 4 du convertisseur).

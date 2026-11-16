@@ -478,6 +478,7 @@ impl Cpu {
     #[inline(never)]
     fn profile_helper_count(&mut self, op: &Fast) {
         let name = match op {
+            Fast::Raw { route: 21, raw } => format!("Raw21_{:02x}", raw & 0xff),
             Fast::Raw { route, .. } => format!("Raw{route}"),
             _ => format!("{op:?}").split([' ', '{']).next().unwrap().to_owned(),
         };
@@ -6616,6 +6617,13 @@ impl Fast {
     #[cfg(native_jit)]
     fn quiet(&self) -> bool {
         matches!(self, Fast::SetIe { on: false } | Fast::IcfgRd { .. })
+    }
+
+    /// FM-9 : registers only, no bus, no jump, no interrupt state (`h_op_pure`): the 64-bit
+    /// register-pair ops of `exec_raw`'s route 21 (multiply-accumulate, 64-bit shifts and
+    /// divisions of the DSP code), divisions, unary ops.
+    pub(crate) fn pure(&self) -> bool {
+        matches!(self, Fast::Raw { route: 21, .. } | Fast::Div { .. } | Fast::Un { .. })
     }
 
     /// May this op change pc to anything but the next instruction?

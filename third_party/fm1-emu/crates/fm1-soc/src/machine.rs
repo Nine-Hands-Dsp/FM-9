@@ -24,6 +24,14 @@ use fm1_core::{Bus, Cpu, PlainState};
 /// cpu0 runs in slices of this many instructions once cpu1 is running, cpu1 after each.
 pub const SLICE: u32 = 1024;
 
+/// FM-9 : tailles par defaut des tranches en marche (`Soc::slice`, `Soc::c1_chunk`), reglables (FM1_SLICE,
+/// FM1_C1CHUNK) pour les mesures : 2048 / 8192 au lieu de 1024 / 256 (un firmware qui fait travailler les deux coeurs
+/// passait l'essentiel de son temps a changer de coeur), sans retard sur un large echantillon du catalogue ;
+/// le calibrage de FM-9 essaie 8192 pour chaque firmware (Melodee s'y bloque, d'autres vont 1,5 a 2 fois plus vite).
+fn env_u64(k: &str, d: u64) -> u64 { std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d) }
+pub fn default_slice() -> u32 { static V: std::sync::OnceLock<u32> = std::sync::OnceLock::new(); *V.get_or_init(|| env_u64("FM1_SLICE", 2048) as u32) }
+pub fn default_c1_chunk() -> u64 { static V: std::sync::OnceLock<u64> = std::sync::OnceLock::new(); *V.get_or_init(|| env_u64("FM1_C1CHUNK", 8192)) }
+
 /// cpu1's view of the SoC: no clock, a budget of ticks instead. `spent`: the ticks its
 /// instructions took, all of them (FM1_STRICT: one that costs more than is left of the budget, or a
 /// flash cache miss, still costs all of it; the budget only stops the run)
@@ -665,6 +673,7 @@ pub fn released_cpu1(soc: &mut Soc, ram_size: usize) -> Option<Cpu> {
     }
     let mut c1 = Cpu::new(if in_code { entry } else { RAM_BASE + 0x22b6 });
     c1.core_id = 1;
+    c1.profile = std::env::var_os("FM1_PROFILE").is_some();
     c1.stop_checks = true; // (run_cpu1's probe stops it: see there)
     c1.usp = RAM_BASE + 0x15eb4;
     c1.sp = RAM_BASE + 0x16eb4;
@@ -733,7 +742,7 @@ fn run_cpu1_in(c1: &mut Cpu, soc: &mut Soc, cycles: u64, probe: (u32, [u32; 16],
         // same points. (Melodee 1.4.5's core 1 polls in most slices, about 22 blocks a pass; a
         // call each was 12% of a Pixel 7 Pro's time.)
         let stretch = probing > 0 && irq.is_none() && c1.jit_on && c1.stop_checks;
-        let busy = if probing > 0 { 0 } else { left.min(if matches!(until, Some(Wait::Byte(_))) { SPIN_CALL } else { 256 }) };
+        let busy = if probing > 0 { 0 } else { left.min(if matches!(until, Some(Wait::Byte(_))) { SPIN_CALL } else { soc.c1_chunk }) };
         // (a stretch: its last call may end up to `STRETCH_ROOM` past what is left, and its ticks
         // never run out)
         let span = if stretch { probing.min(left) + fm1_core::STRETCH_ROOM as u64 } else { busy };
@@ -858,7 +867,7 @@ fn run_dual_from(
         done = if ran < k { (done + ran).div_ceil(SOLO_CHUNK).saturating_mul(SOLO_CHUNK).min(n) } else { n };
     }
     let Some(c1) = cpu1.as_mut() else { return Ok(done) };
-    soc.periph.room_cap = SLICE as u64;
+    soc.periph.room_cap = soc.slice as u64;
     soc.cpu1_running = true;
     while done < n {
         // a slice of cpu0, then cpu1 for the cycles it took. cpu0 stops short of the slice where
@@ -867,7 +876,7 @@ fn run_dual_from(
         // which are not run (the chip's cpu0 spins there, its interrupts disabled: the SDK's
         // critical sections); then cpu0 goes on with the rest of the slice. The slice's cycles
         // and instructions stay what they are, retries counted as instructions.
-        let mut k = (n - done).min(SLICE);
+        let mut k = (n - done).min(soc.slice);
         while k > 0 {
             let c0 = soc.periph.cycles;
             let ran = if soc.core_paused(0) && !soc.reset_due() {

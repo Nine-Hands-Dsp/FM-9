@@ -7,10 +7,14 @@
 
 using namespace fm9;
 
+// instances de FM-9 chargees : quand la derniere se ferme, connexions et taches de fond sont coupees net
+static std::atomic<int>& liveInstances() { static std::atomic<int> n { 0 }; return n; }
+
 FM9Processor::FM9Processor()
     : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true)), apvts (*this, nullptr, "FM9", createLayout())
 {
     std::memset (fwKeyOf, -1, sizeof (fwKeyOf));      // aucune touche de la FM-1 tenue par le clavier maitre
+    if (liveInstances().fetch_add (1) == 0) { fm9::Net::closing().store (false); fm9::FirmwareHost::abortCalibration (false); }
     for (int op = 1; op <= 6; ++op)
         for (int f = 0; f < 21; ++f)
             voiceParams[(size_t) (vp::opBase (op) + f)] = apvts.getRawParameterValue (opParamId (op, f));
@@ -61,6 +65,8 @@ FM9Processor::~FM9Processor()
 {
     stopTimer();
     if (fwOwner != nullptr) fwOwner->saveIfDirty();
+    // derniere instance : le DAW decharge FM-9 sans attendre une connexion ou un calibrage en cours
+    if (liveInstances().fetch_sub (1) == 1) fm9::Net::shutdown (1500);
 }
 
 // ------------------------------------------------------------------------------------------------ firmwares
@@ -88,20 +94,21 @@ std::unique_ptr<fm9::FirmwareHost> FM9Processor::loadFirmware (const juce::Strin
         say (0.25f);
         // profil du firmware : horloge mini et canaux MIDI (catalogue, sinon calibrage en arriere-plan)
         auto prof = fm9::FirmwareHost::profileOf (stem);
-        if (prof.minMhz < 0)
+        if (prof.minMhz < 0 || prof.slice <= 0)
         {
             juce::String date;
             for (auto& e : fm9::FirmwareCatalog::load (date))
-                if (e.clock >= 0 && (e.fileName() == stem || juce::File::createLegalFileName (e.fileName()) == juce::File::createLegalFileName (stem)))
+                if (e.clock >= 0 && (prof.minMhz < 0 || e.slice > 0) && (e.fileName() == stem || juce::File::createLegalFileName (e.fileName()) == juce::File::createLegalFileName (stem)))
                 {
-                    prof.minMhz = e.clock; prof.channels = (uint32_t) e.midiCh;
+                    prof.minMhz = e.clock; prof.channels = (uint32_t) e.midiCh; prof.slice = e.slice;
                     fm9::FirmwareHost::storeProfile (stem, prof);
                     break;
                 }
         }
-        if (prof.minMhz < 0) fm9::FirmwareHost::calibrateAsync (stem, pkg);
+        // jamais calibre, ou calibre avant la tranche par firmware (FM-9 < 1.4.4) : calibrage en arriere-plan
+        if (prof.minMhz < 0 || prof.slice <= 0) fm9::FirmwareHost::calibrateAsync (stem, pkg);
         next = fm9::FirmwareHost::createHardware (pkg.getData(), pkg.getSize(), folder.getChildFile (juce::File::createLegalFileName (stem) + ".hwflash"), error,
-                                                  fm9::FirmwareHost::clockFor (prof));
+                                                  fm9::FirmwareHost::clockFor (prof), prof.slice);
         if (next == nullptr) return {};
         say (0.5f);
         // la machine demarre seule : on attend son premier ecran (quelques centaines de ms)
@@ -181,7 +188,7 @@ void FM9Processor::autoTune (double now)
         profVersion = fm9::FirmwareHost::profilesVersion().load();
     }
     // applique la nouvelle horloge quand rien ne joue (le firmware redemarre ; ses sauvegardes restent)
-    if (const int w = wantMhz.load(); w > 0 && w != mhz)
+    if (const int w = wantMhz.load(); w > 0 && (w != mhz || wantRestart.load()))
     {
         bool held = false;
         for (auto& k : keyBits) held = held || k.load() != 0;
@@ -189,11 +196,11 @@ void FM9Processor::autoTune (double now)
         {
             const auto name = firmwareName;
             juce::String err;
-            wantMhz.store (0);
+            wantMhz.store (0); wantRestart.store (false);
             if (activateFirmware (name, err))
             {
                 const juce::SpinLock::ScopedLockType sl (noteLock);
-                autoNote = "Chip clock " + juce::String (w) + " MHz";
+                autoNote = w != mhz ? "Chip clock " + juce::String (w) + " MHz" : juce::String ("Emulation tuned");
             }
         }
     }
@@ -574,7 +581,8 @@ void FM9Processor::timerCallback()
             fwMidiKnown.store (prof.minMhz >= 0);
             // calibrage termine pendant le jeu : l'horloge Auto mesuree s'applique tout de suite (des que rien ne joue)
             if (auto* f = fwOwner.get(); f != nullptr && fm9::FirmwareHost::hwMhz().load() == 0 && wantMhz.load() == 0)
-                if (const int c = fm9::FirmwareHost::clockFor (prof); c != f->liveMhz.load() && f->liveMhz.load() > 0) wantMhz.store (c);
+                if (const int c = fm9::FirmwareHost::clockFor (prof); f->liveMhz.load() > 0 && (c != f->liveMhz.load() || (prof.slice > 0 && prof.slice != f->liveSlice.load())))
+                    { wantMhz.store (c); wantRestart.store (true); }
         }
     }
     autoTune (now);

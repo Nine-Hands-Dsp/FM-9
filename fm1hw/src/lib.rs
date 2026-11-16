@@ -65,6 +65,7 @@ fn boot(pkg: &[u8], mhz: u64) -> Result<Machine, String> {
     soc.lcd_timed = false;
     let mut cpu = Cpu::new(st.entry);
     cpu.jit_on = true;
+    cpu.profile = std::env::var_os("FM1_PROFILE").is_some();
     cpu.user = true;
     let params = RAM_BASE + 0x7fc00;
     soc.write32(params, params + 0x40);
@@ -241,12 +242,24 @@ pub extern "C" fn fm1hw_late(m: *mut Machine) -> u64 {
 }
 
 // ------------------------------------------------------------------------------------------- calibrage
+/// Arret immediat des calibrages en cours (le plugin se decharge).
+static ABORT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+#[no_mangle]
+pub extern "C" fn fm1hw_abort_calibration(on: c_int) { ABORT.store(on != 0, std::sync::atomic::Ordering::SeqCst); }
+fn aborted() -> bool { ABORT.load(std::sync::atomic::Ordering::Relaxed) }
 /// Essai hors temps reel : demarre a `mhz`, ~3 s de mise en route (PLAY), puis `secs` s d'accords de 4 notes
 /// en MIDI ; renvoie (demi-buffers rejoues, demi-buffers comptes), None si le firmware ne demarre pas.
-fn trial(pkg: &[u8], mhz: u32, secs: f64) -> Option<(u64, u64)> {
+fn trial(pkg: &[u8], mhz: u32, secs: f64) -> Option<(u64, u64)> { trial_ex(pkg, mhz, secs, 0, f64::MAX).map(|r| (r.0, r.1)) }
+
+/// `trial` a une tranche donnee (0 : celle par defaut), arrete au-dela de `max_wall` secondes de calcul ;
+/// renvoie aussi le temps de calcul (s) de la partie mesuree.
+fn trial_ex(pkg: &[u8], mhz: u32, secs: f64, slice: u32, max_wall: f64) -> Option<(u64, u64, f64)> {
     let mut err = [0i8; 256];
     let m = fm1hw_boot(pkg.as_ptr(), pkg.len(), mhz, err.as_mut_ptr(), 256);
     if m.is_null() { return None; }
+    if slice > 0 { fm1hw_set_slice(m, slice); }
+    let t0 = std::time::Instant::now();
+    let mut t_meas: Option<std::time::Instant> = None;
     fm1hw_master(m, 900);
     let mut buf = vec![0i16; 65536];
     let (mut frames, mut step) = (0u64, 0u64);
@@ -255,9 +268,9 @@ fn trial(pkg: &[u8], mhz: u32, secs: f64) -> Option<(u64, u64)> {
     let mut ok = true;
     while (frames as f64) < warm as f64 + secs * 44100.0 {
         let n = fm1hw_run(m, 20000, buf.as_mut_ptr(), buf.len() / 2);
-        if n < 0 { ok = false; break; }
+        if n < 0 || aborted() || t0.elapsed().as_secs_f64() > max_wall { ok = false; break; }
         frames += n as u64;
-        if frames >= warm && base == (0, 0) { let mm = unsafe { &*m }; base = (mm.late.late, mm.late.counted.max(1)); }
+        if frames >= warm && base == (0, 0) { let mm = unsafe { &*m }; base = (mm.late.late, mm.late.counted.max(1)); t_meas = Some(std::time::Instant::now()); }
         let t = frames / 11025;
         if t != step {
             step = t;
@@ -271,8 +284,9 @@ fn trial(pkg: &[u8], mhz: u32, secs: f64) -> Option<(u64, u64)> {
         }
     }
     let r = { let mm = unsafe { &*m }; (mm.late.late - base.0, mm.late.counted.saturating_sub(base.1)) };
+    let wall = t_meas.map_or(f64::MAX, |t| t.elapsed().as_secs_f64());
     fm1hw_free(m);
-    if ok { Some(r) } else { None }
+    if ok { Some((r.0, r.1, wall)) } else { None }
 }
 
 /// Canaux MIDI auxquels le firmware repond (bit k = canal k+1), en jouant une note sur chacun.
@@ -286,7 +300,7 @@ fn probe_channels(pkg: &[u8]) -> u32 {
         let (mut got, mut e) = (0u64, 0f64);
         while got < frames {
             let n = fm1hw_run(m, 20000, buf.as_mut_ptr(), buf.len() / 2);
-            if n < 0 { return -1.0; }
+            if n < 0 || aborted() { return -1.0; }
             for v in &buf[..n as usize * 2] { e += (*v as f64) * (*v as f64); }
             got += n as u64;
         }
@@ -312,8 +326,21 @@ fn probe_channels(pkg: &[u8]) -> u32 {
 /// `min_mhz` = plus petite horloge ou le firmware ne rejoue aucun demi-buffer sous des accords de 4 notes
 /// (0 : il en rejoue meme a 480 MHz), `channels` = canaux MIDI qui le font jouer (0 : aucun son detecte).
 /// Ne depend que du firmware, pas de l'ordinateur. Renvoie 1 si le paquet a demarre, 0 sinon.
+/// Tranche des deux coeurs (`Soc::slice`, instructions de cpu0 entre deux passages a cpu1).
+#[no_mangle]
+pub extern "C" fn fm1hw_set_slice(m: *mut Machine, slice: u32) {
+    if let Some(m) = unsafe { m.as_mut() } { if slice >= 256 { m.soc.slice = slice.min(65536); } }
+}
+
 #[no_mangle]
 pub extern "C" fn fm1hw_calibrate(pkg: *const u8, len: usize, min_mhz: *mut u32, channels: *mut u32) -> c_int {
+    fm1hw_calibrate2(pkg, len, min_mhz, channels, std::ptr::null_mut())
+}
+
+/// `fm1hw_calibrate` et la tranche des deux coeurs a garder (`slice` : 8192 si le firmware y reste sans retard et
+/// nettement plus rapide qu'a 2048, sinon 2048).
+#[no_mangle]
+pub extern "C" fn fm1hw_calibrate2(pkg: *const u8, len: usize, min_mhz: *mut u32, channels: *mut u32, slice: *mut u32) -> c_int {
     if pkg.is_null() || len == 0 { return 0; }
     let data = unsafe { std::slice::from_raw_parts(pkg, len) }.to_vec();
     let r = std::panic::catch_unwind(move || {
@@ -327,13 +354,43 @@ pub extern "C" fn fm1hw_calibrate(pkg: *const u8, len: usize, min_mhz: *mut u32,
             }
             true => { for c in [360u32, 480] { if !late(c)? { found = c; break; } } }
         }
-        Some((found, probe_channels(&data)))
+        let ch = probe_channels(&data);
+        if aborted() { return None; }
+        // tranche : 2048 par defaut ; 8192 seulement sans retard et au moins 15 % plus rapide (a 240 MHz)
+        let mut sl = 2048u32;
+        if let Some((late_a, _, wall_a)) = trial_ex(&data, 240, 3.0, 2048, 60.0) {
+            if late_a == 0 {
+                if let Some((late_b, _, wall_b)) = trial_ex(&data, 240, 3.0, 8192, 3.0 + wall_a * 1.2) {
+                    if late_b == 0 && wall_b < wall_a * 0.85 { sl = 8192; }
+                }
+            }
+        }
+        if aborted() { return None; }
+        Some((found, ch, sl))
     });
     match r {
-        Ok(Some((f, ch))) => {
-            unsafe { if !min_mhz.is_null() { *min_mhz = f; } if !channels.is_null() { *channels = ch; } }
+        Ok(Some((f, ch, sl))) => {
+            unsafe {
+                if !min_mhz.is_null() { *min_mhz = f; }
+                if !channels.is_null() { *channels = ch; }
+                if !slice.is_null() { *slice = sl; }
+            }
             1
         }
         _ => 0,
     }
+}
+
+/// Profil (FM1_PROFILE) : appels d'aide du JIT et instructions interpretees, par coeur.
+pub fn profile_dump(m: *mut Machine) -> String {
+    let Some(m) = (unsafe { m.as_ref() }) else { return String::new() };
+    let mut out = String::new();
+    for (k, c) in [Some(&m.cpu), m.cpu1.as_ref()].into_iter().enumerate() {
+        let Some(c) = c else { continue };
+        let mut h: Vec<_> = c.jit_helpers.iter().collect(); h.sort_by(|a, b| b.1.cmp(a.1));
+        let mut sl: Vec<_> = c.slow_hist.iter().collect(); sl.sort_by(|a, b| b.1.cmp(a.1));
+        out += &format!("core{k}: insns {} jit_insns {} entries {} fast(interp) {}\n  helpers {:?}\n  interp {:?}\n",
+            c.insn_count, c.jit_insns, c.jit_entries, c.route_hist[31], &h[..h.len().min(14)], &sl[..sl.len().min(14)]);
+    }
+    out
 }

@@ -169,6 +169,7 @@ public:
     }
     // reglage automatique en direct (firmware materiel) : horloge a appliquer des que rien ne joue, message pour l'ecran
     std::atomic<int> wantMhz { 0 };
+    std::atomic<bool> wantRestart { false };   // redemarrer le firmware meme a la meme horloge (tranche calibree)
     juce::String takeAutoNote() { const juce::SpinLock::ScopedLockType sl (noteLock); auto n = autoNote; autoNote.clear(); return n; }
     juce::String firmwareStem() const;                     // nom du profil du firmware materiel en cours (vide sinon)
     struct KeyStepMap { int cc; const char* paramId; const char* label; };

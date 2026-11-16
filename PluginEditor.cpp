@@ -2530,6 +2530,7 @@ void FM9Editor::installFromGitHub()
             safe->popup ("Firmware", "Downloading from The Firmware Hub...");
             Thread::launch ([safe, text]
             {
+                fm9::Net::Task task;                // attendue (brievement) si FM-9 se decharge
                 String err;
                 const auto name = fm9::FirmwareHub::install (text, err);
                 MessageManager::callAsync ([safe, name, err]
@@ -2545,6 +2546,7 @@ void FM9Editor::installFromGitHub()
         safe->popup ("Firmware", "Downloading " + repo + "...");
         Thread::launch ([safe, text]
         {
+            fm9::Net::Task task;                // attendue (brievement) si FM-9 se decharge
             String err;
             const auto name = fm9::FirmwareCatalog::installFromLink (text, err);
             if (name.isNotEmpty()) captureScreenFor (name);            // l'ecran du firmware pour sa fiche

@@ -38,28 +38,31 @@ public:
     static std::unique_ptr<FirmwareHost> create (const void* wasm, size_t size, const juce::File& storage, juce::String& error);
     // paquet materiel (.fwsc), lance dans l'emulateur de la puce ; storage = secteurs de flash sauvegardes
     // mhz : horloge de la puce (0 = reglage hwMhz, et 240 s'il est sur Auto)
-    static std::unique_ptr<FirmwareHost> createHardware (const void* fwsc, size_t size, const juce::File& storage, juce::String& error, int mhz = 0);
+    static std::unique_ptr<FirmwareHost> createHardware (const void* fwsc, size_t size, const juce::File& storage, juce::String& error, int mhz = 0, int slice = 0);
 
     // ---- profil de chaque firmware materiel (fichier Firmware profiles.json) ----
     // minMhz : plus petite horloge sans retard du firmware (-1 inconnue, 0 : en retard meme a 480 MHz) ;
     // channels : canaux MIDI qui le font jouer (bit k = canal k+1, 0 inconnu) ; pcMhz : horloge retenue sur cet ordinateur
-    struct Profile { int minMhz = -1; uint32_t channels = 0; int pcMhz = 0; };
+    // slice : tranche des deux coeurs retenue au calibrage (0 inconnue : 2048)
+    struct Profile { int minMhz = -1; uint32_t channels = 0; int pcMhz = 0; int slice = 0; };
     static Profile profileOf (const juce::String& name);
     static void storeProfile (const juce::String& name, const Profile& p);
     static std::atomic<int>& profilesVersion();     // change a chaque profil enregistre (calibrage termine)
     static int recommendedMhz (int minMhz);         // le double de l'horloge mini, de 120 a 240 MHz (240 si inconnue)
     static int clockFor (const Profile& p);         // horloge a utiliser : reglage manuel, sinon Auto
     // calibrage hors temps reel (quelques dizaines de secondes) : horloge mini et canaux MIDI ; false si le paquet ne demarre pas
-    static bool calibrate (const void* fwsc, size_t size, int& minMhz, uint32_t& channels);
+    static bool calibrate (const void* fwsc, size_t size, int& minMhz, uint32_t& channels, int& slice);
     // calibre en arriere-plan un firmware sans profil, puis l'enregistre (un seul a la fois par firmware)
     static void calibrateAsync (const juce::String& name, juce::MemoryBlock pkg);
     static bool isCalibrating (const juce::String& name);
+    static void abortCalibration (bool on);         // FM-9 se decharge : le calibrage en cours s'arrete aussitot
     // groupe de calcul audio de l'hote (macOS : coeurs rapides et echeances du DAW) : la machine s'y joint
     static void setAudioWorkgroup (const juce::AudioWorkgroup& wg);
     static bool isHardwarePackage (const void* data, size_t size);
     // apercu : demarre le firmware hors ecran (sans son, a pleine vitesse) et rend ce que montre son ecran
     // apres 'seconds' secondes de fonctionnement (thread d'arriere-plan)
-    static juce::Image renderPreview (const void* data, size_t size, double seconds = 3.0, std::function<void (float)> progress = {});
+    static juce::Image renderPreview (const void* data, size_t size, double seconds = 3.0, std::function<void (float)> progress = {},
+                                      const std::atomic<bool>* cancel = nullptr);
     virtual ~FirmwareHost() = default;
 
     // ---- thread audio ----
@@ -97,7 +100,7 @@ public:
     // surveillance en direct (firmwares materiels), chaque seconde : vitesse de l'emulation (temps emule / temps de calcul,
     // au-dessous de 1 l'ordinateur ne suit pas), echantillons manquants cote hote, demi-buffers rejoues par le firmware
     std::atomic<float> liveSpeed { 0.0f };
-    std::atomic<int> liveStarved { 0 }, liveLate { 0 }, liveMhz { 0 };
+    std::atomic<int> liveStarved { 0 }, liveLate { 0 }, liveMhz { 0 }, liveSlice { 0 };
     virtual void copyScreen (juce::Image& dest) = 0;    // RGB565 -> image 240 x 240
     Abi abi() const { return kind; }
     virtual juce::String status() const { return {}; }  // erreur eventuelle (firmware arrete)
@@ -199,5 +202,23 @@ struct FirmwareInstaller
     static int remove (const juce::String& name);                         // supprime tout ce qui a ete installe pour ce firmware                                // noms des firmwares installes (.wasm, puis .fwsc + suffixe)
     static inline const juce::String hardwareSuffix { " (hardware)" };   // paquet materiel .fwsc, emule
     static juce::File installPackage (const juce::File& src, juce::String& error);   // .wasm ou .fwsc
+};
+
+// ------------------------------------------------------------------------------------------------ internet
+// Toutes les connexions de FM-9 (catalogue, apercus, telechargements, The Firmware Hub, GitHub) passent ici :
+// a la fermeture de la fenetre du catalogue ou au dechargement de FM-9, elles sont coupees net (comme Ampire 1.2.2),
+// au lieu de faire attendre le DAW jusqu'a la fin d'une connexion lente (REAPER restait alors en memoire).
+struct Net
+{
+    static std::atomic<bool>& closing();            // FM-9 se decharge : toute tache de fond s'arrete
+    static std::atomic<int>& busy();                // taches de fond en cours (detachees)
+    struct Task { Task() { busy().fetch_add (1); } ~Task() { busy().fetch_sub (1); } };
+    // lit une URL (redirections suivies) ; s'arrete des que *cancel ou closing() ; progression 0-1 si la taille est connue
+    static bool get (const juce::String& url, juce::MemoryBlock& out, juce::String& error, const juce::String& extraHeaders = {},
+                     std::function<void (float)> progress = {}, const std::atomic<bool>* cancel = nullptr, int* status = nullptr,
+                     int connectTimeoutMs = 15000);
+    static void cancelFor (const std::atomic<bool>* cancel);   // coupe les connexions ouvertes avec ce drapeau
+    static void shutdown (int waitMs = 1500);       // dernier FM-9 ferme : tout couper, attendre brievement les taches
+    static bool stopped (const std::atomic<bool>* cancel) { return closing().load() || (cancel != nullptr && cancel->load()); }
 };
 } // namespace fm9

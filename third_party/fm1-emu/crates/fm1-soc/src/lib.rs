@@ -359,6 +359,12 @@ pub struct Soc {
     /// for the other (`waits`), which the runner hands the machine to. Not set by a runner
     /// that steps the cores itself (fm1-emu's), nor while cpu0 runs alone.
     pub cpu1_running: bool,
+    /// FM-9 : cpu0's slice and cpu1's busy chunk while both cores run (`machine::run_dual`):
+    /// 2048 / 8192 (the reference 1024 / 256 spent most of a busy two-core firmware's time
+    /// switching); a firmware whose cores talk all the time (Melodee) needs a short slice, others
+    /// run faster with a longer one (FM-9's calibration picks it per firmware).
+    pub slice: u32,
+    pub c1_chunk: u64,
     /// What each core spins on, with `cpu1_running`: the hardware lock the other core holds
     /// (`lockset` denied) or a byte lock it found taken (`testset`). Set by the instruction,
     /// taken by the runner that acts on it (`machine::run_dual`, `run_cpu1`): the core's next
@@ -530,6 +536,8 @@ impl Soc {
             paused: [false; 2],
             lock_owner: None,
             cpu1_running: false,
+            slice: crate::machine::default_slice(),
+            c1_chunk: crate::machine::default_c1_chunk(),
             waits: [None; 2],
             crc: 0,
             rand: 0x9e37_79b9_7f4a_7c15,

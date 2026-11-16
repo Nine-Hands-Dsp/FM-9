@@ -439,9 +439,9 @@ int main (int argc, char** argv)
     {
         // calibrage d'un paquet materiel : horloge mini sans retard et canaux MIDI (outil du catalogue)
         juce::MemoryBlock mb; juce::File (args[args.indexOf ("--calibrate") + 1]).loadFileAsData (mb);
-        int mhz = -1; uint32_t ch = 0;
-        if (fm9::FirmwareHost::isHardwarePackage (mb.getData(), mb.getSize()) && fm9::FirmwareHost::calibrate (mb.getData(), mb.getSize(), mhz, ch))
-            std::printf ("calib %d %u\n", mhz, (unsigned) ch);
+        int mhz = -1, sl = 0; uint32_t ch = 0;
+        if (fm9::FirmwareHost::isHardwarePackage (mb.getData(), mb.getSize()) && fm9::FirmwareHost::calibrate (mb.getData(), mb.getSize(), mhz, ch, sl))
+            std::printf ("calib %d %u %d\n", mhz, (unsigned) ch, sl);
         else std::printf ("calib fail\n");
         return 0;
     }
@@ -551,6 +551,36 @@ int main (int argc, char** argv)
                     std::fflush (stdout);
                 }
             }
+        }
+        return 0;
+    }
+    if (args.contains ("--closetest"))
+    {
+        // 1. fermeture pendant un calibrage
+        {
+            juce::String err;
+            const auto dest = fm9::FirmwareInstaller::installPackage (juce::File (args[args.indexOf ("--closetest") + 1]), err);
+            fm9::FirmwareHost::storeProfile (dest.getFileNameWithoutExtension(), {});
+            fm9::FirmwareHost::hwMhz().store (0);
+            auto p = std::make_unique<FM9Processor>(); p->setRateAndBufferSizeDetails (48000.0, 512); p->prepareToPlay (48000.0, 512);
+            p->activateFirmware (dest.getFileNameWithoutExtension() + fm9::FirmwareInstaller::hardwareSuffix, err);
+            juce::Thread::sleep (3000);
+            std::printf ("calibrage en cours : %s, taches de fond %d\n", fm9::FirmwareHost::isCalibrating (dest.getFileNameWithoutExtension()) ? "oui" : "non", fm9::Net::busy().load());
+            const double t0 = juce::Time::getMillisecondCounterHiRes();
+            p.reset();
+            std::printf ("fermeture de FM-9 : %.0f ms, taches de fond restantes %d\n", juce::Time::getMillisecondCounterHiRes() - t0, fm9::Net::busy().load());
+        }
+        // 2. connexion bloquee (adresse qui ne repond pas) coupee par la fermeture
+        {
+            auto p = std::make_unique<FM9Processor>();
+            std::atomic<double> done { 0.0 };
+            const double t0 = juce::Time::getMillisecondCounterHiRes();
+            std::thread net ([&] { fm9::Net::Task task; juce::MemoryBlock mb; juce::String e; fm9::Net::get ("http://127.0.0.1:8765/catalog.json", mb, e); done = juce::Time::getMillisecondCounterHiRes(); });
+            juce::Thread::sleep (1000);
+            const double t1 = juce::Time::getMillisecondCounterHiRes();
+            p.reset();
+            std::printf ("fermeture pendant une connexion bloquee : %.0f ms (connexion coupee apres %.0f ms d'attente)\n", juce::Time::getMillisecondCounterHiRes() - t1, done.load() > 0 ? done.load() - t0 : -1.0);
+            net.join();
         }
         return 0;
     }

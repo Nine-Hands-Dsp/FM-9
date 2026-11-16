@@ -169,6 +169,17 @@ impl Asm {
     pub fn test_ri(&mut self, r: Reg, imm: u32) { self.rr(None, false, &[0xf7], 0, r, false); self.d(imm); }
     pub fn imul(&mut self, d: Reg, s: Reg) { self.rr(None, false, &[0x0f, 0xaf], d, s, false); }
     pub fn not(&mut self, r: Reg) { self.rr(None, false, &[0xf7], 2, r, false); }
+    /// FM-9 : neg / div / idiv (edx:eax by r) / cdq / bswap / bsr / rol by an immediate
+    pub fn neg(&mut self, r: Reg) { self.rr(None, false, &[0xf7], 3, r, false); }
+    pub fn div(&mut self, r: Reg) { self.rr(None, false, &[0xf7], 6, r, false); }
+    pub fn idiv(&mut self, r: Reg) { self.rr(None, false, &[0xf7], 7, r, false); }
+    pub fn cdq(&mut self) { self.b(0x99); }
+    pub fn bswap(&mut self, r: Reg) { self.rex(false, 0, 0, r, false); self.b(0x0f); self.b(0xc8 + (r & 7)); }
+    pub fn bsr(&mut self, d: Reg, s: Reg) { self.rr(None, false, &[0x0f, 0xbd], d, s, false); }
+    pub fn rol_i(&mut self, r: Reg, n: u8) { self.rr(None, false, &[0xc1], 0, r, false); self.b(n); }
+    pub fn movsxd(&mut self, d: Reg, s: Reg) { self.rr(None, true, &[0x63], d, s, false); }
+    pub fn imul64(&mut self, d: Reg, s: Reg) { self.rr(None, true, &[0x0f, 0xaf], d, s, false); }
+    pub fn alu_rr64(&mut self, op: Alu, d: Reg, s: Reg) { self.rr(None, true, &[0x01 + 8 * op as u8], s, d, false); }
     pub fn sh_cl(&mut self, op: Sh, r: Reg) { self.rr(None, false, &[0xd3], op as u8, r, false); }
     pub fn sh_i(&mut self, op: Sh, r: Reg, n: u8) { self.rr(None, false, &[0xc1], op as u8, r, false); self.b(n); }
     pub fn sh_i64(&mut self, op: Sh, r: Reg, n: u8) { self.rr(None, true, &[0xc1], op as u8, r, false); self.b(n); }

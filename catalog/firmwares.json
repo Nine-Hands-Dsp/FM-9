@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/aroum/fm1-custom-fw",
- "generated": "2026-11-15 05:07",
+ "generated": "2026-11-16 05:42",
  "firmwares": [
   {
    "name": "FM-1 original firmware",
@@ -255,14 +255,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+da5238eb.fwsc",
+   "pkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+ade60a23.fwsc",
    "pkgVersion": "1.1.5-rb",
    "license": "GPL-3.0",
    "added": "2026-10-12",
    "clock": 102,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+da5238eb.fwsc",
-   "updated": "2026-11-15"
+   "calibPkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+ade60a23.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "fm1-chord",
@@ -444,14 +444,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/felucca8-1.8.4.fwsc",
-   "pkgVersion": "1.8.4",
+   "pkg": "https://thefirmwarehub.com/fw/felucca8-1.8.5.fwsc",
+   "pkgVersion": "1.8.5",
    "license": "GPL-3.0",
    "added": "2026-10-13",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/felucca8-1.8.4.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/felucca8-1.8.5.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "LCD-4",
@@ -718,13 +718,14 @@
    "url": "https://raw.githubusercontent.com/ruppert/fmini-1/main/docs/emu/felucca.wasm",
    "abi": "web",
    "size": 805287,
-   "pkg": "https://thefirmwarehub.com/fw/fmini-2.5.12.fwsc",
-   "pkgVersion": "2.5.12",
+   "pkg": "https://thefirmwarehub.com/fw/fmini-2.6.0.fwsc",
+   "pkgVersion": "2.6.0",
    "license": "GPL-3.0",
    "added": "2026-10-19",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/fmini-2.5.12.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fmini-2.6.0.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "Clipper",
@@ -1316,13 +1317,13 @@
    "url": "https://raw.githubusercontent.com/dmajka/elixir/gh-pages/try/elixir.wasm",
    "abi": "web",
    "size": 999572,
-   "pkg": "https://thefirmwarehub.com/fw/elixir-1.4.fwsc",
+   "pkg": "https://thefirmwarehub.com/fw/elixir-1.4.1.fwsc",
    "added": "2026-11-05",
-   "pkgVersion": "1.4",
+   "pkgVersion": "1.4.1",
    "clock": 52,
    "midiCh": 639,
-   "calibPkg": "https://thefirmwarehub.com/fw/elixir-1.4.fwsc",
-   "updated": "2026-11-15"
+   "calibPkg": "https://thefirmwarehub.com/fw/elixir-1.4.1.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "PALEOTONE",
@@ -1409,13 +1410,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/spampy-1.0.fwsc",
-   "pkgVersion": "1.0",
+   "pkg": "https://thefirmwarehub.com/fw/spampy-1.1-r058.fwsc",
+   "pkgVersion": "1.1-r058",
    "license": "GPL-3.0",
    "added": "2026-10-29",
    "clock": 90,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/spampy-1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/spampy-1.1-r058.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "Big Beat Studio BB-BOB",
@@ -1559,14 +1561,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/jiant-V10.7.23.fwsc",
-   "pkgVersion": "V10.7.23",
+   "pkg": "https://thefirmwarehub.com/fw/jiant-V10.7.42.fwsc",
+   "pkgVersion": "V10.7.42",
    "license": "GPL-3.0",
    "added": "2026-10-10",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/jiant-V10.7.23.fwsc",
-   "updated": "2026-11-13"
+   "calibPkg": "https://thefirmwarehub.com/fw/jiant-V10.7.42.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "ORBIT",
@@ -2083,13 +2085,14 @@
    "url": "https://raw.githubusercontent.com/eatyourgreensstudio-dotcom/karma-fm1/main/docs/emu/sloop.wasm",
    "abi": "web",
    "size": 777307,
-   "pkg": "https://thefirmwarehub.com/fw/karma-3.1.1.fwsc",
-   "pkgVersion": "3.1.1",
+   "pkg": "https://thefirmwarehub.com/fw/karma-3.1.4.fwsc",
+   "pkgVersion": "3.1.4",
    "license": "GPL-3.0",
    "added": "2026-10-30",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/karma-3.1.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/karma-3.1.4.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "Garden FM",
@@ -3162,14 +3165,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/mutable-2.1.fwsc",
-   "pkgVersion": "2.1",
+   "pkg": "https://thefirmwarehub.com/fw/mutable-2.2.fwsc",
+   "pkgVersion": "2.2",
    "license": "GPL-3.0",
    "added": "2026-10-20",
    "clock": 127,
    "midiCh": 63,
-   "calibPkg": "https://thefirmwarehub.com/fw/mutable-2.1.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/mutable-2.2.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "Prysm",
@@ -3431,13 +3434,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/mono2k-1.9.1.fwsc",
-   "pkgVersion": "1.9.1",
+   "pkg": "https://thefirmwarehub.com/fw/mono2k-1.9.3.fwsc",
+   "pkgVersion": "1.9.3",
    "license": "GPL-3.0",
    "added": "2026-10-25",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/mono2k-1.9.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/mono2k-1.9.3.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "Bigorna",
@@ -3452,13 +3456,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/bigorna-2026.11.12.fwsc",
-   "pkgVersion": "2026.11.12",
+   "pkg": "https://thefirmwarehub.com/fw/bigorna-2026.11.15.fwsc",
+   "pkgVersion": "2026.11.15",
    "license": "GPL-3.0",
    "added": "2026-11-02",
    "clock": 65,
-   "midiCh": 32895,
-   "calibPkg": "https://thefirmwarehub.com/fw/bigorna-2026.11.12.fwsc"
+   "midiCh": 32831,
+   "calibPkg": "https://thefirmwarehub.com/fw/bigorna-2026.11.15.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "FMER",
@@ -3754,14 +3759,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/fizz-0.12.0.fwsc",
-   "pkgVersion": "0.12.0",
+   "pkg": "https://thefirmwarehub.com/fw/fizz-0.13.0.fwsc",
+   "pkgVersion": "0.13.0",
    "license": "MPL-2.0",
    "added": "2026-10-25",
    "clock": 52,
-   "midiCh": 16511,
-   "calibPkg": "https://thefirmwarehub.com/fw/fizz-0.12.0.fwsc",
-   "updated": "2026-11-15"
+   "midiCh": 16639,
+   "calibPkg": "https://thefirmwarehub.com/fw/fizz-0.13.0.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "S1Vave",
@@ -3958,14 +3963,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/amenity-2.1.0.fwsc",
-   "pkgVersion": "2.1.0",
+   "pkg": "https://thefirmwarehub.com/fw/amenity-2.1.1.fwsc",
+   "pkgVersion": "2.1.1",
    "license": "GPL-3.0 + SDK exception",
    "added": "2026-11-01",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/amenity-2.1.0.fwsc",
-   "updated": "2026-11-15"
+   "calibPkg": "https://thefirmwarehub.com/fw/amenity-2.1.1.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "Miku-FM",
@@ -4061,13 +4066,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/kwasub-1.1.02.fwsc",
-   "pkgVersion": "1.1.02",
+   "pkg": "https://thefirmwarehub.com/fw/kwasub-1.1.03.fwsc",
+   "pkgVersion": "1.1.03",
    "license": "GPL-3.0",
    "added": "2026-10-29",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/kwasub-1.1.02.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/kwasub-1.1.03.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "DX747",
@@ -4427,14 +4433,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/matryoshka-1.15.0.fwsc",
-   "pkgVersion": "1.15.0",
+   "pkg": "https://thefirmwarehub.com/fw/matryoshka-1.16.0.fwsc",
+   "pkgVersion": "1.16.0",
    "license": "GPL-3.0",
    "added": "2026-10-26",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/matryoshka-1.15.0.fwsc",
-   "updated": "2026-11-15"
+   "calibPkg": "https://thefirmwarehub.com/fw/matryoshka-1.16.0.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "FORGE ONE & Forge Phoenix",
@@ -4463,14 +4469,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/fm1dock-0.8.2.fwsc",
-   "pkgVersion": "0.8.2",
+   "pkg": "https://thefirmwarehub.com/fw/fm1dock-0.9.0.fwsc",
+   "pkgVersion": "0.9.0",
    "license": "GPL-3.0",
    "added": "2026-11-01",
-   "updated": "2026-11-13",
+   "updated": "2026-11-16",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/fm1dock-0.8.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fm1dock-0.9.0.fwsc"
   },
   {
    "name": "FMLarynx",
@@ -4879,15 +4885,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/arctic-2.1.fwsc",
-   "pkgVersion": "2.1",
+   "pkg": "https://thefirmwarehub.com/fw/arctic-2.1.1.fwsc",
+   "pkgVersion": "2.1.1",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-10-26",
-   "updated": "2026-11-15",
+   "updated": "2026-11-16",
    "clock": 102,
    "midiCh": 65534,
-   "calibPkg": "https://thefirmwarehub.com/fw/arctic-2.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/arctic-2.1.1.fwsc"
   },
   {
    "name": "Arcturus S6",
@@ -5147,14 +5153,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/demake-0.4.24.fwsc",
-   "pkgVersion": "0.4.24",
+   "pkg": "https://thefirmwarehub.com/fw/demake-0.4.25.fwsc",
+   "pkgVersion": "0.4.25",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-11-03",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/demake-0.4.24.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/demake-0.4.25.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "DRIFT",
@@ -5235,15 +5242,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/hawkchua-2.1.6.fwsc",
-   "pkgVersion": "2.1.6",
+   "pkg": "https://thefirmwarehub.com/fw/hawkchua-2.1.7.fwsc",
+   "pkgVersion": "2.1.7",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-10-30",
-   "updated": "2026-11-14",
+   "updated": "2026-11-16",
    "clock": 77,
-   "midiCh": 65534,
-   "calibPkg": "https://thefirmwarehub.com/fw/hawkchua-2.1.6.fwsc"
+   "midiCh": 96,
+   "calibPkg": "https://thefirmwarehub.com/fw/hawkchua-2.1.7.fwsc"
   },
   {
    "name": "HERA",
@@ -5324,14 +5331,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/kitten-2.8-kitten.8.fwsc",
-   "pkgVersion": "2.8-kitten.8",
+   "pkg": "https://thefirmwarehub.com/fw/kitten-2.8-kitten.12.fwsc",
+   "pkgVersion": "2.8-kitten.12",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-10-28",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/kitten-2.8-kitten.8.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/kitten-2.8-kitten.12.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "Kitten Rack",
@@ -5346,14 +5354,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/kittenrack-1.4.0.fwsc",
-   "pkgVersion": "1.4.0",
+   "pkg": "https://thefirmwarehub.com/fw/kittenrack-1.5.0.fwsc",
+   "pkgVersion": "1.5.0",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-11-02",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/kittenrack-1.4.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/kittenrack-1.5.0.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "LUXR",
@@ -5501,15 +5510,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/penumbra-1.5.fwsc",
-   "pkgVersion": "1.5",
+   "pkg": "https://thefirmwarehub.com/fw/penumbra-1.6.fwsc",
+   "pkgVersion": "1.6",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-10-30",
-   "clock": 77,
+   "clock": 90,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/penumbra-1.5.fwsc",
-   "updated": "2026-11-15"
+   "calibPkg": "https://thefirmwarehub.com/fw/penumbra-1.6.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "PT/FM",
@@ -5568,15 +5577,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/rupture-1.89.fwsc",
-   "pkgVersion": "1.89",
+   "pkg": "https://thefirmwarehub.com/fw/rupture-1.99.fwsc",
+   "pkgVersion": "1.99",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-11-01",
    "clock": 52,
    "midiCh": 65534,
-   "calibPkg": "https://thefirmwarehub.com/fw/rupture-1.89.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/rupture-1.99.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "Scintilla",
@@ -6037,14 +6046,14 @@
    "url": "",
    "abi": "",
    "size": 612234,
-   "pkg": "https://thefirmwarehub.com/fw/mvance-2.5.1.fwsc",
-   "pkgVersion": "2.5.1",
+   "pkg": "https://thefirmwarehub.com/fw/mvance-2.6.2.fwsc",
+   "pkgVersion": "2.6.2",
    "license": "GPL-3.0",
    "added": "2026-11-09",
-   "updated": "2026-11-13",
-   "clock": 77,
+   "updated": "2026-11-16",
+   "clock": 90,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/mvance-2.5.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/mvance-2.6.2.fwsc"
   },
   {
    "name": "Patchwerk",
@@ -6356,13 +6365,14 @@
    "url": "",
    "abi": "",
    "size": 610090,
-   "pkg": "https://thefirmwarehub.com/fw/guru600-1.0.2+d9c0fd52.fwsc",
-   "pkgVersion": "1.0.2",
+   "pkg": "https://thefirmwarehub.com/fw/guru600-1.3.0.fwsc",
+   "pkgVersion": "1.3.0",
    "license": "GPL-3.0",
    "added": "2026-11-11",
    "clock": 127,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/guru600-1.0.2+d9c0fd52.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/guru600-1.3.0.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "PLAYA",
@@ -6501,14 +6511,14 @@
    "url": "",
    "abi": "",
    "size": 614938,
-   "pkg": "https://thefirmwarehub.com/fw/deepfield-1.8.fwsc",
-   "pkgVersion": "1.8",
+   "pkg": "https://thefirmwarehub.com/fw/deepfield-1.9.fwsc",
+   "pkgVersion": "1.9",
    "license": "MPL-2.0",
    "added": "2026-11-11",
-   "clock": 65,
+   "clock": 77,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/deepfield-1.8.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/deepfield-1.9.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "SPLITMILK",
@@ -6544,14 +6554,14 @@
    "url": "",
    "abi": "",
    "size": 610286,
-   "pkg": "https://thefirmwarehub.com/fw/argo-1.8.4.fwsc",
-   "pkgVersion": "1.8.4",
+   "pkg": "https://thefirmwarehub.com/fw/argo-1.8.5.fwsc",
+   "pkgVersion": "1.8.5",
    "license": "GPL-3.0",
    "added": "2026-11-12",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/argo-1.8.4.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/argo-1.8.5.fwsc",
+   "updated": "2026-11-16"
   },
   {
    "name": "KRIECHSTROM",
@@ -6674,14 +6684,14 @@
    "url": "",
    "abi": "",
    "size": 621478,
-   "pkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.46.fwsc",
-   "pkgVersion": "0.9.46",
+   "pkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.55.fwsc",
+   "pkgVersion": "0.9.55",
    "license": "MPL-2.0",
    "added": "2026-11-13",
-   "updated": "2026-11-15",
+   "updated": "2026-11-16",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.46.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.55.fwsc"
   },
   {
    "name": "FM1 YOGA",
@@ -6718,14 +6728,14 @@
    "url": "",
    "abi": "",
    "size": 611496,
-   "pkg": "https://thefirmwarehub.com/fw/hadal1-1.0.fwsc",
-   "pkgVersion": "1.0",
+   "pkg": "https://thefirmwarehub.com/fw/hadal1-1.0.1.fwsc",
+   "pkgVersion": "1.0.1",
    "license": "MPL-2.0",
    "added": "2026-11-13",
-   "updated": "2026-11-13",
+   "updated": "2026-11-16",
    "clock": 90,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/hadal1-1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/hadal1-1.0.1.fwsc"
   },
   {
    "name": "AGTDECK",
@@ -6850,14 +6860,14 @@
    "url": "",
    "abi": "",
    "size": 610090,
-   "pkg": "https://thefirmwarehub.com/fw/manta-1.0.fwsc",
-   "pkgVersion": "1.0",
+   "pkg": "https://thefirmwarehub.com/fw/manta-1.1.fwsc",
+   "pkgVersion": "1.1",
    "license": "GPL-3.0",
    "added": "2026-11-13",
-   "updated": "2026-11-13",
-   "clock": 90,
+   "updated": "2026-11-16",
+   "clock": 102,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/manta-1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/manta-1.1.fwsc"
   },
   {
    "name": "Adrift",
@@ -6872,14 +6882,14 @@
    "url": "",
    "abi": "",
    "size": 614938,
-   "pkg": "https://thefirmwarehub.com/fw/adrift-0.3.0.fwsc",
-   "pkgVersion": "0.3.0",
+   "pkg": "https://thefirmwarehub.com/fw/adrift-0.4.0.fwsc",
+   "pkgVersion": "0.4.0",
    "license": "MPL-2.0",
    "added": "2026-11-13",
-   "updated": "2026-11-15",
-   "clock": 52,
+   "updated": "2026-11-16",
+   "clock": 77,
    "midiCh": 1,
-   "calibPkg": "https://thefirmwarehub.com/fw/adrift-0.3.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/adrift-0.4.0.fwsc"
   },
   {
    "name": "AISLING FX-1",

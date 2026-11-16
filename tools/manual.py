@@ -14,7 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS, OUT = sys.argv[1], sys.argv[2]
-VERSION = "1.4.2"
+VERSION = "1.4.3"
 TMP = os.path.join(ROOT, "tools", "manual_assets"); os.makedirs(TMP, exist_ok=True)
 FONTS = os.path.join(ROOT, "assets", "fonts")
 for n, f in (("Pop", "Poppins-Regular"), ("PopL", "Poppins-Light"), ("PopM", "Poppins-Medium"), ("PopB", "Poppins-Bold"),
@@ -337,8 +337,10 @@ T = dict(
         "le double, de 120 à 240 MHz. Une horloge plus haute n'améliore pas le son : elle demande plus de calcul à l'ordinateur et peut faire craquer. "
         "Pendant le jeu, FM-9 surveille l'émulation (ligne <b>Emulation</b> en bas du menu Firmware : vitesse par rapport au temps réel, trous) : "
         "si le firmware manque de temps, il monte l'horloge ; si l'ordinateur ne suit plus, il la baisse, sans descendre sous le minimum du firmware. "
+        "Pour un firmware inconnu, l'horloge mesurée s'applique dès la fin de son calibrage ; si l'ordinateur ne suit pas, FM-9 descend directement "
+        "à ce qu'il peut tenir, jusqu'à 60 MHz pour les firmwares les plus gourmands. "
         "Le changement se fait quand rien ne joue (le firmware redémarre en une à deux secondes, ses sauvegardes restent) et reste retenu pour ce firmware. "
-        "On peut aussi fixer 120, 160, 240, 360 ou 480 MHz. "
+        "On peut aussi fixer 60, 80, 120, 160, 240, 360 ou 480 MHz. "
         "En bas de chaque sous-menu, <b>Save ... as default</b> enregistre l'horloge ou l'avance choisie : toute nouvelle instance de FM-9 démarre avec "
         "(un projet garde ses propres réglages) ; la ligne devient alors « Default: ... ». "
         "<b>Supprimer un firmware</b> : la corbeille de sa fiche dans le catalogue (une confirmation est demandée). "

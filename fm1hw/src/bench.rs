@@ -12,7 +12,7 @@ fn main() {
     let mut err = [0i8; 256];
     let m = fm1hw::fm1hw_boot(pkg.as_ptr(), pkg.len(), mhz, err.as_mut_ptr(), 256);
     if m.is_null() { println!("BOOTFAIL"); return; }
-    fm1hw::fm1hw_master(m, 900);
+    fm1hw::fm1hw_master(m, std::env::var("MASTER").ok().and_then(|v| v.parse().ok()).unwrap_or(900));
     let mut buf = vec![0i16; 65536];
     let mut audio: Vec<i16> = Vec::new();
     let (h0, c0, _) = fm1hw::stats(m);
@@ -49,8 +49,9 @@ fn main() {
             if t == 5 { fm1hw::fm1hw_key(m, 12, 0, 0); }
             if t >= 8 {
                 let base = 48 + ((t / 4) % 4) as u8 * 3;
-                for k in 0..4u8 { for b in [0x80u8, base.wrapping_sub(3) + k * 4, 0] { fm1hw::fm1hw_midi(m, b); } }
-                for k in 0..4u8 { for b in [0x90u8, base + k * 4, 100] { fm1hw::fm1hw_midi(m, b); } }
+                let nn: u8 = std::env::var("NOTES").ok().and_then(|v| v.parse().ok()).unwrap_or(4);
+                for k in 0..nn { for b in [0x80u8, base.wrapping_sub(3) + k * 4, 0] { fm1hw::fm1hw_midi(m, b); } }
+                for k in 0..nn { for b in [0x90u8, base + k * 4, 100] { fm1hw::fm1hw_midi(m, b); } }
             }
         }
     }
@@ -68,6 +69,8 @@ fn main() {
     }
     let emu = ((audio.len() - audio_from) / 2) as f64 / 44100.0;
     let peak = meas.iter().map(|v| v.unsigned_abs()).max().unwrap_or(0);
+    let clip = meas.iter().filter(|v| v.unsigned_abs() >= 32000).count();
+    println!("clip {} / {}", clip, meas.len());
     let _ = (h0, c0);
     println!("speed {:.2} lead {:.0}ms late {}/{} half {} skip {:.0}% peak {}", emu / wall_meas.max(1e-9), lead * 1000.0, late, halves, per / 2,
              100.0 * (s1 - sm0) as f64 / (c1 - cm0).max(1) as f64, peak);

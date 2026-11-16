@@ -2125,9 +2125,10 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             // Auto : l'horloge mesuree pour chaque firmware (catalogue ou calibrage), ajustee pendant le jeu
             clk.addItem (845, "Auto (set for each firmware)" + String (mhz == 0 && running > 0 ? "  -  now " + String (running) + " MHz" : String()), true, mhz == 0);
             clk.addSeparator();
-            const int fixed[] = { 120, 160, 240, 360, 480 };
-            const char* hint[] = { " (light, less CPU)", "", " (like the FM-1)", "", " (heavy firmwares, more CPU)" };
-            for (int k = 0; k < 5; ++k) clk.addItem (846 + k, String (fixed[k]) + " MHz" + hint[k], true, mhz == fixed[k]);
+            const int fixed[] = { 60, 80, 120, 160, 240, 360, 480 };
+            const int ids[] = { 843, 844, 846, 847, 848, 849, 850 };
+            const char* hint[] = { " (least CPU)", "", "", "", " (like the FM-1)", "", " (heavy firmwares, more CPU)" };
+            for (int k = 0; k < 7; ++k) clk.addItem (ids[k], String (fixed[k]) + " MHz" + hint[k], true, mhz == fixed[k]);
             clk.addSeparator();
             const int dm = fm9::FirmwareHost::defaultMhz();
             auto clkName = [] (int m) { return m <= 0 ? String ("Auto") : String (m) + " MHz"; };
@@ -2399,14 +2400,15 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
                 fm9::FirmwareHost::saveDefaultBuffer (fm9::FirmwareHost::hwAutoMargin().load(), fm9::FirmwareHost::hwMargin().load());
                 ed.popup ("Default buffer", fm9::FirmwareHost::hwAutoMargin().load() ? "Automatic" : String (juce::roundToInt (fm9::FirmwareHost::hwMargin().load() / 44.1)) + " ms");
             }
-            else if (r >= 845 && r <= 850)
+            else if (r >= 843 && r <= 850)
             {
-                static const int vals[] = { 0, 120, 160, 240, 360, 480 };
-                fm9::FirmwareHost::hwMhz().store (vals[r - 845]);
+                static const int vals[] = { 60, 80, 0, 120, 160, 240, 360, 480 };
+                const int v = vals[r - 843];
+                fm9::FirmwareHost::hwMhz().store (v);
                 const auto cur = pr.getFirmwareName();                               // redemarre le firmware a la nouvelle horloge
                 if (cur.endsWith (fm9::FirmwareInstaller::hardwareSuffix)) ed.activateFirmware (cur);
                 const int now = pr.firmware() != nullptr ? pr.firmware()->liveMhz.load() : 0;
-                ed.popup ("Chip clock", vals[r - 845] == 0 ? "Auto" + String (now > 0 ? " (" + String (now) + " MHz)" : String()) : String (vals[r - 845]) + " MHz");
+                ed.popup ("Chip clock", v == 0 ? "Auto" + String (now > 0 ? " (" + String (now) + " MHz)" : String()) : String (v) + " MHz");
             }
             else if (r == 858)
             {

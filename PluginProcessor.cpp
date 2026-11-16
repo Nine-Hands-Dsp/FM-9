@@ -165,8 +165,12 @@ void FM9Processor::autoTune (double now)
         target = juce::jmin (fm9::FirmwareHost::maxMhz, (mhz * 4 / 3 + 19) / 20 * 20);
     else if ((slowSecs >= 3 || starvedSecs >= 3) && lateSecs == 0)         // l'ordinateur ne suit pas : moins de calcul
     {
-        const int floor = prof.minMhz > 0 ? juce::jmax (80, (prof.minMhz * 5 / 4 + 19) / 20 * 20) : 160;
-        const int lower = juce::jmax (floor, (mhz * 3 / 4) / 20 * 20);
+        // le calcul suit l'horloge : on descend d'un coup a ce que l'ordinateur tient (vitesse mesuree, 20 % de marge),
+        // sans passer sous le minimum du firmware (+15 %)
+        const int floor = prof.minMhz > 0 ? juce::jmax (60, (prof.minMhz * 115 / 100 + 19) / 20 * 20) : 120;
+        int lower = (mhz * 3 / 4) / 20 * 20;
+        if (speed > 0.05f) lower = juce::jmin (lower, (int) (mhz * speed * 0.8f) / 20 * 20);
+        lower = juce::jmax (floor, lower);
         if (lower < mhz) target = lower;
     }
     if (target > 0 && target != wantMhz.load())
@@ -568,6 +572,9 @@ void FM9Processor::timerCallback()
             const auto prof = fm9::FirmwareHost::profileOf (stem);
             fwChannels.store (prof.channels);
             fwMidiKnown.store (prof.minMhz >= 0);
+            // calibrage termine pendant le jeu : l'horloge Auto mesuree s'applique tout de suite (des que rien ne joue)
+            if (auto* f = fwOwner.get(); f != nullptr && fm9::FirmwareHost::hwMhz().load() == 0 && wantMhz.load() == 0)
+                if (const int c = fm9::FirmwareHost::clockFor (prof); c != f->liveMhz.load() && f->liveMhz.load() > 0) wantMhz.store (c);
         }
     }
     autoTune (now);

@@ -519,6 +519,41 @@ int main (int argc, char** argv)
         }
         return 0;
     }
+    if (args.contains ("--tunetest"))
+    {
+        // horloge Auto en situation : firmware inconnu, calibrage en arriere-plan, reglage pendant le jeu (temps reel)
+        FM9Processor p; p.setRateAndBufferSizeDetails (48000.0, 512); p.prepareToPlay (48000.0, 512);
+        juce::String err;
+        const auto dest = fm9::FirmwareInstaller::installPackage (juce::File (args[args.indexOf ("--tunetest") + 1]), err);
+        const auto name = dest.getFileNameWithoutExtension() + fm9::FirmwareInstaller::hardwareSuffix;
+        fm9::FirmwareHost::storeProfile (dest.getFileNameWithoutExtension(), {});
+        fm9::FirmwareHost::hwMhz().store (0);
+        if (! p.activateFirmware (name, err)) { std::printf ("tunetest fail %s\n", err.toRawUTF8()); return 1; }
+        juce::AudioBuffer<float> b (2, 512);
+        const double t1 = juce::Time::getMillisecondCounterHiRes();
+        const int secs = args[args.indexOf ("--tunetest") + 2].getIntValue();
+        int lastMhz = -1;
+        for (int i = 0; i < secs * 94; ++i)
+        {
+            juce::MidiBuffer e;
+            p.processBlock (b, e);
+            const double due = t1 + (i + 1) * 512.0 / 48.0, now = juce::Time::getMillisecondCounterHiRes();
+            if (due > now) juce::Thread::sleep ((int) (due - now));
+            if (i % 94 == 0)
+            {
+                p.tickForTest();
+                auto* fw = p.firmware();
+                if (fw->liveMhz.load() != lastMhz || i % (94 * 10) == 0)
+                {
+                    lastMhz = fw->liveMhz.load();
+                    std::printf ("t=%3ds  %3d MHz  vitesse %.2f  trous %d  calibrage %s\n", i / 94, lastMhz, fw->liveSpeed.load(), fw->liveStarved.load(),
+                                 fm9::FirmwareHost::isCalibrating (dest.getFileNameWithoutExtension()) ? "en cours" : "fini");
+                    std::fflush (stdout);
+                }
+            }
+        }
+        return 0;
+    }
     if (args.contains ("--hubkeys"))
     {
         for (auto l : { "https://thefirmwarehub.com/firmware/argo/", "https://play.thefirmwarehub.com/?fw=zp12n", "https://thefirmwarehub.com/fw/argo-1.8.3.fwsc", "Argo", "https://thefirmwarehub.com/" })

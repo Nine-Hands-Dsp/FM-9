@@ -392,7 +392,9 @@ void FM9Editor::recomposeFace()
     faceDirty = false;
     if (! baseScaled.isValid() || ! mapsScaled.isValid()) return;
     const int pw = baseScaled.getWidth(), ph = baseScaled.getHeight();
-    Image face (Image::RGB, pw, ph, false);
+    // ARGB (4 octets par pixel partout) : une image RGB n'a pas la meme taille de pixel partout (3 octets sous Windows,
+    // 4 sous macOS) et l'ecrire en PixelRGB tassait la facade aux 3/4 de la largeur sur Mac (le reste : memoire non ecrite)
+    Image face (Image::ARGB, pw, ph, false);
     {
         Image::BitmapData bb (baseScaled, Image::BitmapData::readOnly), bm (mapsScaled, Image::BitmapData::readOnly), bo (face, Image::BitmapData::writeOnly);
         // ~1,5 million de pixels en entier : quelques ms, fait par le timer seulement
@@ -404,7 +406,7 @@ void FM9Editor::recomposeFace()
         {
             auto* b = reinterpret_cast<const PixelARGB*> (bb.getLinePointer (y));
             auto* m = reinterpret_cast<const PixelARGB*> (bm.getLinePointer (y));
-            auto* o = reinterpret_cast<PixelRGB*> (bo.getLinePointer (y));
+            auto* o = reinterpret_cast<PixelARGB*> (bo.getLinePointer (y));
             for (int x = 0; x < pw; ++x)
             {
                 const int ms = m[x].getRed(), mp = m[x].getGreen(), mk = m[x].getBlue();

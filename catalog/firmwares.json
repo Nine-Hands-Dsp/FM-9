@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/aroum/fm1-custom-fw",
- "generated": "2026-11-16 05:42",
+ "generated": "2026-11-17 05:13",
  "firmwares": [
   {
    "name": "FM-1 original firmware",
@@ -21,7 +21,8 @@
    "vendor": true,
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc"
+   "calibPkg": "https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc",
+   "slice": 8192
   },
   {
    "name": "Felucca",
@@ -43,7 +44,8 @@
    "clock": 52,
    "midiCh": 15,
    "calibPkg": "https://thefirmwarehub.com/fw/felucca-1.8.2.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "Felucca [Salt]",
@@ -64,7 +66,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/salt-0.9-salt14.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/salt-0.9-salt14.fwsc",
+   "slice": 2048
   },
   {
    "name": "Melodee",
@@ -85,7 +88,8 @@
    "added": "2026-10-08",
    "clock": 115,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/melodee-1.6.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/melodee-1.6.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "ChoralRoot FM-1",
@@ -107,7 +111,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/choralroot-0.41.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/choralroot-0.41.fwsc",
+   "slice": 8192
   },
   {
    "name": "X0X",
@@ -128,7 +133,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 62,
-   "calibPkg": "https://thefirmwarehub.com/fw/x0x-1.2.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/x0x-1.2.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "GHOULBOX 2.0",
@@ -149,7 +155,8 @@
    "added": "2026-10-09",
    "clock": 102,
    "midiCh": 127,
-   "calibPkg": "https://thefirmwarehub.com/fw/ghoulbox-2.4.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/ghoulbox-2.4.fwsc",
+   "slice": 2048
   },
   {
    "name": "Jangada",
@@ -170,7 +177,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/jangada-1.0.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/jangada-1.0.1.fwsc",
+   "slice": 8192
   },
   {
    "name": "REDACTED",
@@ -205,7 +213,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/hortator-1.0.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/hortator-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "April OS",
@@ -240,7 +249,8 @@
    "added": "2026-10-09",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/waveloop-1.0.5.2-midi23.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/waveloop-1.0.5.2-midi23.fwsc",
+   "slice": 2048
   },
   {
    "name": "Rainbow mode",
@@ -255,14 +265,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+ade60a23.fwsc",
+   "pkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+b7220021.fwsc",
    "pkgVersion": "1.1.5-rb",
    "license": "GPL-3.0",
    "added": "2026-10-12",
    "clock": 102,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+ade60a23.fwsc",
-   "updated": "2026-11-16"
+   "calibPkg": "https://thefirmwarehub.com/fw/rainbow-1.1.5-rb+b7220021.fwsc",
+   "updated": "2026-11-17",
+   "slice": 2048
   },
   {
    "name": "fm1-chord",
@@ -283,7 +294,8 @@
    "added": "2026-10-12",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/chord-0.3.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/chord-0.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "DUELL",
@@ -299,13 +311,15 @@
    "abi": "web",
    "size": 942328,
    "verified": "exports (site), start-up checked by FM-9 at install",
-   "pkg": "https://thefirmwarehub.com/fw/duell-1.2.fwsc",
-   "pkgVersion": "1.2",
+   "pkg": "https://thefirmwarehub.com/fw/duell-1.3.1.fwsc",
+   "pkgVersion": "1.3.1",
    "license": "GPL-3.0",
    "added": "2026-10-13",
    "clock": 52,
    "midiCh": 1,
-   "calibPkg": "https://thefirmwarehub.com/fw/duell-1.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/duell-1.3.1.fwsc",
+   "updated": "2026-11-17",
+   "slice": 2048
   },
   {
    "name": "MAKU (幕間機)",
@@ -327,7 +341,8 @@
    "added": "2026-10-12",
    "clock": 115,
    "midiCh": 1,
-   "calibPkg": "https://thefirmwarehub.com/fw/maku-1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/maku-1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Polly",
@@ -349,7 +364,8 @@
    "clock": 52,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/polly-0.6.4.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "TRIBE (fm1-tribe)",
@@ -370,7 +386,8 @@
    "added": "2026-10-13",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/tribe-0.3-beta.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/tribe-0.3-beta.fwsc",
+   "slice": 2048
   },
   {
    "name": "Golana",
@@ -392,7 +409,8 @@
    "added": "2026-10-19",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/golana-1.3.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/golana-1.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "FANTASMA / Pelucco",
@@ -422,14 +440,15 @@
    "url": "https://raw.githubusercontent.com/illuminus5/skiff/gh-pages/try/felucca.wasm",
    "abi": "web",
    "size": 1083178,
-   "pkg": "https://thefirmwarehub.com/fw/skiff-2.6.fwsc",
-   "pkgVersion": "2.6",
+   "pkg": "https://thefirmwarehub.com/fw/skiff-2.7.fwsc",
+   "pkgVersion": "2.7",
    "license": "GPL-3.0",
    "added": "2026-10-13",
    "clock": 52,
    "midiCh": 63,
-   "calibPkg": "https://thefirmwarehub.com/fw/skiff-2.6.fwsc",
-   "updated": "2026-11-13"
+   "calibPkg": "https://thefirmwarehub.com/fw/skiff-2.7.fwsc",
+   "updated": "2026-11-17",
+   "slice": 2048
   },
   {
    "name": "Felucca 8 Patterns",
@@ -451,7 +470,8 @@
    "clock": 52,
    "midiCh": 15,
    "calibPkg": "https://thefirmwarehub.com/fw/felucca8-1.8.5.fwsc",
-   "updated": "2026-11-16"
+   "updated": "2026-11-16",
+   "slice": 2048
   },
   {
    "name": "LCD-4",
@@ -488,7 +508,8 @@
    "clock": 52,
    "midiCh": 15,
    "calibPkg": "https://thefirmwarehub.com/fw/caravel-0.13.0.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "PIGEON",
@@ -510,7 +531,8 @@
    "added": "2026-10-15",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/pigeon-0.5.0-beta.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/pigeon-0.5.0-beta.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "NOIZ DEMONS",
@@ -531,7 +553,8 @@
    "added": "2026-10-15",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/noizdemons-666.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/noizdemons-666.fwsc",
+   "slice": 2048
   },
   {
    "name": "Tuna",
@@ -552,7 +575,8 @@
    "added": "2026-10-16",
    "clock": 90,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/tuna-1.2-6f9a6dd.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/tuna-1.2-6f9a6dd.fwsc",
+   "slice": 2048
   },
   {
    "name": "X0X-RMX",
@@ -573,7 +597,8 @@
    "added": "2026-10-17",
    "clock": 52,
    "midiCh": 14,
-   "calibPkg": "https://thefirmwarehub.com/fw/x0xrmx-1.1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/x0xrmx-1.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "DUB-1",
@@ -594,7 +619,8 @@
    "added": "2026-10-19",
    "clock": 90,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/dub-1.4.3.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/dub-1.4.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "Unholy Union",
@@ -615,7 +641,8 @@
    "added": "2026-10-19",
    "clock": 102,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/unholy-0.2.3.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/unholy-0.2.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "Tessera",
@@ -630,14 +657,15 @@
    "url": "https://raw.githubusercontent.com/Rastapopolix/tessera/main/docs/classic/webapp/sim/melodee.wasm",
    "abi": "web",
    "size": 1050713,
-   "pkg": "https://thefirmwarehub.com/fw/tessera-3.5.3.fwsc",
-   "pkgVersion": "3.5.3",
+   "pkg": "https://thefirmwarehub.com/fw/tessera-3.6.1.fwsc",
+   "pkgVersion": "3.6.1",
    "license": "GPL-3.0",
    "added": "2026-10-23",
-   "clock": 90,
+   "clock": 102,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/tessera-3.5.3.fwsc",
-   "updated": "2026-11-14"
+   "calibPkg": "https://thefirmwarehub.com/fw/tessera-3.6.1.fwsc",
+   "updated": "2026-11-17",
+   "slice": 8192
   },
   {
    "name": "REGGAE-OS",
@@ -703,7 +731,8 @@
    "verified": "built by FM-9 from gaumondp/patricktronics (branch init, commit a6e5e28472fd), started in FM-9",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/gaumondp-patricktronics.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/gaumondp-patricktronics.fwsc",
+   "slice": 2048
   },
   {
    "name": "FMini-1",
@@ -725,7 +754,8 @@
    "clock": 52,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/fmini-2.6.0.fwsc",
-   "updated": "2026-11-16"
+   "updated": "2026-11-16",
+   "slice": 2048
   },
   {
    "name": "Clipper",
@@ -746,7 +776,8 @@
    "added": "2026-10-22",
    "clock": 102,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/clipper-1.3.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/clipper-1.3.1.fwsc",
+   "slice": 8192
   },
   {
    "name": "Felucca Wavetable Odeath Mod",
@@ -764,7 +795,8 @@
    "pkg": "https://raw.githubusercontent.com/gybe808-dotcom/FeluccaWavetableOdeathMod/main/firmware/felucca.fwsc",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://raw.githubusercontent.com/gybe808-dotcom/FeluccaWavetableOdeathMod/main/firmware/felucca.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/gybe808-dotcom/FeluccaWavetableOdeathMod/main/firmware/felucca.fwsc",
+   "slice": 2048
   },
   {
    "name": "AmbWave",
@@ -797,7 +829,8 @@
    "pkg": "https://raw.githubusercontent.com/jamesusmusic/fm1-studio-tess/main/performance6/rollback/studio-melodee-tess-1.4.1-dual-audio5.fwsc",
    "clock": 152,
    "midiCh": 1,
-   "calibPkg": "https://raw.githubusercontent.com/jamesusmusic/fm1-studio-tess/main/performance6/rollback/studio-melodee-tess-1.4.1-dual-audio5.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/jamesusmusic/fm1-studio-tess/main/performance6/rollback/studio-melodee-tess-1.4.1-dual-audio5.fwsc",
+   "slice": 8192
   },
   {
    "name": "Gnomad Synth V1",
@@ -817,7 +850,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 360,
    "midiCh": 65535,
-   "calibPkg": "https://github.com/kpalaniuk/gnomad-firmware/releases/download/v1.0.0-r12/gnomad-v1-115e11e.fwsc"
+   "calibPkg": "https://github.com/kpalaniuk/gnomad-firmware/releases/download/v1.0.0-r12/gnomad-v1-115e11e.fwsc",
+   "slice": 2048
   },
   {
    "name": "Araminta",
@@ -855,7 +889,8 @@
    "added": "2026-10-25",
    "clock": 127,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/estampie-0.3.8.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/estampie-0.3.8.fwsc",
+   "slice": 2048
   },
   {
    "name": "Mini-Tone",
@@ -876,7 +911,8 @@
    "added": "2026-10-19",
    "clock": 52,
    "midiCh": 127,
-   "calibPkg": "https://thefirmwarehub.com/fw/minitone-1.0.5.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/minitone-1.0.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "Felucca MPE",
@@ -894,7 +930,8 @@
    "pkg": "https://raw.githubusercontent.com/stanleygurvich/FeluccaMPE/main/prebuilt/felucca-mpe-1.6.1.fwsc",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://raw.githubusercontent.com/stanleygurvich/FeluccaMPE/main/prebuilt/felucca-mpe-1.6.1.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/stanleygurvich/FeluccaMPE/main/prebuilt/felucca-mpe-1.6.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "TamaMPE",
@@ -915,7 +952,8 @@
    "verified": "built by FM-9 from tamabotmusic/TamaMPE (branch feature/web-emulator, commit fa2609e1a203), started in FM-9",
    "clock": 152,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/tamabotmusic-TamaMPE.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/tamabotmusic-TamaMPE.fwsc",
+   "slice": 8192
   },
   {
    "name": "Blue Hare",
@@ -936,7 +974,8 @@
    "verified": "built by FM-9 from TristanoSuriani/fel-tracker (branch blue-hare, commit 35c7a230b542), started in FM-9",
    "clock": 102,
    "midiCh": 31,
-   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/TristanoSuriani-fel-tracker.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/TristanoSuriani-fel-tracker.fwsc",
+   "slice": 2048
   },
   {
    "name": "CRT-4",
@@ -1061,7 +1100,8 @@
    "verified": "built by FM-9 from briwil/Felucca (branch cesari, commit 3dca9841e437), started in FM-9",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/briwil-Felucca.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/briwil-Felucca.fwsc",
+   "slice": 2048
   },
   {
    "name": "ChoralRoot J-6",
@@ -1081,7 +1121,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 152,
    "midiCh": 3,
-   "calibPkg": "https://github.com/EremanSim/ChoralRootj-6/releases/download/v0.23-j6/choralroot-0.23-j6.fwsc"
+   "calibPkg": "https://github.com/EremanSim/ChoralRootj-6/releases/download/v0.23-j6/choralroot-0.23-j6.fwsc",
+   "slice": 2048
   },
   {
    "name": "more chords!",
@@ -1099,7 +1140,8 @@
    "pkg": "https://raw.githubusercontent.com/rosen-wav/more-chords-M-VAVE-FM-1-Custom-Firmware/main/site/firmware/more-chords-v61-e17e00294181.fwsc",
    "clock": 152,
    "midiCh": 3,
-   "calibPkg": "https://raw.githubusercontent.com/rosen-wav/more-chords-M-VAVE-FM-1-Custom-Firmware/main/site/firmware/more-chords-v61-e17e00294181.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/rosen-wav/more-chords-M-VAVE-FM-1-Custom-Firmware/main/site/firmware/more-chords-v61-e17e00294181.fwsc",
+   "slice": 8192
   },
   {
    "name": "fm1-amy / X0X AMY",
@@ -1120,7 +1162,8 @@
    "added": "2026-11-11",
    "clock": 102,
    "midiCh": 1,
-   "calibPkg": "https://thefirmwarehub.com/fw/fm1amy-0.1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fm1amy-0.1.0.fwsc",
+   "slice": 8192
   },
   {
    "name": "OrganVave-1",
@@ -1154,7 +1197,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 152,
    "midiCh": 0,
-   "calibPkg": "https://github.com/davidpryan/haunted-fm1/releases/download/v0.1/halflight-0.1.fwsc"
+   "calibPkg": "https://github.com/davidpryan/haunted-fm1/releases/download/v0.1/halflight-0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "FM-PLAITS",
@@ -1174,7 +1218,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 77,
    "midiCh": 1,
-   "calibPkg": "https://narti-live.github.io/fm1-fm-plaits/install/FM-PLAITS.fwsc"
+   "calibPkg": "https://narti-live.github.io/fm1-fm-plaits/install/FM-PLAITS.fwsc",
+   "slice": 2048
   },
   {
    "name": "Tessera (Melodee Tess)",
@@ -1192,7 +1237,8 @@
    "pkg": "https://raw.githubusercontent.com/Rastapopolix/melodee-tess/main/releases/melodee-tess.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/Rastapopolix/melodee-tess/main/releases/melodee-tess.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Rastapopolix/melodee-tess/main/releases/melodee-tess.fwsc",
+   "slice": 2048
   },
   {
    "name": "1971",
@@ -1213,7 +1259,8 @@
    "verified": "built by FM-9 from synthi/fm1-1971 (branch fw-1971, commit d422a998f2d9), started in FM-9",
    "clock": 152,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/synthi-fm1-1971.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/synthi-fm1-1971.fwsc",
+   "slice": 8192
   },
   {
    "name": "Haave",
@@ -1245,7 +1292,8 @@
    "pkg": "https://raw.githubusercontent.com/bunglesociety/modular-one/main/docs/firmware/modular-one-0.3.fwsc",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://raw.githubusercontent.com/bunglesociety/modular-one/main/docs/firmware/modular-one-0.3.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/bunglesociety/modular-one/main/docs/firmware/modular-one-0.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "MEOW-1",
@@ -1266,7 +1314,8 @@
    "verified": "built by FM-9 from JB-Interactive/Felucca-Meow (branch main, commit f21d6d69e88e), started in FM-9",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/JB-Interactive-Felucca-Meow.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Nine-Hands-Dsp/FM-9/main/catalog/builds/JB-Interactive-Felucca-Meow.fwsc",
+   "slice": 2048
   },
   {
    "name": "NCC (Novation Circuit Companion)",
@@ -1281,7 +1330,14 @@
    "url": "https://raw.githubusercontent.com/fenderberg/fm1-nc-companion/gh-pages/webapp/try/felucca.wasm",
    "abi": "web",
    "size": 656789,
-   "pkg": "https://raw.githubusercontent.com/fenderberg/fm1-nc-companion/main/firmware/ncc-0.5.fwsc"
+   "pkg": "https://thefirmwarehub.com/fw/nccnovationcircuitcompan-0.7.fwsc",
+   "added": "2026-11-16",
+   "pkgVersion": "0.7",
+   "updated": "2026-11-17",
+   "clock": 52,
+   "midiCh": 12,
+   "calibPkg": "https://thefirmwarehub.com/fw/nccnovationcircuitcompan-0.7.fwsc",
+   "slice": 2048
   },
   {
    "name": "Golana DZ Edition",
@@ -1302,7 +1358,8 @@
    "added": "2026-10-22",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/golanadz-0.1.0-beta.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/golanadz-0.1.0-beta.fwsc",
+   "slice": 2048
   },
   {
    "name": "Elixir",
@@ -1323,7 +1380,8 @@
    "clock": 52,
    "midiCh": 639,
    "calibPkg": "https://thefirmwarehub.com/fw/elixir-1.4.1.fwsc",
-   "updated": "2026-11-16"
+   "updated": "2026-11-16",
+   "slice": 8192
   },
   {
    "name": "PALEOTONE",
@@ -1353,11 +1411,11 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/bb1-2.3.fwsc",
-   "pkgVersion": "2.3",
+   "pkg": "https://thefirmwarehub.com/fw/bb1-2.3-editor.1.fwsc",
+   "pkgVersion": "2.3-editor.1",
    "license": "GPL-3.0",
    "added": "2026-10-30",
-   "updated": "2026-11-14"
+   "updated": "2026-11-17"
   },
   {
    "name": "RIFT",
@@ -1395,7 +1453,8 @@
    "clock": 102,
    "midiCh": 0,
    "calibPkg": "https://thefirmwarehub.com/fw/veffbox-0.11.0.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "SPAMPY",
@@ -1417,7 +1476,8 @@
    "clock": 90,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/spampy-1.1-r058.fwsc",
-   "updated": "2026-11-16"
+   "updated": "2026-11-16",
+   "slice": 2048
   },
   {
    "name": "Big Beat Studio BB-BOB",
@@ -1465,7 +1525,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://github.com/TexasRADIO/compas-firmware/releases/download/compas-v1.1/compas-1.1-en.fwsc"
+   "calibPkg": "https://github.com/TexasRADIO/compas-firmware/releases/download/compas-v1.1/compas-1.1-en.fwsc",
+   "slice": 2048
   },
   {
    "name": "SLOOP",
@@ -1486,7 +1547,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/sloop-2.8.5.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/sloop-2.8.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "sloopDX",
@@ -1507,7 +1569,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/sloopdx-4.0.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/sloopdx-4.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "FM1 Move",
@@ -1525,7 +1588,8 @@
    "pkg": "https://raw.githubusercontent.com/Nicodesy06/FM1-MOVE/fm1-move/dev/docs/firmware/sloop-2.6.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/Nicodesy06/FM1-MOVE/fm1-move/dev/docs/firmware/sloop-2.6.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Nicodesy06/FM1-MOVE/fm1-move/dev/docs/firmware/sloop-2.6.fwsc",
+   "slice": 2048
   },
   {
    "name": "FM1 Quest",
@@ -1546,7 +1610,8 @@
    "added": "2026-10-18",
    "clock": 52,
    "midiCh": 65534,
-   "calibPkg": "https://thefirmwarehub.com/fw/fm1quest-42.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fm1quest-42.fwsc",
+   "slice": 2048
   },
   {
    "name": "JIANT FM",
@@ -1568,7 +1633,8 @@
    "clock": 52,
    "midiCh": 15,
    "calibPkg": "https://thefirmwarehub.com/fw/jiant-V10.7.42.fwsc",
-   "updated": "2026-11-16"
+   "updated": "2026-11-16",
+   "slice": 2048
   },
   {
    "name": "ORBIT",
@@ -1589,7 +1655,8 @@
    "added": "2026-10-13",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/orbit-1.0.1B.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/orbit-1.0.1B.fwsc",
+   "slice": 2048
   },
   {
    "name": "NoteSorcery",
@@ -1607,7 +1674,8 @@
    "pkg": "https://raw.githubusercontent.com/catacombius/NoteSorcery/main/docs/firmware/sloop-2.5.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/catacombius/NoteSorcery/main/docs/firmware/sloop-2.5.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/catacombius/NoteSorcery/main/docs/firmware/sloop-2.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "SLOOP ALG",
@@ -1627,7 +1695,8 @@
    "license": "none stated (a SLOOP fork)",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://shaw-core.github.io/Sloop_ALG02/firmware/sloop-ALG05-TEST.fwsc"
+   "calibPkg": "https://shaw-core.github.io/Sloop_ALG02/firmware/sloop-ALG05-TEST.fwsc",
+   "slice": 2048
   },
   {
    "name": "FM80S",
@@ -1645,7 +1714,8 @@
    "pkg": "https://raw.githubusercontent.com/y6zkcqnf5r-hue/fm1-fm80s/main/docs/firmware/sloop-2.5.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/y6zkcqnf5r-hue/fm1-fm80s/main/docs/firmware/sloop-2.5.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/y6zkcqnf5r-hue/fm1-fm80s/main/docs/firmware/sloop-2.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "SLOOP DX7 Banks",
@@ -1666,7 +1736,8 @@
    "added": "2026-10-09",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/sloopbanks-2.5-b28-test.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/sloopbanks-2.5-b28-test.fwsc",
+   "slice": 2048
   },
   {
    "name": "SLOOP Floyd FM",
@@ -1687,7 +1758,8 @@
    "added": "2026-10-09",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/floyd-2.4.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/floyd-2.4.fwsc",
+   "slice": 2048
   },
   {
    "name": "SLICE64-FM",
@@ -1722,7 +1794,8 @@
    "added": "2026-10-14",
    "clock": 77,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/winampfm-0.12.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/winampfm-0.12.fwsc",
+   "slice": 2048
   },
   {
    "name": "No Man Sky FM",
@@ -1743,7 +1816,8 @@
    "added": "2026-10-18",
    "clock": 77,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/nmsfm-0.9.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/nmsfm-0.9.fwsc",
+   "slice": 2048
   },
   {
    "name": "MYCELIUM",
@@ -1764,7 +1838,8 @@
    "added": "2026-10-14",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/mycelium-1.0-test.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/mycelium-1.0-test.fwsc",
+   "slice": 2048
   },
   {
    "name": "GR!MM",
@@ -1785,7 +1860,8 @@
    "added": "2026-10-18",
    "clock": 52,
    "midiCh": 63,
-   "calibPkg": "https://thefirmwarehub.com/fw/grimm-2.0.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/grimm-2.0.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "TheReFmB1rth",
@@ -1805,7 +1881,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 90,
    "midiCh": 0,
-   "calibPkg": "https://github.com/AlexanderSeel/TheReFmB1rth/releases/download/v0.1.0-beta.18/TheReFmB1rth-experimental.fwsc"
+   "calibPkg": "https://github.com/AlexanderSeel/TheReFmB1rth/releases/download/v0.1.0-beta.18/TheReFmB1rth-experimental.fwsc",
+   "slice": 2048
   },
   {
    "name": "Kawa Tracker",
@@ -1824,7 +1901,8 @@
    "added": "2026-10-20",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://raw.githubusercontent.com/Guizmoh/Kawa-Tracker-Fm1/main/kawa-0.10.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Guizmoh/Kawa-Tracker-Fm1/main/kawa-0.10.fwsc",
+   "slice": 2048
   },
   {
    "name": "BREAK//174 (Fm1dnbchatgpt)",
@@ -1842,7 +1920,8 @@
    "pkg": "https://raw.githubusercontent.com/EremanSim/Fm1dnbchatgpt/main/releases/break174-0.2.0-alpha.fwsc",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://raw.githubusercontent.com/EremanSim/Fm1dnbchatgpt/main/releases/break174-0.2.0-alpha.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/EremanSim/Fm1dnbchatgpt/main/releases/break174-0.2.0-alpha.fwsc",
+   "slice": 2048
   },
   {
    "name": "Loom FM-1",
@@ -1863,7 +1942,8 @@
    "added": "2026-10-26",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/loomfm1-0.1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/loomfm1-0.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Ravel FM-1",
@@ -1885,7 +1965,8 @@
    "clock": 52,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/ravel-1.41.2.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "Bunker Evolved",
@@ -1906,7 +1987,8 @@
    "added": "2026-10-19",
    "clock": 102,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/bunker-1.0.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/bunker-1.0.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "MASIF",
@@ -1924,7 +2006,8 @@
    "pkg": "https://raw.githubusercontent.com/thecemeterygates/masif-fm1/main/web/masif/firmware/masif-0.1.fwsc",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://raw.githubusercontent.com/thecemeterygates/masif-fm1/main/web/masif/firmware/masif-0.1.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/thecemeterygates/masif-fm1/main/web/masif/firmware/masif-0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Cut-A-Dor",
@@ -1945,7 +2028,8 @@
    "added": "2026-10-19",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/cutador-1.2.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/cutador-1.2.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "fm-dub",
@@ -1963,7 +2047,8 @@
    "pkg": "https://raw.githubusercontent.com/imijes/fm-dub/main/docs/firmware/sloop-2.5.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/imijes/fm-dub/main/docs/firmware/sloop-2.5.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/imijes/fm-dub/main/docs/firmware/sloop-2.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "Synthesthetic",
@@ -1982,7 +2067,8 @@
    "pkg": "https://raw.githubusercontent.com/michaeljsmalley/synthesthetic/main/docs/firmware/synthesthetic-0.3.fwsc",
    "clock": 52,
    "midiCh": 32767,
-   "calibPkg": "https://raw.githubusercontent.com/michaeljsmalley/synthesthetic/main/docs/firmware/synthesthetic-0.3.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/michaeljsmalley/synthesthetic/main/docs/firmware/synthesthetic-0.3.fwsc",
+   "slice": 8192
   },
   {
    "name": "SPIRALFM1",
@@ -2014,7 +2100,8 @@
    "pkg": "https://raw.githubusercontent.com/schwartzworld/shifl/main/docs/firmware/shifl-dev.fwsc",
    "clock": 127,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/schwartzworld/shifl/main/docs/firmware/shifl-dev.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/schwartzworld/shifl/main/docs/firmware/shifl-dev.fwsc",
+   "slice": 2048
   },
   {
    "name": "MerthSloop",
@@ -2032,7 +2119,8 @@
    "pkg": "https://raw.githubusercontent.com/merthsoft/sloop-fm1/merthsloop/docs/firmware/merthsloop-2.8.4.119.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/merthsoft/sloop-fm1/merthsloop/docs/firmware/merthsloop-2.8.4.119.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/merthsoft/sloop-fm1/merthsloop/docs/firmware/merthsloop-2.8.4.119.fwsc",
+   "slice": 8192
   },
   {
    "name": "Videodrome",
@@ -2050,7 +2138,8 @@
    "pkg": "https://raw.githubusercontent.com/Leeman1982/sloop-fm1/main/docs/firmware/sloop-2.8.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/Leeman1982/sloop-fm1/main/docs/firmware/sloop-2.8.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/Leeman1982/sloop-fm1/main/docs/firmware/sloop-2.8.fwsc",
+   "slice": 2048
   },
   {
    "name": "LAUNCHPARTY",
@@ -2070,7 +2159,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://github.com/megagott/launchparty-fm1/releases/download/v0.3.2-public/launchparty-0.3.2-public.fwsc"
+   "calibPkg": "https://github.com/megagott/launchparty-fm1/releases/download/v0.3.2-public/launchparty-0.3.2-public.fwsc",
+   "slice": 2048
   },
   {
    "name": "KARMA",
@@ -2092,7 +2182,8 @@
    "clock": 52,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/karma-3.1.4.fwsc",
-   "updated": "2026-11-16"
+   "updated": "2026-11-16",
+   "slice": 2048
   },
   {
    "name": "Garden FM",
@@ -2127,7 +2218,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 7,
-   "calibPkg": "https://thefirmwarehub.com/fw/fomni-0.4.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fomni-0.4.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "FuMi-1",
@@ -2148,7 +2240,8 @@
    "added": "2026-10-12",
    "clock": 90,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/fumi-1.1.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fumi-1.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "CoralFlower",
@@ -2169,7 +2262,8 @@
    "added": "2026-10-15",
    "clock": 102,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/coralflower-0.7.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/coralflower-0.7.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "FM-1 Pocket Guitar",
@@ -2189,7 +2283,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://github.com/xMagElonx/fm1-guitar/releases/download/b1.6.2/fm1-guitar-b1.6.2.fwsc"
+   "calibPkg": "https://github.com/xMagElonx/fm1-guitar/releases/download/b1.6.2/fm1-guitar-b1.6.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "Jambox FM-1",
@@ -2223,9 +2318,10 @@
    "pkgVersion": "102",
    "license": "Free download (not open source)",
    "added": "2026-11-12",
-   "clock": 360,
+   "clock": 190,
    "midiCh": 65535,
-   "calibPkg": "https://baudgirl.com/fm1/firmware/FM-1+VA-102.fwsc"
+   "calibPkg": "https://baudgirl.com/fm1/firmware/FM-1+VA-102.fwsc",
+   "slice": 2048
   },
   {
    "name": "Groove OS",
@@ -2258,9 +2354,10 @@
    "pkgVersion": "0.10.0-beta",
    "license": "GPL-3.0",
    "added": "2026-10-13",
-   "clock": 115,
+   "clock": 140,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/bubba-0.10.0-beta.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/bubba-0.10.0-beta.fwsc",
+   "slice": 2048
   },
   {
    "name": "zp12",
@@ -2281,7 +2378,8 @@
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/zp12-2.5.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/zp12-2.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "FiMba-1",
@@ -2302,7 +2400,8 @@
    "added": "2026-10-08",
    "clock": 115,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/fimba-0.7.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fimba-0.7.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Lunar Modulator",
@@ -2337,7 +2436,8 @@
    "added": "2026-10-13",
    "clock": 65,
    "midiCh": 12284,
-   "calibPkg": "https://thefirmwarehub.com/fw/amb-1.3.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/amb-1.3.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "CTL-1",
@@ -2358,7 +2458,8 @@
    "added": "2026-10-13",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/ctl-1.0.3.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/ctl-1.0.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "PurpleMonkey FM-1",
@@ -2380,7 +2481,8 @@
    "added": "2026-10-16",
    "clock": 115,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/purplemonkey-0.12.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/purplemonkey-0.12.fwsc",
+   "slice": 2048
   },
   {
    "name": "FM-1 B-Boy Edition",
@@ -2430,7 +2532,8 @@
    "clock": 90,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/fm106-1.02+f3a1229b.fwsc",
-   "updated": "2026-11-15"
+   "updated": "2026-11-15",
+   "slice": 2048
   },
   {
    "name": "ETCH",
@@ -2451,7 +2554,8 @@
    "added": "2026-10-13",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/etch-1.88.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/etch-1.88.fwsc",
+   "slice": 2048
   },
   {
    "name": "AMBII",
@@ -2486,7 +2590,8 @@
    "added": "2026-10-16",
    "clock": 127,
    "midiCh": 7,
-   "calibPkg": "https://thefirmwarehub.com/fw/mc1-1.2.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/mc1-1.2.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "OberVave",
@@ -2508,7 +2613,8 @@
    "clock": 102,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/obervave-3.5.2.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "MONK-1",
@@ -2529,7 +2635,8 @@
    "added": "2026-10-22",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/monk-0.10.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/monk-0.10.fwsc",
+   "slice": 2048
   },
   {
    "name": "M-VAVE FM1 Open Firmware (m-vave/fm1open)",
@@ -2565,7 +2672,8 @@
    "clock": 0,
    "midiCh": 448,
    "calibPkg": "https://thefirmwarehub.com/fw/opn1-2.0.1.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "CS-1",
@@ -2586,7 +2694,8 @@
    "added": "2026-10-15",
    "clock": 102,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/cs1-2026.10.22.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/cs1-2026.10.22.fwsc",
+   "slice": 8192
   },
   {
    "name": "Frodhes",
@@ -2626,7 +2735,8 @@
    "added": "2026-10-16",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/vector37-0.3.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/vector37-0.3.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "HYP-1",
@@ -2648,7 +2758,8 @@
    "clock": 102,
    "midiCh": 65534,
    "calibPkg": "https://thefirmwarehub.com/fw/hyp1-1.5.65.fwsc",
-   "updated": "2026-11-15"
+   "updated": "2026-11-15",
+   "slice": 2048
   },
   {
    "name": "Tonitor",
@@ -2669,7 +2780,8 @@
    "added": "2026-10-15",
    "clock": 115,
    "midiCh": 33791,
-   "calibPkg": "https://thefirmwarehub.com/fw/tonitor-2026.11.10.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/tonitor-2026.11.10.fwsc",
+   "slice": 8192
   },
   {
    "name": "BEETLE",
@@ -2690,7 +2802,8 @@
    "added": "2026-10-16",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/beetle-1.8.3.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/beetle-1.8.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "FOMAJAM",
@@ -2712,7 +2825,8 @@
    "added": "2026-10-16",
    "clock": 65,
    "midiCh": 1023,
-   "calibPkg": "https://thefirmwarehub.com/fw/fomajam-0.1.12.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fomajam-0.1.12.fwsc",
+   "slice": 2048
   },
   {
    "name": "MIN-1",
@@ -2733,7 +2847,8 @@
    "added": "2026-10-16",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/min1-0.2.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/min1-0.2.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Pocket GammaWave",
@@ -2755,7 +2870,8 @@
    "added": "2026-10-16",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/gammawave-1.2.1-GW.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/gammawave-1.2.1-GW.fwsc",
+   "slice": 8192
   },
   {
    "name": "TERKINSTEIN",
@@ -2775,7 +2891,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 102,
    "midiCh": 65535,
-   "calibPkg": "https://github.com/TerkWerX/Crepuscular_Homunculus/releases/download/v0.26.19/Crepuscular-Homunculus-0.26.19.fwsc"
+   "calibPkg": "https://github.com/TerkWerX/Crepuscular_Homunculus/releases/download/v0.26.19/Crepuscular-Homunculus-0.26.19.fwsc",
+   "slice": 2048
   },
   {
    "name": "Niagara Drift",
@@ -2797,7 +2914,8 @@
    "clock": 102,
    "midiCh": 0,
    "calibPkg": "https://thefirmwarehub.com/fw/niagara-0.3.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "MNM-1",
@@ -2818,7 +2936,8 @@
    "added": "2026-10-27",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/mnm1-1.0.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/mnm1-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "SIDOU",
@@ -2833,14 +2952,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/sidou-1.10.0.fwsc",
-   "pkgVersion": "1.10.0",
+   "pkg": "https://thefirmwarehub.com/fw/sidou-1.20.0.fwsc",
+   "pkgVersion": "1.20.0",
    "license": "GPL-3.0",
    "added": "2026-10-23",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/sidou-1.10.0.fwsc",
-   "updated": "2026-11-15"
+   "calibPkg": "https://thefirmwarehub.com/fw/sidou-1.20.0.fwsc",
+   "updated": "2026-11-17",
+   "slice": 2048
   },
   {
    "name": "TripDeck",
@@ -2875,7 +2995,8 @@
    "added": "2026-10-19",
    "clock": 0,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/emb-1.5.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/emb-1.5.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "LOF-1",
@@ -2942,7 +3063,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://github.com/genkigenki/Speak37/releases/download/v1.0/speak37-fm1-1.0.fwsc"
+   "calibPkg": "https://github.com/genkigenki/Speak37/releases/download/v1.0/speak37-fm1-1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "FMEL-1 (MEL)",
@@ -2965,7 +3087,8 @@
    "clock": 90,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/fmel-1.3.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "GRAV-1",
@@ -3015,7 +3138,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 102,
    "midiCh": 65535,
-   "calibPkg": "https://github.com/genkigenki/erik37/releases/download/v1.2/erik37-fm1.fwsc"
+   "calibPkg": "https://github.com/genkigenki/erik37/releases/download/v1.2/erik37-fm1.fwsc",
+   "slice": 2048
   },
   {
    "name": "LOOM-8",
@@ -3037,7 +3161,8 @@
    "clock": 52,
    "midiCh": 254,
    "calibPkg": "https://thefirmwarehub.com/fw/loom-0.16.2.fwsc",
-   "updated": "2026-11-15"
+   "updated": "2026-11-15",
+   "slice": 2048
   },
   {
    "name": "Hersen MPC (庄赫森)",
@@ -3087,7 +3212,8 @@
    "clock": 90,
    "midiCh": 65023,
    "calibPkg": "https://thefirmwarehub.com/fw/sid1-1.0.1.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-14",
+   "slice": 2048
   },
   {
    "name": "Shine On",
@@ -3108,7 +3234,8 @@
    "added": "2026-10-18",
    "clock": 102,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/shineon-3.5.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/shineon-3.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "B1 Drawbar Organ",
@@ -3129,7 +3256,8 @@
    "added": "2026-11-02",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/b1-5.6.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/b1-5.6.fwsc",
+   "slice": 2048
   },
   {
    "name": "fm1-gator",
@@ -3150,7 +3278,8 @@
    "added": "2026-10-26",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/gator-0.6.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/gator-0.6.fwsc",
+   "slice": 2048
   },
   {
    "name": "Mutable Dreams",
@@ -3165,14 +3294,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/mutable-2.2.fwsc",
-   "pkgVersion": "2.2",
+   "pkg": "https://thefirmwarehub.com/fw/mutable-2.3.fwsc",
+   "pkgVersion": "2.3",
    "license": "GPL-3.0",
    "added": "2026-10-20",
    "clock": 127,
    "midiCh": 63,
-   "calibPkg": "https://thefirmwarehub.com/fw/mutable-2.2.fwsc",
-   "updated": "2026-11-16"
+   "calibPkg": "https://thefirmwarehub.com/fw/mutable-2.3.fwsc",
+   "updated": "2026-11-17",
+   "slice": 2048
   },
   {
    "name": "Prysm",
@@ -3190,7 +3320,8 @@
    "pkg": "https://raw.githubusercontent.com/NicholasPratt/Prysm/main/site/firmware/prysm-1.6.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/NicholasPratt/Prysm/main/site/firmware/prysm-1.6.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/NicholasPratt/Prysm/main/site/firmware/prysm-1.6.fwsc",
+   "slice": 2048
   },
   {
    "name": "fmlab",
@@ -3210,7 +3341,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 127,
    "midiCh": 65535,
-   "calibPkg": "https://github.com/jsmith13/fm_lab/releases/download/v1.2.0/fmlab-1.2.0.fwsc"
+   "calibPkg": "https://github.com/jsmith13/fm_lab/releases/download/v1.2.0/fmlab-1.2.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Bytemania",
@@ -3231,7 +3363,8 @@
    "added": "2026-10-20",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/bytemania-1.3.1.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/bytemania-1.3.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Selva1",
@@ -3249,7 +3382,8 @@
    "pkg": "https://raw.githubusercontent.com/deabrewcontato-code/Selva1/main/firmware/docs/firmware/sloop-2.7.1.fwsc",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://raw.githubusercontent.com/deabrewcontato-code/Selva1/main/firmware/docs/firmware/sloop-2.7.1.fwsc"
+   "calibPkg": "https://raw.githubusercontent.com/deabrewcontato-code/Selva1/main/firmware/docs/firmware/sloop-2.7.1.fwsc",
+   "slice": 8192
   },
   {
    "name": "ZEN-1",
@@ -3270,7 +3404,8 @@
    "added": "2026-10-19",
    "clock": 127,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/zen-1.2.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/zen-1.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "AMB-1 Evolved",
@@ -3306,7 +3441,8 @@
    "added": "2026-10-19",
    "clock": 190,
    "midiCh": 65019,
-   "calibPkg": "https://thefirmwarehub.com/fw/386dx-2.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/386dx-2.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "fm1-gm",
@@ -3327,7 +3463,8 @@
    "added": "2026-10-19",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/fm1gm-1.2.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/fm1gm-1.2.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "BOP-1",
@@ -3362,7 +3499,8 @@
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://github.com/WillCMcC/kidboy-firmware/releases/download/v0.1/kidboy-2e400c2.fwsc"
+   "calibPkg": "https://github.com/WillCMcC/kidboy-firmware/releases/download/v0.1/kidboy-2e400c2.fwsc",
+   "slice": 2048
   },
   {
    "name": "Carnac OS",
@@ -3383,7 +3521,8 @@
    "added": "2026-10-24",
    "clock": 77,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/carnac-0.9.6.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/carnac-0.9.6.fwsc",
+   "slice": 2048
   },
   {
    "name": "DIRGE",
@@ -3419,7 +3558,8 @@
    "added": "2026-10-26",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/monohull-0.2.0.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/monohull-0.2.0.fwsc",
+   "slice": 8192
   },
   {
    "name": "MONO2K",
@@ -3434,14 +3574,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/mono2k-1.9.3.fwsc",
-   "pkgVersion": "1.9.3",
+   "pkg": "https://thefirmwarehub.com/fw/mono2k-1.10.fwsc",
+   "pkgVersion": "1.10",
    "license": "GPL-3.0",
    "added": "2026-10-25",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/mono2k-1.9.3.fwsc",
-   "updated": "2026-11-16"
+   "calibPkg": "https://thefirmwarehub.com/fw/mono2k-1.10.fwsc",
+   "updated": "2026-11-17",
+   "slice": 2048
   },
   {
    "name": "Bigorna",
@@ -3456,14 +3597,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/bigorna-2026.11.15.fwsc",
-   "pkgVersion": "2026.11.15",
+   "pkg": "https://thefirmwarehub.com/fw/bigorna-2026.11.16.fwsc",
+   "pkgVersion": "2026.11.16",
    "license": "GPL-3.0",
    "added": "2026-11-02",
    "clock": 65,
    "midiCh": 32831,
    "calibPkg": "https://thefirmwarehub.com/fw/bigorna-2026.11.15.fwsc",
-   "updated": "2026-11-16"
+   "updated": "2026-11-17"
   },
   {
    "name": "FMER",
@@ -3823,12 +3964,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://github.com/ttreu/fm1-glitch/releases/download/v0.3.0-beta/FM1-GLITCH.fwsc",
-   "pkgVersion": "0.3.0",
+   "pkg": "https://thefirmwarehub.com/fw/glitch-2.0.2.fwsc",
+   "pkgVersion": "2.0.2",
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 115,
    "midiCh": 65535,
-   "calibPkg": "https://github.com/ttreu/fm1-glitch/releases/download/v0.3.0-beta/FM1-GLITCH.fwsc"
+   "calibPkg": "https://github.com/ttreu/fm1-glitch/releases/download/v0.3.0-beta/FM1-GLITCH.fwsc",
+   "added": "2026-11-16",
+   "updated": "2026-11-17"
   },
   {
    "name": "ARPHONY",
@@ -4216,11 +4359,11 @@
    "url": "https://raw.githubusercontent.com/stephencummins/fm1-aisling/gh-pages/emu/amb.wasm",
    "abi": "web",
    "size": 350593,
-   "pkg": "https://thefirmwarehub.com/fw/aisling-1.4.fwsc",
-   "pkgVersion": "1.4",
+   "pkg": "https://thefirmwarehub.com/fw/aisling-1.4.1.fwsc",
+   "pkgVersion": "1.4.1",
    "license": "GPL-3.0",
    "added": "2026-11-03",
-   "updated": "2026-11-13",
+   "updated": "2026-11-17",
    "clock": 115,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/aisling-1.4.fwsc"
@@ -4433,14 +4576,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/matryoshka-1.16.0.fwsc",
-   "pkgVersion": "1.16.0",
+   "pkg": "https://thefirmwarehub.com/fw/matryoshka-1.18.0.fwsc",
+   "pkgVersion": "1.18.0",
    "license": "GPL-3.0",
    "added": "2026-10-26",
    "clock": 52,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/matryoshka-1.16.0.fwsc",
-   "updated": "2026-11-16"
+   "updated": "2026-11-17"
   },
   {
    "name": "FORGE ONE & Forge Phoenix",
@@ -4491,12 +4634,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://github.com/ejtb76/FMLarynx/releases/download/v0.1.1/fmlarynx-0.1.1.fwsc",
-   "pkgVersion": "0.1.1",
+   "pkg": "https://thefirmwarehub.com/fw/fmlarynx-0.4.2.fwsc",
+   "pkgVersion": "0.4.2",
    "verified": "found by the FM-9 survey (releases / branches / install page), started in FM-9",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://github.com/ejtb76/FMLarynx/releases/download/v0.1.1/fmlarynx-0.1.1.fwsc"
+   "calibPkg": "https://github.com/ejtb76/FMLarynx/releases/download/v0.1.1/fmlarynx-0.1.1.fwsc",
+   "added": "2026-11-16",
+   "updated": "2026-11-17"
   },
   {
    "name": "EXTRATONE CORE",
@@ -4930,15 +5075,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/b3organ-0.4.fwsc",
-   "pkgVersion": "0.4",
+   "pkg": "https://thefirmwarehub.com/fw/b3organ-0.5.fwsc",
+   "pkgVersion": "0.5",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-11-05",
    "clock": 115,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/b3organ-0.4.fwsc",
-   "updated": "2026-11-15"
+   "updated": "2026-11-17"
   },
   {
    "name": "BEETLE BLUE",
@@ -6005,11 +6150,11 @@
    "url": "",
    "abi": "",
    "size": 613178,
-   "pkg": "https://thefirmwarehub.com/fw/audiorouter-0.5.0.fwsc",
-   "pkgVersion": "0.5.0",
+   "pkg": "https://thefirmwarehub.com/fw/audiorouter-0.6.1.fwsc",
+   "pkgVersion": "0.6.1",
    "license": "MPL-2.0",
    "added": "2026-11-09",
-   "updated": "2026-11-15"
+   "updated": "2026-11-17"
   },
   {
    "name": "Drumlab",
@@ -6322,14 +6467,14 @@
    "url": "",
    "abi": "",
    "size": 609936,
-   "pkg": "https://thefirmwarehub.com/fw/sloopdub-1.7.fwsc",
+   "pkg": "https://thefirmwarehub.com/fw/sloopdub-1.7+a699472c.fwsc",
    "pkgVersion": "1.7",
    "license": "GPL-3.0",
    "added": "2026-11-11",
    "clock": 52,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/sloopdub-1.7.fwsc",
-   "updated": "2026-11-14"
+   "updated": "2026-11-17"
   },
   {
    "name": "SATIE-1",
@@ -6471,13 +6616,14 @@
    "url": "",
    "abi": "",
    "size": 614938,
-   "pkg": "https://thefirmwarehub.com/fw/mightyarp-1.4.fwsc",
-   "pkgVersion": "1.4",
+   "pkg": "https://thefirmwarehub.com/fw/mightyarp-1.5.fwsc",
+   "pkgVersion": "1.5",
    "license": "MPL-2.0",
    "added": "2026-11-11",
    "clock": 65,
    "midiCh": 16348,
-   "calibPkg": "https://thefirmwarehub.com/fw/mightyarp-1.4.fwsc"
+   "calibPkg": "https://thefirmwarehub.com/fw/mightyarp-1.4.fwsc",
+   "updated": "2026-11-17"
   },
   {
    "name": "DUB-BOX",
@@ -6684,11 +6830,11 @@
    "url": "",
    "abi": "",
    "size": 621478,
-   "pkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.55.fwsc",
-   "pkgVersion": "0.9.55",
+   "pkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.63.fwsc",
+   "pkgVersion": "0.9.63",
    "license": "MPL-2.0",
    "added": "2026-11-13",
-   "updated": "2026-11-16",
+   "updated": "2026-11-17",
    "clock": 52,
    "midiCh": 0,
    "calibPkg": "https://thefirmwarehub.com/fw/loafbreaker-0.9.55.fwsc"
@@ -6904,11 +7050,11 @@
    "url": "",
    "abi": "",
    "size": 609666,
-   "pkg": "https://thefirmwarehub.com/fw/aislingfx1-1.0.fwsc",
-   "pkgVersion": "1.0",
+   "pkg": "https://thefirmwarehub.com/fw/aislingfx1-1.1.fwsc",
+   "pkgVersion": "1.1",
    "license": "GPL-3.0",
    "added": "2026-11-13",
-   "updated": "2026-11-13"
+   "updated": "2026-11-17"
   },
   {
    "name": "Drumtonic",
@@ -7019,6 +7165,329 @@
    "clock": 52,
    "midiCh": 65534,
    "calibPkg": "https://thefirmwarehub.com/fw/kurzhaar-1.1.fwsc"
+  },
+  {
+   "name": "Mini-Ju08",
+   "author": "Stephane Schmitz",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A Jupiter-8 style synthesizer for the M-VAVE FM-1 (both hardware versions). Eight voices in two parts (Whole, Dual, Split or 2-Part), two VCOs per vo…",
+   "repo": "eldontyrellcorp/Mini-Ju08",
+   "page": "https://github.com/eldontyrellcorp/Mini-Ju08",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 610086,
+   "pkg": "https://thefirmwarehub.com/fw/miniju08-08-1.00.fwsc",
+   "pkgVersion": "08-1.00",
+   "license": "GPL-3.0",
+   "added": "2026-11-12",
+   "updated": "2026-11-12"
+  },
+  {
+   "name": "Atl-Atl: The Atltuner",
+   "author": "Jason Scheirer",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A USB audio interface and autotuner for the M-VAVE FM-1. Play computer audio into it, hold a key to tune it, and use the three-second sampler, tempo,…",
+   "repo": "jasonbot/atl-atl",
+   "page": "https://github.com/jasonbot/atl-atl",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 610152,
+   "pkg": "https://thefirmwarehub.com/fw/atlatltheatltuner-0.8.fwsc",
+   "pkgVersion": "0.8",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "Mini-Grain",
+   "author": "eldontyrellcorp",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A granular synth on your FM-1: two polyphonic granular parts plus a drone and a pad, each with a filter, two LFOs and its own step sequencer, into a…",
+   "repo": "eldontyrellcorp/Mini-Grain",
+   "page": "https://github.com/eldontyrellcorp/Mini-Grain",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 610086,
+   "pkg": "https://thefirmwarehub.com/fw/minigrain-1.0.0.fwsc",
+   "pkgVersion": "1.0.0",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "M-Vsynth2",
+   "author": "Kris (bk40-home)",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Synth2, the open-source recreation of Synth1, on eight voices across both cores: two oscillators and a sub, five filters (LPDL among them), two LFOs,…",
+   "repo": "bk40-home/M-Vsynth2",
+   "page": "https://github.com/bk40-home/M-Vsynth2",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612367,
+   "pkg": "https://thefirmwarehub.com/fw/mvsynth2-1.2.2.fwsc",
+   "pkgVersion": "1.2.2",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "TRAPSTATION OS",
+   "author": "Schlensog Audio Lab",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A trap and phonk groovebox: six tracks with 808s, FM keys, bells and pads, generators for drums, hats, chords and bass, a sampler with slices, a pian…",
+   "repo": "sog-maker/trapstation-os",
+   "page": "https://github.com/sog-maker/trapstation-os",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 610118,
+   "pkg": "https://thefirmwarehub.com/fw/trapstationos-1.1.0.2.fwsc",
+   "pkgVersion": "1.1.0.2",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "Astra",
+   "author": "Michael Perry",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Your birth chart as an FM synth: the FM-1 works out the planets itself, casts your chart, and the aspects between today's sky and your chart wire ten…",
+   "repo": "MichaelAPerry/ASTRA-FM-1",
+   "page": "https://github.com/MichaelAPerry/ASTRA-FM-1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612218,
+   "pkg": "https://thefirmwarehub.com/fw/astra-0.1.fwsc",
+   "pkgVersion": "0.1",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "QUARTZ",
+   "author": "f0nski",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A four-track groovebox: Plaits' 24 models, a 16-pad kit, a step sequencer with p-locks and trig conditions, eight generative sources (Game of Life, c…",
+   "repo": "F0nski/quartz",
+   "page": "https://github.com/F0nski/quartz",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 614938,
+   "pkg": "https://thefirmwarehub.com/fw/quartz-0.5.fwsc",
+   "pkgVersion": "0.5",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "FMav-1",
+   "author": "wootrop & gpix",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A semi-modular mono synth calibrated knob by knob on a real one: VCO, self-oscillating 4-pole ladder filter, LFO, ADSR, VCA, wave folder, S+H, mixer…",
+   "repo": "wootr0p/fmav1",
+   "page": "https://github.com/wootr0p/fmav1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612223,
+   "pkg": "https://thefirmwarehub.com/fw/fmav1-0.5.1.fwsc",
+   "pkgVersion": "0.5.1",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "Juicy",
+   "author": "Daniel Gilbert",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A groovebox for jamming, made easy to pick up: drums, bass, an arpeggiator that follows the pad's chords, a pad and a lead, in patterns and a chain.…",
+   "repo": "DanielGilbert/Juicy",
+   "page": "https://github.com/DanielGilbert/Juicy",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612237,
+   "pkg": "https://thefirmwarehub.com/fw/juicy-0.1.fwsc",
+   "pkgVersion": "0.1",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "Fernbedienung",
+   "author": "Kabelmaier",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Turns the FM-1 into a controller and USB audio interface for the iOS app Steckfeld SF1 on iPad and iPhone: the keys play Steckfeld, the knobs and but…",
+   "repo": "DPangerl/fernbedienung",
+   "page": "https://github.com/DPangerl/fernbedienung",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 617535,
+   "pkg": "https://thefirmwarehub.com/fw/fernbedienung-1.0.fwsc",
+   "pkgVersion": "1.0",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "Beiwagen",
+   "author": "Kabelmaier",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A USB sidecar for the OP-1 Field: the OP-1 streams its four tape tracks to the FM-1, the FM-1 sends a chosen track back as the OP-1's USB input to re…",
+   "repo": "DPangerl/beiwagen",
+   "page": "https://github.com/DPangerl/beiwagen",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 617531,
+   "pkg": "https://thefirmwarehub.com/fw/beiwagen-0.2.fwsc",
+   "pkgVersion": "0.2",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "FM-1 Chimera Vocal",
+   "author": "Shan-Sherif",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A singing human voice for the FM-1, ported from Jameson Hodge's CHIMERA. A simulated airway (lungs, vocal folds, throat, mouth, nose) sings words a s…",
+   "repo": "shan-sherif/fm-1-chimera-vocal",
+   "page": "https://github.com/shan-sherif/fm-1-chimera-vocal",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616003,
+   "pkg": "https://thefirmwarehub.com/fw/fm1chimeravocal-0.6.0.fwsc",
+   "pkgVersion": "0.6.0",
+   "license": "",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "OrGigs",
+   "author": "Bobo",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "It's an organ. Three manuals with 84 free-running tone generators and no voice stealing, eight models from tonewheel and combo organs to pipe organs…",
+   "repo": "orgelbobo/orgigs",
+   "page": "https://github.com/orgelbobo/orgigs",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612224,
+   "pkg": "https://thefirmwarehub.com/fw/orgigs-1.0.2.fwsc",
+   "pkgVersion": "1.0.2",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "DABKE",
+   "author": "STUDIOMORPHIK",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "An Arabic wedding keyboard. Maqam scales with quarter tones on any note, dabke and shaabi rhythms, mijwiz, zurna, oud and qanun voices, a drone, eigh…",
+   "repo": "wissamsader/dabke",
+   "page": "https://github.com/wissamsader/dabke",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 614938,
+   "pkg": "https://thefirmwarehub.com/fw/dabke-0.17-beta.fwsc",
+   "pkgVersion": "0.17-beta",
+   "license": "MPL-2.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "ObsSynth FM-1",
+   "author": "Orian Beltrame",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A four-voice synthesizer: two oscillators per voice, each STD (8 waves), SUPER (7 detuned saws, squares, triangles or sines), WT or GRAIN; a 12/24 dB…",
+   "repo": "orianbsilva/obssynth-fm1",
+   "page": "https://github.com/orianbsilva/obssynth-fm1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 609649,
+   "pkg": "https://thefirmwarehub.com/fw/obssynthfm1-0.2.0.fwsc",
+   "pkgVersion": "0.2.0",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "EVIL GENIUS",
+   "author": "Quixotic7",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A SID chip groovebox that talks. Six tracks of C64 SID voices and SAM speech, per-step sound locks, conditions, ratchets and MIDI FX, and a tower of…",
+   "repo": "Quixotic7/evilgenius",
+   "page": "https://github.com/Quixotic7/evilgenius",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 1042154,
+   "pkg": "https://thefirmwarehub.com/fw/evilgenius-0.1.3.fwsc",
+   "pkgVersion": "0.1.3",
+   "license": "MPL-2.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "name": "Blues Box",
+   "author": "Brian Provost",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "12-bar and 8-bar blues backing band (14 grooves, 14 bass engines, 18 keyboard tones, 12 drum kits) with independent Fullness & Variation controls, li…",
+   "repo": "provostprovost/blues",
+   "page": "https://github.com/provostprovost/blues",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612228,
+   "pkg": "https://thefirmwarehub.com/fw/bluesbox-1.2.fwsc",
+   "pkgVersion": "1.2",
+   "license": "GPL-3.0",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
   }
  ],
  "hwSource": "https://github.com/joakimeriksson/fm1-emu (web/firmwares.json)"

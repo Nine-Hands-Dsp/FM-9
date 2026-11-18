@@ -3,6 +3,10 @@ name: Build FM-9 VST3
 on:
   push:
   workflow_dispatch:
+    inputs:
+      mac_runner:
+        description: 'Mac de GitHub : macos-15 (Apple Silicon) ou macos-15-intel'
+        default: 'macos-15'
 
 jobs:
   windows:
@@ -28,7 +32,7 @@ jobs:
   macos:
     permissions:
       contents: write
-    runs-on: macos-15-intel   # comme Octopus (macos-13 n est plus fourni par GitHub : jobs jamais pris) ; binaire universel quand meme
+    runs-on: ${{ inputs.mac_runner || 'macos-15' }}   # Mac Apple Silicon par defaut (binaire universel) ; mac-retry.yml relance sur macos-15-intel si aucune machine n'est prise
     steps:
       - uses: actions/checkout@v5
       - name: Rust (emulateur de la puce de la FM-1, universel)

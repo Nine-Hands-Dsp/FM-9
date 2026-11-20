@@ -14,7 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS, OUT = sys.argv[1], sys.argv[2]
-VERSION = "1.5.3"
+VERSION = "1.5.4"
 TMP = os.path.join(ROOT, "tools", "manual_assets"); os.makedirs(TMP, exist_ok=True)
 FONTS = os.path.join(ROOT, "assets", "fonts")
 for n, f in (("Pop", "Poppins-Regular"), ("PopL", "Poppins-Light"), ("PopM", "Poppins-Medium"), ("PopB", "Poppins-Bold"),
@@ -321,7 +321,8 @@ T = dict(
         "<b>NEW</b>, en bas à droite de l'écran, signale un firmware ajouté ces 7 derniers jours sur thefirmwarehub.com (le catalogue suit ce site chaque nuit). "
         "Pour être plus lisible, le catalogue s'ouvre dans sa propre fenêtre (1360 x 840), centrée sur FM-9 et qui déborde de la fenêtre du VST ; "
         "elle suit FM-9 si vous le déplacez et se ferme avec Close, Load ou la fenêtre de FM-9. "
-        "<b>Install all compatible</b> installe d'un coup tous les firmwares libres compatibles, <b>Refresh</b> télécharge la dernière version de toutes les listes. "
+        "<b>Install all compatible</b> installe d'un coup tous les firmwares libres compatibles, <b>Install all updates</b> (en orange, avec leur nombre, "
+        "quand des mises à jour attendent) installe d'un coup toutes celles de l'onglet Updates, <b>Refresh</b> télécharge la dernière version de toutes les listes. "
         "<b>Add...</b> installe un firmware à la main (un fichier .fwsc ou .wasm, ou un lien GitHub ou The Firmware Hub) et ajoute ou retire des "
         "<b>listes de firmwares</b> : le lien d'une liste JSON (au format de FM-9 ou de thefirmwarehub.com) ; ses firmwares rejoignent le catalogue sans doublons. "
         "La liste de The Firmware Hub est ajoutée d'office. "

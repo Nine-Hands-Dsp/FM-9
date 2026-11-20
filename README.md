@@ -56,6 +56,7 @@ FM-9 est distribué sous **GPL-3.0** (voir `LICENSE`), pour pouvoir accueillir l
 
 ## Historique
 
+- **1.5.3** : le menu clic droit montre le firmware chargé (et son horloge) ; lumière des touches du haut à la taille de leur rainure ; émulateur fm1-emu mis à jour (instructions push/pop corrigées, ressources des paquets en flash : Melodee 1.6.1 avec ses sons d'usine, styles de Polly 0.6.4 ; minuteries exactes à toute horloge, interruptions USB, LED sans scintillement).
 - **1.5.2** : macOS : la façade s'affiche de nouveau en entier (elle était tassée aux trois quarts de la fenêtre, avec des rayures dans le dernier quart).
 - **1.5.1** : plus de son haché (« bitcrusher ») avec les presets gourmands des firmwares (ex. SHRUB 094 ANGRY ORGAN) : l'horloge de la puce change en marche, sans redémarrer le firmware (il garde son preset), l'horloge Auto suit le jeu en quelques secondes et part plus bas (1,5 x le minimum mesuré, SHRUB à 80 MHz), l'avance de l'émulation grandit seule en cas de trou.
 - **1.4.4** : émulation deux fois plus rapide sur Windows et Mac Intel (SHRUB et les firmwares gourmands ne saturent plus), réglage de l'émulation des deux cœurs calibré pour chaque firmware, fermeture de FM-9 instantanée même pendant un téléchargement.

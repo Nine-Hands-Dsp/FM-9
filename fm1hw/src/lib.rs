@@ -187,7 +187,9 @@ pub extern "C" fn fm1hw_lcd(m: *mut Machine) -> *const u16 {
 #[no_mangle]
 pub extern "C" fn fm1hw_leds(m: *mut Machine, out: *mut f32) {
     if let (Some(m), false) = (unsafe { m.as_mut() }, out.is_null()) {
-        let l = m.soc.periph.led_take();
+        // telles que l'oeil les voit (moyenne sur ~40 ms, un allumage ou une extinction tout de suite) : les LED
+        // faiblement allumees ne scintillent plus (fm1-emu, nov. 2026)
+        let l = m.soc.periph.led_shown();
         unsafe { std::ptr::copy_nonoverlapping(l.as_ptr(), out, 41); }
     }
 }

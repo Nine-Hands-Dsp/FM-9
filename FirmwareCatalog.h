@@ -533,7 +533,18 @@ public:
         // pied : etat + boutons
         auto foot = getLocalBounds().reduced (18).removeFromBottom (footerH).toFloat();
         g.setColour (status.startsWith ("!") ? juce::Colour (0xffff8a80) : kDim); g.setFont (font (fReg, 13.0f));
-        g.drawText (status.trimCharactersAtStart ("!"), foot.withTrimmedRight (550).toNearestInt(), juce::Justification::centredLeft);
+        g.drawText (status.trimCharactersAtStart ("!"), foot.withTrimmedRight (550 + 226).toNearestInt(), juce::Justification::centredLeft);
+        {
+            // "Install all updates" : orange quand des mises a jour attendent, sinon grise et sans effet
+            const int n = (int) pendingUpdates().size();
+            const auto ub = btnUpdates().toFloat();
+            const bool on = n > 0 && ! busy;
+            const juce::Colour orange (0xffffa726);
+            g.setColour (on ? orange.withAlpha (0.92f) : kHover); g.fillRoundedRectangle (ub, 7.0f);
+            if (! on) { g.setColour (kBorder); g.drawRoundedRectangle (ub.reduced (0.5f), 7.0f, 1.0f); }
+            g.setColour (on ? juce::Colour (0xff1a1206) : kFaint); g.setFont (font (fMed, 13.5f));
+            g.drawText ("Install all updates" + (n > 0 ? "  " + juce::String (n) : juce::String()), ub, juce::Justification::centred);
+        }
         drawButton (g, btnClose (), "Close", false);
         drawButton (g, btnRefresh (), busy ? "..." : "Refresh", false);
         drawButton (g, btnAll (), "Install all compatible", true);
@@ -566,6 +577,12 @@ public:
         if (busy) return;
         if (btnAdd().contains (p)) { showAddMenu(); return; }
         if (btnRefresh().contains (p)) refresh();
+        else if (btnUpdates().contains (p))
+        {
+            auto todo = pendingUpdates();
+            if (todo.empty()) { status = "All installed firmwares are up to date."; repaint(); return; }
+            runInstall (todo);
+        }
         else if (btnAll().contains (p))
         {
             std::vector<CatalogEntry> todo;
@@ -742,6 +759,15 @@ private:
         }), true);
     }
     juce::Rectangle<int> btnAll() const     { auto a = footArea(); a.removeFromRight (212); return a.removeFromRight (176); }
+    // "Install all updates  N" : a gauche de "Add..."
+    juce::Rectangle<int> btnUpdates() const { auto a = footArea(); a.removeFromRight (212 + 176 + 12 + 96 + 12); return a.removeFromRight (214); }
+    std::vector<CatalogEntry> pendingUpdates() const
+    {
+        // les firmwares installes dont une version plus recente est sur le catalogue (comme le filtre Updates)
+        std::vector<CatalogEntry> v;
+        for (auto& x : entries) if (hasUpdate (x)) v.push_back (x);
+        return v;
+    }
 
     void drawButton (juce::Graphics& g, juce::Rectangle<int> r, const juce::String& t, bool primary) const
     {

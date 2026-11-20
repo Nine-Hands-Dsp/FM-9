@@ -1276,7 +1276,10 @@ void FM9Editor::drawKeyLed (Graphics& g, Rectangle<float> r, float level, Colour
     const float glow = jlimit (0.0f, 1.0f, (float) (int) proc.uiState.getProperty ("glow", 75) / 100.0f) * level;
     const auto ctr = r.getCentre();
     const bool tall = r.getHeight() > r.getWidth() * 1.3f;
-    const auto slot = tall ? Rectangle<float> (3.6f, r.getHeight() * 0.40f).withCentre ({ ctr.x, r.getY() + r.getHeight() * (r.getY() < L::whiteKeys[0].getY() ? 0.35f : 0.5f) })
+    // rainures de tools/make_art.py : touches du bas 110 px sur 266 (la LED 0,40 de la touche), touches du haut 70 px
+    // de 0,22 a 0,48 de la touche (la LED 0,255, centree a 0,3515 : sans deborder de la rainure)
+    const bool upper = r.getY() < L::whiteKeys[0].getY();
+    const auto slot = tall ? Rectangle<float> (3.6f, r.getHeight() * (upper ? 0.255f : 0.40f)).withCentre ({ ctr.x, r.getY() + r.getHeight() * (upper ? 0.3515f : 0.5f) })
                            : Rectangle<float> (r.getWidth() * 0.5f, 3.0f).withCentre (ctr);
     // halo qui epouse la forme de la rainure (etroit et allonge), limite a la touche
     {
@@ -2056,6 +2059,12 @@ PopupMenu FM9Editor::buildMainMenuForPreview()
 }
 
 // --------------------------------------------------------------------------------------------- menu clic droit
+String FM9Editor::loadedFirmwareLabel() const
+{
+    const auto cur = proc.getFirmwareName();
+    return cur.endsWith (fm9::FirmwareInstaller::hardwareSuffix) ? cur.dropLastCharacters (fm9::FirmwareInstaller::hardwareSuffix.length()) : cur;
+}
+
 PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
 {
     using namespace NineHandsMenu;
@@ -2121,6 +2130,15 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
     PopupMenu firmware;
     {
         const auto cur = proc.getFirmwareName();
+        // le firmware en cours, en tete (nom du paquet, sans le suffixe interne), avec son horloge s'il est emule
+        if (cur.isNotEmpty())
+        {
+            firmware.addSectionHeader ("Loaded");
+            String now = loadedFirmwareLabel();
+            if (auto* f = proc.firmware(); f != nullptr && f->liveMhz.load() > 0) now << "  -  " << f->liveMhz.load() << " MHz";
+            firmware.addItem (699, now, true, true);         // (lisible ; le choisir ne fait rien)
+            firmware.addSeparator();
+        }
         firmware.addItem (700, "FM-9 synthesizer (built-in)", true, cur.isEmpty());
         // les firmwares se lancent et se suppriment depuis le catalogue (bouton Load, corbeille)
         firmware.addSeparator();
@@ -2203,7 +2221,7 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             }
         }
     }
-    menu.addSubMenu ("Firmware", firmware);
+    menu.addSubMenu ("Firmware: " + (proc.getFirmwareName().isNotEmpty() ? loadedFirmwareLabel() : String ("FM-9 (built-in)")), firmware);
     menu.addSeparator();
 
     PopupMenu midi;

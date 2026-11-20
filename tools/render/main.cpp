@@ -835,6 +835,13 @@ int main (int argc, char** argv)
         if (args.contains ("--skin")) p.uiState.setProperty ("skin", args[args.indexOf ("--skin") + 1], nullptr);
         if (args.contains ("--startup")) FM9Editor::setStartupSkin (args[args.indexOf ("--startup") + 1]);   // skin des nouvelles instances
         if (auto* fw0 = p.firmware()) std::printf ("avant capture keys=%08x dim=%08x\n", (unsigned) fw0->litKeys.load(), (unsigned) fw0->dimKeys.load());
+        if (args.contains ("--hold"))
+        {
+            // --hold : notes tenues avant la capture (touches allumees)
+            juce::MidiBuffer e; juce::AudioBuffer<float> b2 (2, 512);
+            for (int n = 36; n <= 96; ++n) e.addEvent (juce::MidiMessage::noteOn (1, n, (juce::uint8) 100), 0);
+            p.processBlock (b2, e);
+        }
         std::unique_ptr<juce::AudioProcessorEditor> ed (p.createEditor());
         const float scale = arg ("--scale", 1.0f);
         if (auto* fe = dynamic_cast<FM9Editor*> (ed.get())) fe->prepareSnapshot (scale, (int) arg ("--mode", 0), (int) arg ("--page", 0), (int) arg ("--popup", 0));
@@ -949,6 +956,25 @@ int main (int argc, char** argv)
                     std::printf ("emumenu ok\n");
                 }
                 else std::printf ("emumenu: sous-menus introuvables\n");
+                return 0;
+            }
+        if (args.contains ("--fwmenu"))
+            if (auto* fe = dynamic_cast<FM9Editor*> (ed.get()))
+            {
+                // menu principal (entree Firmware en surbrillance) et sous-menu Firmware, cote a cote
+                const auto m = fe->buildContextMenu();
+                const juce::PopupMenu* fm = nullptr; juce::String label;
+                for (juce::PopupMenu::MenuItemIterator it (m); it.next();)
+                    if (it.getItem().subMenu != nullptr && it.getItem().text.startsWith ("Firmware")) { fm = it.getItem().subMenu.get(); label = it.getItem().text; }
+                if (fm == nullptr) { std::printf ("fwmenu: introuvable\n"); return 1; }
+                int hy = 0;
+                auto mi = fe->renderMenuPreview (m, label, scale, &hy), si = fe->renderMenuPreview (*fm, {}, scale);
+                const int pad = juce::roundToInt (20 * scale), sy = pad + juce::jmax (0, juce::roundToInt ((hy - 7) * scale));
+                juce::Image canvas (juce::Image::ARGB, mi.getWidth() + si.getWidth() + pad * 2, juce::jmax (mi.getHeight() + pad * 2, sy + si.getHeight() + pad), true);
+                juce::Graphics g (canvas); g.fillAll (juce::Colour (0xff2a2b2e));
+                g.drawImageAt (mi, pad, pad); g.drawImageAt (si, pad + mi.getWidth(), sy);
+                juce::File o (args[args.indexOf ("--shot") + 1]); o.deleteFile(); juce::FileOutputStream os (o); juce::PNGImageFormat().writeImageToStream (canvas, os);
+                std::printf ("fwmenu ok %s\n", label.toRawUTF8());
                 return 0;
             }
         auto img = ed->createComponentSnapshot (ed->getLocalBounds(), true, scale);

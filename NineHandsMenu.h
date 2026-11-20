@@ -40,7 +40,7 @@ namespace NineHandsMenu
         };
         const auto tr = s.trimEnd();
         if (has ("glow") || has ("halo") || has ("colours")) return icoGlow;
-        if (has ("size") || has ("full screen") || tr.endsWith ("%") || tr.endsWith ("% (default)") || tr.endsWith ("%  (default)")) return icoSize;
+        if ((has ("size") && ! has ("synthesizer")) || has ("full screen") || tr.endsWith ("%") || tr.endsWith ("% (default)") || tr.endsWith ("%  (default)")) return icoSize;
         if (has ("latch") || has ("momentary")) return icoLatch;
         if (has ("footswitch")) return icoSwitch;
         if (has ("midi") || has ("learn") || has ("program change") || has ("nks")) return icoMidi;

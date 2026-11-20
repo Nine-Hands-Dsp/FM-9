@@ -141,6 +141,7 @@ public:
     juce::PopupMenu buildSkinMenu();
     juce::Image renderMenuPreview (const juce::PopupMenu& m, const juce::String& highlight, float scale, int* highlightY = nullptr, NineHandsMenu::MenuLnf* lnf = nullptr);
     juce::PopupMenu buildMainMenuForPreview();
+    juce::String loadedFirmwareLabel() const;          // nom du firmware en cours (menu clic droit)
     juce::PopupMenu buildContextMenu (const juce::String& learnId = {}, int ctl = -1);
     juce::PopupMenu buildContextMenu (int ctl) { return buildContextMenu ({}, ctl); }   // outil de controle des menus
 private:

@@ -1,0 +1,29 @@
+FM-9 1.5.4 (NINE HANDS | DSP) - compilation locale, sans GitHub
+=================================================================
+
+Ce dossier contient tout ce qu'il faut : les sources de FM-9, l'emulateur de la FM-1 (third_party/fm1-emu
+et fm1hw, en Rust, sans aucune dependance a telecharger) et JUCE 8.0.15 (dossier JUCE, pris d'office :
+rien n'est telecharge pendant la compilation).
+
+Windows
+-------
+1. Installer une seule fois :
+   - Visual Studio 2022 Community (ou "Build Tools for Visual Studio 2022") avec la charge de travail
+     "Developpement Desktop en C++" ;
+   - CMake (https://cmake.org/download/, cocher "Add CMake to the system PATH") ;
+   - Rust (https://rustup.rs, installation par defaut).
+2. Double-cliquer sur Compiler_Windows.bat.
+3. Le plugin sort dans build\FM9_artefacts\Release\VST3\FM-9.vst3 : le copier dans
+   C:\Program Files\Common Files\VST3 (ou le dossier VST3 de votre choix), puis rescanner dans Reaper.
+
+Avec NineHands Compilateur : ranger ce dossier dans NINE HANDS HUB\VST3\FM-9\FM-9 ; c'est un projet CMake
+standard (cible FM9_VST3), qui demande aussi Rust (cargo) pour l'emulateur.
+
+macOS
+-----
+1. Installer Xcode (App Store) ou "xcode-select --install", CMake (brew install cmake) et Rust (https://rustup.rs).
+2. Double-cliquer sur Compiler_macOS.command (ou le lancer depuis le Terminal).
+   Le plugin (Apple Silicon et Intel) est signe localement et copie dans ~/Library/Audio/Plug-Ins/VST3.
+
+La premiere compilation prend plusieurs minutes (JUCE et l'emulateur) ; les suivantes sont beaucoup plus rapides.
+La notice est dans docs/.

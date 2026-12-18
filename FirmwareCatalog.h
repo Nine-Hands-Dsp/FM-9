@@ -8,6 +8,7 @@
 #include <JuceHeader.h>
 #include "FirmwareHost.h"
 #include "NineHandsMenu.h"
+#include "NineHandsTextField.h"
 #include <array>
 #include <map>
 #include <set>
@@ -421,6 +422,7 @@ public:
         list.setMouseCursor (juce::MouseCursor::NormalCursor);
         // recherche (nom, auteur, description) et filtre Compatible only
         using namespace NineHandsMenu;
+        search.menuLook = [this] { menuLnf.textScale = 1.0f; return (juce::LookAndFeel*) &menuLnf; };   // clic droit : menu standard
         search.setFont (font (fReg, 13.0f));
         search.setTextToShowWhenEmpty ("Search firmwares", kFaint);
         search.setIndents (38, 0);
@@ -1411,7 +1413,7 @@ private:
     juce::CriticalSection lock;
     std::thread worker;
     std::atomic<bool> stop { false }, finished { false };
-    juce::TextEditor search;
+    NineHandsTextField search;
     int filterMode = 0;                // 0 tous, 1 compatibles, 2 installes, 3 mises a jour, 4 favoris, 5 nouveautes
     int shownCount = 0;
     bool closeWhenDone = false;

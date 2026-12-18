@@ -1,6 +1,12 @@
 # FM-9 : emulateur materiel de la FM-1 (Rust : fm1hw/ + third_party/fm1-emu, licence MIT), lie en bibliotheque statique.
 # Fournit la cible "fm1hw" a lier au plugin. macOS : binaire universel (arm64 + x86_64, lipo).
-find_program(CARGO cargo HINTS "$ENV{HOME}/.cargo/bin" "$ENV{USERPROFILE}/.cargo/bin" REQUIRED)
+find_program(CARGO cargo HINTS "$ENV{HOME}/.cargo/bin" "$ENV{USERPROFILE}/.cargo/bin")
+if(NOT CARGO)
+  message(FATAL_ERROR
+    "Rust est introuvable (programme cargo) : FM-9 en a besoin pour l'emulateur de la FM-1.\n"
+    "Installez-le une fois depuis https://rustup.rs (Windows : rustup-init.exe, choix par defaut 1), "
+    "puis fermez et relancez votre outil de compilation (ou l'invite de commandes) avant de recompiler.")
+endif()
 set(FM1HW_DIR "${CMAKE_CURRENT_LIST_DIR}/../fm1hw")
 set(FM1HW_TARGET_DIR "${CMAKE_BINARY_DIR}/fm1hw-target")
 file(GLOB_RECURSE FM1HW_SOURCES CONFIGURE_DEPENDS "${FM1HW_DIR}/src/*.rs" "${FM1HW_DIR}/Cargo.toml"

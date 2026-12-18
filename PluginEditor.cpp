@@ -361,6 +361,7 @@ void FM9Editor::askSaveSkin()
     const auto cur = proc.uiState.getProperty ("skinName").toString();
     auto* w = new AlertWindow ("Save skin", "Skin preset name", MessageBoxIconType::NoIcon, this);
     w->addTextEditor ("name", cur.isNotEmpty() ? cur : String ("My skin"));
+    if (auto* te = w->getTextEditor ("name")) te->setLookAndFeel (&menuLnf);   // clic droit : menu standard du plugin
     w->addButton ("Save", 1, KeyPress (KeyPress::returnKey));
     w->addButton ("Cancel", 0, KeyPress (KeyPress::escapeKey));
     w->enterModalState (true, ModalCallbackFunction::create ([safe = Component::SafePointer<FM9Editor> (this), w] (int r)
@@ -787,6 +788,7 @@ void FM9Editor::renameVoice()
 {
     auto* w = new AlertWindow ("Rename", "Voice name (10 characters)", MessageBoxIconType::NoIcon, this);
     w->addTextEditor ("name", proc.getVoiceName());
+    if (auto* te = w->getTextEditor ("name")) te->setLookAndFeel (&menuLnf);   // clic droit : menu standard du plugin
     w->addButton ("OK", 1, KeyPress (KeyPress::returnKey));
     w->addButton ("Cancel", 0, KeyPress (KeyPress::escapeKey));
     w->enterModalState (true, ModalCallbackFunction::create ([safe = Component::SafePointer<FM9Editor> (this), w] (int r)

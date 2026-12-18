@@ -1172,6 +1172,7 @@ void FM9Processor::setStateInformation (const void* data, int sizeInBytes)
     auto state = juce::ValueTree::fromXml (*xml);
     if (! state.hasType (apvts.state.getType())) return;
     if (auto ui = state.getChildWithName ("UI"); ui.isValid()) uiState.copyPropertiesFrom (ui, nullptr);
+    uiState.removeProperty ("uiSize", nullptr);   // NINEHANDS_SIZE_SESSION : la fenetre rouvre a la taille par defaut de FM-9 (taille de l'instance gardee pendant la session seulement)
     state.removeChild (state.getChildWithName ("UI"), nullptr);
     currentProgram = juce::jlimit (0, getNumPrograms() - 1, (int) state.getProperty ("program", 0));
     voiceName = state.getProperty ("voiceName", "INIT VOICE").toString();

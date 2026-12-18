@@ -6,7 +6,7 @@ if(APPLE)
   set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "" FORCE)
 endif()
 
-project(FM9 VERSION 1.5.4)
+project(FM9 VERSION 1.5.5)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -15,6 +15,10 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 # JUCE : dossier local si JUCE_DIR est fourni, sinon telechargement automatique
 set(JUCE_DIR "" CACHE PATH "Copie locale de JUCE (optionnel)")
+# (compilation locale : un dossier JUCE a cote de ce fichier est pris d'office, sans rien telecharger)
+if(NOT JUCE_DIR AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/CMakeLists.txt")
+  set(JUCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/JUCE")
+endif()
 if(JUCE_DIR AND EXISTS "${JUCE_DIR}/CMakeLists.txt")
   add_subdirectory(${JUCE_DIR} JUCE)
 else()

@@ -921,14 +921,14 @@ void FM9Processor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuf
                 auto mm = m;
                 if (mask != 0 && mask != 0xffffu && ((mask >> (m.getChannel() - 1)) & 1u) == 0)
                     for (int k = 0; k < 16; ++k) if ((mask >> k) & 1u) { mm.setChannel (k + 1); break; }
-                fw->handleMidi (mm);
+                fw->handleMidi (mm, meta.samplePosition);
             }
             else if (oc > 0 && oc <= 16 && m.getChannel() > 0)
             {
                 auto mm = m; mm.setChannel (oc);                      // tout le clavier sur le canal choisi (Melodee : 1 canal par piste)
-                fw->handleMidi (mm);
+                fw->handleMidi (mm, meta.samplePosition);
             }
-            else fw->handleMidi (m);
+            else fw->handleMidi (m, meta.samplePosition);
         }
         midi.clear();
         // MASTER de la FM-1 toujours a fond (comme l'appareil monte au maximum) ; le Volume de FM-9 (dB) s'applique ensuite.

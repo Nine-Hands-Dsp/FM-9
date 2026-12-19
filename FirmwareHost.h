@@ -6,6 +6,7 @@
 // Le firmware ne tourne que dans le thread audio (apres son demarrage) ; l'interface lui parle par une file sans verrou.
 #pragma once
 #include <JuceHeader.h>
+#include "FwResampler.h"
 #include <array>
 #include <atomic>
 #include <memory>
@@ -72,7 +73,8 @@ public:
     // ---- thread audio ----
     virtual void prepare (double /*hostRate*/, int /*block*/) {}
     virtual void render (float* left, float* right, int numSamples, double hostRate) = 0;
-    virtual void handleMidi (const juce::MidiMessage& m) = 0;
+    // pos : place de l'evenement dans le bloc du DAW (echantillons)
+    virtual void handleMidi (const juce::MidiMessage& m, int pos) = 0;
     virtual int latencySamples (double /*hostRate*/) const { return 0; }
     // change l'horloge de la puce en marche (le firmware garde son etat : preset, motif...) ; false si ce firmware
     // doit redemarrer pour cela (horloge de demarrage hors de la liste)
@@ -128,7 +130,7 @@ public:
     ~WasmFirmware() override;
 
     void render (float* left, float* right, int numSamples, double hostRate) override;
-    void handleMidi (const juce::MidiMessage& m) override;
+    void handleMidi (const juce::MidiMessage& m, int pos) override;
     void button (int index, bool down) override { push (evButton, index, down ? 1 : 0); }
     void key (int index, bool down) override    { push (evKey, index, down ? 1 : 0); }
     void encoder (int role, int steps) override { push (evEnc, role, steps); }
@@ -178,9 +180,10 @@ private:
     std::atomic<float> masterNorm { 0.7f };
     int lastMaster = -1;
 
-    // anneau stereo a 44,1 kHz + reechantillonnage (Hermite 4 points)
+    // anneau stereo a 44,1 kHz + reechantillonnage (sinc fenetre polyphase, FwResampler.h)
     static constexpr int ring = 8192;
     std::vector<float> rl = std::vector<float> (ring), rr = std::vector<float> (ring);
+    FwResampler resampler;
     int64_t written = 0;                      // echantillons du firmware produits
     double readPos = 0.0;                     // position de lecture (echantillons du firmware)
 

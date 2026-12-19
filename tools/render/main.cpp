@@ -331,8 +331,8 @@ int main (int argc, char** argv)
             const int ch = std::getenv ("FWCHECK_CH") ? std::atoi (std::getenv ("FWCHECK_CH")) : 1;
             if (! midiOnly && (i == 20 || i == 300)) fw->key (12, true);
             if (! midiOnly && (i == 60 || i == 360)) fw->key (12, false);
-            if (i == 400) fw->handleMidi (juce::MidiMessage::noteOn (ch, 60, (juce::uint8) 100));
-            if (i == 480) fw->handleMidi (juce::MidiMessage::noteOff (ch, 60));
+            if (i == 400) fw->handleMidi (juce::MidiMessage::noteOn (ch, 60, (juce::uint8) 100), 0);
+            if (i == 480) fw->handleMidi (juce::MidiMessage::noteOff (ch, 60), 0);
             fw->render (l.data(), r.data(), 512, 48000.0);
             for (int k = 0; k < 512; ++k) peak = std::max (peak, std::abs (l[(size_t) k]));
         }
@@ -652,8 +652,8 @@ int main (int argc, char** argv)
                 juce::FileOutputStream fo (pf); juce::PNGImageFormat().writeImageToStream (img, fo);
             }
             const double from = args.contains ("--preset") ? 8.0 : 3.0;
-            if (blk % 47 == 0 && sec > from) fw->handleMidi (juce::MidiMessage::noteOn (1, 60 + (blk / 47) % 7, (juce::uint8) 100));
-            if (blk % 47 == 30 && sec > from) fw->handleMidi (juce::MidiMessage::noteOff (1, 60 + (blk / 47) % 7));
+            if (blk % 47 == 0 && sec > from) fw->handleMidi (juce::MidiMessage::noteOn (1, 60 + (blk / 47) % 7, (juce::uint8) 100), 0);
+            if (blk % 47 == 30 && sec > from) fw->handleMidi (juce::MidiMessage::noteOff (1, 60 + (blk / 47) % 7), 0);
             fw->render (l.data(), r.data(), bs, sr);
             out.copyFrom (0, pos, l.data(), bs); out.copyFrom (1, pos, r.data(), bs);
             pos += bs; ++blk;

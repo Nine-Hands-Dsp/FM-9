@@ -8,6 +8,8 @@
 //! bytes wins ties against sibling masks.
 
 mod fpu;
+mod pi32v2;
+pub mod pi32v2_table;
 mod generated_isa;
 pub use fpu::{FALLBACK, FPU};
 pub use generated_isa::ISA;
@@ -166,7 +168,8 @@ fn sext(v: u32, bits: u8) -> i64 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Instruction {
     pub addr: u32,
-    /// Raw instruction bytes as a little-endian integer (zero-extended).
+    /// The window it was decoded from, as a little-endian integer: the instruction's bytes
+    /// and, above its `len`, whatever followed them in the window (zeros for `decode_bytes`).
     pub raw: u64,
     /// Class resolved from the table.
     pub entry: &'static IsaEntry,
@@ -212,18 +215,42 @@ impl std::fmt::Debug for DecodeError {
     }
 }
 
+/// Classes whose corpus-mined mask is wider than the instructions it stands for: the words they
+/// really cover. The rest of the mask decodes as nothing in the vendor objdump (20260730.1, -mcpu=r3)
+/// and in pi32v2-isa's table, and on an FM-1 (pi32v2-isa hw/fm1-2026-11-15-excprobe, group 14) runs as something else.
+///
+/// This narrowing is here alone: `isa/fm1.yaml` (which `tools/build_isa.py` makes `generated_isa.rs`
+/// from) still has the mined mask, so `tools/check_isa.py`, `tools/disasm.py` and
+/// `tools/audit_decode.py` show these words as the wide class does. An entry there is one mask
+/// and match, and the words covered are two patterns.
+fn covers(e: &IsaEntry, win: u64) -> bool {
+    match e.name {
+        // `R = #i`: `rN = 0..255` for r0..r7 (`001i iiii 01jj jrrr`) and `rN = 0` for r8..r15
+        // (`0001 0100 1100 0rrr`). The other 521 words of c040/0040 `decode_win` gives the nop
+        // class. Measured on an FM-1: `45 00`..`48 00`, which change nothing (4 of 4). The other
+        // 517 are taken to do the same, not measured: the record has undecoded words that trap
+        // and one that writes a register, so one of these may yet turn out to do more.
+        "r_mov_i_l2" => win & 0xe0c0 == 0x2040 || win & 0xfff8 == 0x14c0,
+        _ => true,
+    }
+}
+
 /// Decode from a zero-extended little-endian window of up to 6 bytes.
 pub fn decode_win(win: u64, addr: u32) -> Result<Instruction, DecodeError> {
     // the FPU first: its encodings never appear in the objdump corpora, and the float
     // compares are the integer ones plus a flag bit the corpus masks may not pin down
-    for e in fpu::FPU {
+    for e in fpu::FPU.iter().chain(fpu::FLAG_BRANCH) {
         if (win & e.mask) == e.match_ {
             return Ok(Instruction { addr, raw: win, entry: e });
         }
     }
     let mut best: Option<&'static IsaEntry> = None;
+    // a word a class's mask takes but `covers` does not: it changes nothing on an FM-1
+    let mut nothing = false;
     for e in generated_isa::ISA {
-        if (win & e.mask) == e.match_ {
+        if (win & e.mask) == e.match_ && !covers(e, win) {
+            nothing = true;
+        } else if (win & e.mask) == e.match_ {
             // Sample tiebreak compares only the entries own length bytes
             // (samples are stored as len-byte little-endian integers, the
             // window is always a 6-byte fetch).
@@ -241,6 +268,10 @@ pub fn decode_win(win: u64, addr: u32) -> Result<Instruction, DecodeError> {
     if best.is_none() {
         best = fpu::FALLBACK.iter().find(|e| (win & e.mask) == e.match_);
     }
+    if best.is_none() && nothing {
+        // (`45 00`..`48 00`: no register, flag or trap, 4 of 4)
+        best = generated_isa::ISA.iter().find(|e| e.name == "nop");
+    }
     match best {
         Some(e) => Ok(Instruction {
             addr,
@@ -256,15 +287,19 @@ thread_local! {
         std::cell::RefCell::new(std::collections::HashMap::new());
 }
 
-/// `decode_win` memoised on the 6-byte window: the class only depends on the
-/// bytes, and the scan over every class is the emulator's hot spot.
+/// `decode_win` memoised on the window's low 6 bytes: the class only depends on those
+/// (no mask reaches past them), and the scan over every class is the emulator's hot spot.
+/// A caller's window may be longer (fm1-core's is 8 bytes): the bytes above belong to the
+/// next instruction and are no part of the key, or every place an instruction stands in
+/// would have a line of its own.
 pub fn decode_win_cached(win: u64, addr: u32) -> Result<Instruction, DecodeError> {
-    let hit = DECODE_CACHE.with(|c| c.borrow().get(&win).copied());
+    let key = win & 0xffff_ffff_ffff;
+    let hit = DECODE_CACHE.with(|c| c.borrow().get(&key).copied());
     let entry = match hit {
         Some(e) => e,
         None => {
             let e = decode_win(win, addr).ok().map(|i| i.entry);
-            DECODE_CACHE.with(|c| c.borrow_mut().insert(win, e));
+            DECODE_CACHE.with(|c| c.borrow_mut().insert(key, e));
             e
         }
     };
@@ -308,8 +343,33 @@ mod tests {
 
     #[test]
     fn table_has_everything() {
-        // 1067 classes as of the five-corpus build
+        // 2916 classes as of the five-corpus build
         assert!(entry_count() > 1000);
+    }
+
+    #[test]
+    fn words_r_mov_i_l2_does_not_cover_are_nops() {
+        // an FM-1 (pi32v2-isa hw/fm1-2026-11-15-excprobe, group 14): `45 00`..`48 00` change nothing (4 of 4)
+        for w in ["4500", "4600", "4700", "4800"] {
+            assert_eq!(le(w).unwrap().syntax(), "nop", "{w}");
+        }
+        // `45 20` (r5 = 0) is still the constant
+        assert_eq!(le("4520").unwrap().entry.name, "r_mov_i_l2");
+    }
+
+    #[test]
+    fn the_float_compare_branches_are_the_words_with_second_word_bits_11_10_at_10() {
+        // (`00 e8 01 1a`: bits 27..26 = 10, a branch; `.. 01 1e`: 11, the five an FM-1 trapped on)
+        for (lo, name) in [("00e8", "iff_r_eq_r_goto_i"), ("00e9", "iff_r_uge_r_goto_i"), ("00ec", "iff_r_ugt_r_goto_i"),
+                           ("00ed", "iff_r_ge_r_goto_i"), ("00ee", "iff_r_gt_r_goto_i")] {
+            let branch = le(&format!("{lo}011a")).unwrap();
+            assert_eq!((branch.entry.name, branch.entry.len), (name, 4), "{lo} 01 1a");
+            let trap = le(&format!("{lo}011e")).unwrap();
+            assert_eq!((trap.syntax(), trap.entry.len), ("illegal", 4), "{lo} 01 1e");
+            assert!(trap.entry.name.ends_with("_ill"), "{}", trap.entry.name);
+        }
+        // (bit 27 clear: not these classes at all, as before)
+        assert!(le("00e80112").map_or(true, |i| !i.entry.name.starts_with("iff_")));
     }
 
     #[test]
@@ -350,6 +410,23 @@ mod tests {
             decode_win(0xffff_ffff_ffff, 0),
             Err(DecodeError::UnknownInstruction { .. })
         ));
+    }
+
+    #[test]
+    fn the_decode_cache_keys_on_the_six_bytes_a_class_can_see() {
+        // no class looks past them: a longer window's upper bytes are the next instruction's
+        for e in ISA.iter().chain(FPU).chain(FALLBACK) {
+            assert!(e.len <= 6 && e.mask >> 48 == 0, "{}", e.name);
+        }
+        // `05 ff d9 41 f2 00`, a 6-byte branch, in three 8-byte windows: one cache line, each
+        // answer with its own window
+        for up in [0u64, 0x1234, 0xffff] {
+            let win = 0x00f2_41d9_ff05 | up << 48;
+            let (i, plain) = (decode_win_cached(win, 8).unwrap(), decode_win(win, 8).unwrap());
+            assert_eq!((i.raw, i.addr, i.len()), (win, 8, 6));
+            assert_eq!(i, plain);
+        }
+        assert_eq!(DECODE_CACHE.with(|c| c.borrow().len()), 1);
     }
 
     #[test]

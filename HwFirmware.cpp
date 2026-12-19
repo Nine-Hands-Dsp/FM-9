@@ -6,6 +6,7 @@
 // avance sur l'hote : un anneau garde ses echantillons (44,1 kHz) et le MIDI y arrive date. Cette avance est
 // annoncee a l'hote comme latence, que Reaper compense.
 #include "FirmwareHost.h"
+#include "FwResampler.h"
 #include <thread>
 #include <set>
 #if JUCE_WINDOWS
@@ -266,27 +267,24 @@ public:
         }
         lastTakeMs.store (juce::Time::getMillisecondCounter());
         const double step = fwRate / rate;
+        resampler.setRatio (rate / fwRate);
         const int64_t avail = writePos.load (std::memory_order_acquire);
         bool starvedNow = false;
         for (int i = 0; i < n; ++i)
         {
             const int64_t i0 = (int64_t) readPos;
-            if (i0 + 3 > avail)
+            if (i0 + 2 + FwResampler::kHalf > avail)       // (le filtre lit kHalf echantillons apres la position)
             {
                 // la machine est en retard : on retombe doucement a zero au lieu d'un trou sec (pas de clic)
                 holdL *= 0.995f; holdR *= 0.995f;
                 left[i] = holdL; right[i] = holdR; starved.fetch_add (1, std::memory_order_relaxed); starvedNow = true; continue;
             }
             const float t = (float) (readPos - (double) i0);
-            auto h = [t] (const std::vector<float>& b, int64_t k)
-            {
-                const float y0 = b[(size_t) ((k - 1) & (ring - 1))], y1 = b[(size_t) (k & (ring - 1))],
-                            y2 = b[(size_t) ((k + 1) & (ring - 1))], y3 = b[(size_t) ((k + 2) & (ring - 1))];
-                const float c1 = 0.5f * (y2 - y0), c2 = y0 - 2.5f * y1 + 2.0f * y2 - 0.5f * y3, c3 = 0.5f * (y3 - y0) + 1.5f * (y1 - y2);
-                return ((c3 * t + c2) * t + c1) * t + y1;
-            };
-            left[i] = holdL = h (rl, i0 + 1);
-            right[i] = holdR = h (rr, i0 + 1);
+            // 44,1 kHz -> frequence du DAW : sinc fenetre polyphase (FwResampler.h), au lieu de l'interpolation cubique
+            float l = 0.0f, r = 0.0f;
+            resampler.stereo (rl.data(), rr.data(), ring - 1, i0 + 1, t, l, r);
+            left[i] = holdL = l;
+            right[i] = holdR = r;
             readPos += step;
         }
         readFrame.store ((int64_t) readPos, std::memory_order_release);
@@ -299,11 +297,13 @@ public:
         }
     }
 
-    void handleMidi (const juce::MidiMessage& m) override
+    void handleMidi (const juce::MidiMessage& m, int pos) override
     {
         if (m.isSysEx() || m.isMidiClock() || m.isActiveSense()) return;
-        // date : ce que l'hote joue maintenant sortira 'lead' echantillons plus tard
-        const int64_t due = readFrame.load() + leadFrames();
+        // date : ce que l'hote joue maintenant sortira 'lead' echantillons plus tard ; chaque evenement a sa
+        // place dans le bloc (pos), comme dans le DAW (avant : tout le bloc au meme instant)
+        const double r = hostRate.load();
+        const int64_t due = readFrame.load() + leadFrames() + (int64_t) std::floor (juce::jmax (0, pos) * fwRate / (r > 0 ? r : 48000.0));
         const auto* d = m.getRawData();
         const int n = juce::jmin (3, m.getRawDataSize());
         for (int i = 0; i < n; ++i) push ({ evMidi, d[i], 0, due });
@@ -598,6 +598,7 @@ private:
     HANDLE mmcss = nullptr;
    #endif
     float holdL = 0.0f, holdR = 0.0f;
+    FwResampler resampler;
     double lastRenderMs = 0.0, ahead = 0.0, lastGrowMs = 0.0;
     int bootMhz = 0;
 

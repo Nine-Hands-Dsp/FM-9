@@ -1,4 +1,4 @@
 fm1-emu (Joakim Eriksson, MIT) : emulateur du SoC JieLi AC791N de la FM-1.
 Source : https://github.com/joakimeriksson/fm1-emu
-Commit : 09aeae3 (2026-11-19), fusionne avec les modifications de FM-9 (base 3e3fb27, 2026-11-11)
-Crates reprises sans modification : fm1-isa, fm1-core, fm1-soc (seuls les champs *.workspace des Cargo.toml sont ecrits en clair).
+Commit : 95752c9 (2026-12-19), fusionne avec les modifications de FM-9 (horloge reglable par tics, tranches de deux coeurs)
+Crates reprises : fm1-isa et fm1-core sans modification (seuls les champs *.workspace des Cargo.toml sont ecrits en clair) ; fm1-soc avec les ajouts de FM-9 (Periph::tpi / set_tpi, Soc::slice / c1_chunk), marques « FM-9 » dans le code.

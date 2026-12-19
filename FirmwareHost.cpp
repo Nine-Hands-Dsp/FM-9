@@ -224,7 +224,7 @@ void WasmFirmware::applyEvents()
     fifo.finishedRead (n1 + n2);
 }
 
-void WasmFirmware::handleMidi (const juce::MidiMessage& m)
+void WasmFirmware::handleMidi (const juce::MidiMessage& m, int /*pos*/)
 {
     // famille Felucca : le firmware a son propre MIDI ; sinon les notes jouent les touches de la facade (F3-G5)
     if (fMidi != nullptr && m.getRawDataSize() <= 3 && ! m.isSysEx())
@@ -286,27 +286,25 @@ void WasmFirmware::render (float* left, float* right, int n, double hostRate)
     if (mv != lastMaster) { lastMaster = mv; call (fMaster, mv); }
 
     const double step = fwRate / juce::jmax (8000.0, hostRate);
+    resampler.setRatio (juce::jmax (8000.0, hostRate) / fwRate);
     const double endPos = readPos + step * n;
     int guard = 0;
-    while ((double) written < endPos + 3.0 && guard++ < 64) renderChunk (256);
-    if ((double) written < endPos + 3.0) { juce::FloatVectorOperations::clear (left, n); juce::FloatVectorOperations::clear (right, n); return; }
+    const double need = endPos + 3.0 + FwResampler::kHalf;     // (le filtre lit kHalf echantillons apres la position)
+    while ((double) written < need && guard++ < 64) renderChunk (256);
+    if ((double) written < need) { juce::FloatVectorOperations::clear (left, n); juce::FloatVectorOperations::clear (right, n); return; }
     // le lecteur ne doit pas trainer plus loin que l'anneau
     if ((double) written - readPos > ring - 1024) readPos = (double) written - 2048.0;
 
-    auto at = [this] (const std::vector<float>& b, int64_t i) { return b[(size_t) (((i % ring) + ring) % ring)]; };
     for (int j = 0; j < n; ++j)
     {
         const double p = readPos + step * j;
         const int64_t i = (int64_t) std::floor (p);
         const float t = (float) (p - (double) i);
-        for (int ch = 0; ch < 2; ++ch)
-        {
-            const auto& b = ch == 0 ? rl : rr;
-            const float y0 = at (b, i - 1), y1 = at (b, i), y2 = at (b, i + 1), y3 = at (b, i + 2);
-            const float c1 = 0.5f * (y2 - y0), c2 = y0 - 2.5f * y1 + 2.0f * y2 - 0.5f * y3, c3 = 0.5f * (y3 - y0) + 1.5f * (y1 - y2);
-            const float v = ((c3 * t + c2) * t + c1) * t + y1;
-            (ch == 0 ? left : right)[j] = std::isfinite (v) ? juce::jlimit (-4.0f, 4.0f, v) : 0.0f;
-        }
+        // 44,1 kHz -> frequence du DAW : sinc fenetre polyphase (FwResampler.h), au lieu de l'interpolation cubique
+        float vl = 0.0f, vr = 0.0f;
+        resampler.stereo (rl.data(), rr.data(), ring - 1, i, t, vl, vr);
+        left[j] = std::isfinite (vl) ? juce::jlimit (-4.0f, 4.0f, vl) : 0.0f;
+        right[j] = std::isfinite (vr) ? juce::jlimit (-4.0f, 4.0f, vr) : 0.0f;
     }
     readPos = endPos;
 

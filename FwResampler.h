@@ -13,6 +13,7 @@ class FwResampler
 {
 public:
     static constexpr int kTaps = 64, kHalf = kTaps / 2, kPhases = 512;
+    static constexpr double kPi = 3.14159265358979323846;      // (M_PI n existe pas sous MSVC)
 
     FwResampler() : table ((size_t) (kPhases + 1) * kTaps, 0.0f) { build (1.0); }
 
@@ -96,7 +97,7 @@ private:
                 const double r = x / (kHalf + 0.0);
                 const double win = std::abs (r) >= 1.0 ? 0.0 : bessel0 (beta * std::sqrt (1.0 - r * r)) / i0b;
                 const double arg = 2.0 * fc * x;
-                const double sinc = std::abs (arg) < 1e-12 ? 1.0 : std::sin (M_PI * arg) / (M_PI * arg);
+                const double sinc = std::abs (arg) < 1e-12 ? 1.0 : std::sin (kPi * arg) / (kPi * arg);
                 const double h = 2.0 * fc * sinc * win;
                 row[j] = (float) h;
                 sum += h;

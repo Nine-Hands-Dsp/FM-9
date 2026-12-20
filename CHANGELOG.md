@@ -1,5 +1,8 @@
 # FM-9 - historique des modifications
 
+## 1.5.7 (20 déc. 2026)
+- Nom de fabricant « Nine Hands DSP » au lieu de « NINE HANDS | DSP » : REAPER range désormais le plugin dans le dossier « Nine Hands DSP » (il coupait l'ancien nom au « | » et affichait « NINE HANDS »). Les projets existants retrouvent le plugin normalement.
+
 ## 1.5.6 (19 déc. 2026)
 - Firmwares de la FM-1 : son plus fidèle à l'appareil sur plusieurs firmwares.
 - Firmwares : emulation plus rapide (le JIT x86-64 garde les registres de la puce dans ceux du PC, saut des boucles d'attente avec les deux coeurs en marche) : moins de risques de trous de son avec les firmwares gourmands.

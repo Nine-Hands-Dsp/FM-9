@@ -1,5 +1,8 @@
 # FM-9 - historique des modifications
 
+## 1.5.7 (20 déc. 2026)
+- Nom de fabricant « Nine Hands DSP » au lieu de « NINE HANDS | DSP » : REAPER range désormais le plugin dans le dossier « Nine Hands DSP » (il coupait l'ancien nom au « | » et affichait « NINE HANDS »). Les projets existants retrouvent le plugin normalement.
+
 ## 1.5.6 (19 déc. 2026)
 - Firmwares de la FM-1 : emulateur fm1-emu mis a jour (version du 19 dec. 2026). Son plus fidele a l'appareil sur plusieurs firmwares : instructions repetees (rep) comme sur la puce (firmware officiel M-VAVE V15, DX747, Clatter, Bubba), retenue des decalages par paires (lecteurs SID), nombres flottants (NaN, conversions, fmin / fmax) comme la FM-1, sauts conditionnels a tout decalage, second coeur demarre en reset, periode de TIMER4 relue, et le second coeur qui interroge TIMER4 ne fait plus avancer l'horloge (le build double coeur de Frodhes demarre seul).
 - Firmwares : emulation plus rapide (le JIT x86-64 garde les registres de la puce dans ceux du PC, saut des boucles d'attente avec les deux coeurs en marche) : moins de risques de trous de son avec les firmwares gourmands.

@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/aroum/fm1-custom-fw",
- "generated": "2026-12-21 11:48",
+ "generated": "2026-12-22 11:32",
  "firmwares": [
   {
    "name": "FM-1 original firmware",
@@ -37,14 +37,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/felucca-1.8.5.fwsc",
-   "pkgVersion": "1.8.5",
+   "pkg": "https://thefirmwarehub.com/fw/felucca-1.8.6.fwsc",
+   "pkgVersion": "1.8.6",
    "license": "GPL-3.0",
    "added": "2026-10-08",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/felucca-1.8.5.fwsc",
-   "updated": "2026-12-19",
+   "calibPkg": "https://thefirmwarehub.com/fw/felucca-1.8.6.fwsc",
+   "updated": "2026-12-22",
    "slice": 2048
   },
   {
@@ -662,14 +662,14 @@
    "url": "https://raw.githubusercontent.com/Rastapopolix/tessera/main/docs/classic/webapp/sim/melodee.wasm",
    "abi": "web",
    "size": 1050713,
-   "pkg": "https://thefirmwarehub.com/fw/tessera-midi-1.1+6483aae1.fwsc",
-   "pkgVersion": "1.1",
+   "pkg": "https://thefirmwarehub.com/fw/tessera-midi-1.2.fwsc",
+   "pkgVersion": "1.2",
    "license": "GPL-3.0",
    "added": "2026-12-16",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/tessera-midi-1.1+6483aae1.fwsc",
-   "updated": "2026-12-19",
+   "calibPkg": "https://thefirmwarehub.com/fw/tessera-midi-1.2.fwsc",
+   "updated": "2026-12-22",
    "slice": 2048
   },
   {
@@ -1655,15 +1655,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/jiant-V10.9.28+ba95ca72.fwsc",
-   "pkgVersion": "V10.9.28",
+   "pkg": "https://thefirmwarehub.com/fw/jiant-V10.9.55+03e8101e.fwsc",
+   "pkgVersion": "V10.9.55",
    "license": "GPL-3.0",
    "added": "2026-10-10",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/jiant-V10.9.28+ba95ca72.fwsc",
-   "updated": "2026-12-21",
-   "slice": 2048
+   "calibPkg": "https://thefirmwarehub.com/fw/jiant-V10.9.55+03e8101e.fwsc",
+   "updated": "2026-12-22",
+   "slice": 8192
   },
   {
    "name": "ORBIT",
@@ -2292,15 +2292,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/coralflower-8.0.2.fwsc",
-   "pkgVersion": "8.0.2",
+   "pkg": "https://thefirmwarehub.com/fw/coralflower-8.1.fwsc",
+   "pkgVersion": "8.1",
    "license": "GPL-3.0",
    "added": "2026-10-15",
-   "clock": 77,
-   "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/coralflower-8.0.2.fwsc",
+   "clock": 90,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/coralflower-8.1.fwsc",
    "slice": 8192,
-   "updated": "2026-12-19"
+   "updated": "2026-12-22"
   },
   {
    "name": "FM-1 Pocket Guitar",
@@ -4447,14 +4447,14 @@
    "url": "https://raw.githubusercontent.com/stephencummins/fm1-aisling/gh-pages/emu/amb.wasm",
    "abi": "web",
    "size": 350593,
-   "pkg": "https://thefirmwarehub.com/fw/aisling-1.10.fwsc",
-   "pkgVersion": "1.10",
+   "pkg": "https://thefirmwarehub.com/fw/aisling-1.11.1.fwsc",
+   "pkgVersion": "1.11.1",
    "license": "GPL-3.0",
    "added": "2026-11-03",
-   "updated": "2026-12-19",
+   "updated": "2026-12-22",
    "clock": 115,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/aisling-1.10.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/aisling-1.11.1.fwsc",
    "slice": 2048
   },
   {
@@ -5199,15 +5199,15 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/b3organ-0.8.fwsc",
-   "pkgVersion": "0.8",
+   "pkg": "https://thefirmwarehub.com/fw/b3organ-0.8.1.fwsc",
+   "pkgVersion": "0.8.1",
    "license": "GPL-3.0",
    "vendor": false,
    "added": "2026-11-05",
    "clock": 115,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/b3organ-0.8.fwsc",
-   "updated": "2026-12-19",
+   "calibPkg": "https://thefirmwarehub.com/fw/b3organ-0.8.1.fwsc",
+   "updated": "2026-12-22",
    "slice": 2048
   },
   {
@@ -7861,14 +7861,14 @@
    "url": "",
    "abi": "",
    "size": 610959,
-   "pkg": "https://thefirmwarehub.com/fw/quantumgammawave-3.5.5.fwsc",
-   "pkgVersion": "3.5.5",
+   "pkg": "https://thefirmwarehub.com/fw/quantumgammawave-3.5.16.fwsc",
+   "pkgVersion": "3.5.16",
    "license": "GPL-3.0",
    "added": "2026-11-17",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/quantumgammawave-3.5.5.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/quantumgammawave-3.5.16.fwsc",
    "slice": 8192
   },
   {
@@ -7999,14 +7999,14 @@
    "url": "",
    "abi": "",
    "size": 613925,
-   "pkg": "https://thefirmwarehub.com/fw/ruido-0.9.4.fwsc",
-   "pkgVersion": "0.9.4",
+   "pkg": "https://thefirmwarehub.com/fw/ruido-0.9.5.fwsc",
+   "pkgVersion": "0.9.5",
    "license": "GPL-3.0",
    "added": "2026-11-17",
-   "updated": "2026-12-19",
+   "updated": "2026-12-22",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/ruido-0.9.4.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/ruido-0.9.5.fwsc",
    "slice": 8192
   },
   {
@@ -8390,14 +8390,14 @@
    "url": "",
    "abi": "",
    "size": 612224,
-   "pkg": "https://thefirmwarehub.com/fw/textura-0.3.5.fwsc",
-   "pkgVersion": "0.3.5",
+   "pkg": "https://thefirmwarehub.com/fw/textura-0.3.6.fwsc",
+   "pkgVersion": "0.3.6",
    "license": "GPL-3.0",
    "added": "2026-11-18",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/textura-0.3.5.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/textura-0.3.6.fwsc",
    "slice": 2048
   },
   {
@@ -8708,14 +8708,14 @@
    "url": "",
    "abi": "",
    "size": 611496,
-   "pkg": "https://thefirmwarehub.com/fw/gio-0.3.1-beta.fwsc",
-   "pkgVersion": "0.3.1-beta",
+   "pkg": "https://thefirmwarehub.com/fw/gio-0.3.2-beta.fwsc",
+   "pkgVersion": "0.3.2-beta",
    "license": "MPL-2.0",
    "added": "2026-11-05",
-   "updated": "2026-11-05",
+   "updated": "2026-12-22",
    "clock": 77,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/gio-0.3.1-beta.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/gio-0.3.2-beta.fwsc",
    "slice": 2048
   },
   {
@@ -9850,14 +9850,14 @@
    "url": "",
    "abi": "",
    "size": 616231,
-   "pkg": "https://thefirmwarehub.com/fw/ba55-0.4.0.fwsc",
-   "pkgVersion": "0.4.0",
+   "pkg": "https://thefirmwarehub.com/fw/ba55-1.0.fwsc",
+   "pkgVersion": "1.0",
    "license": "MPL-2.0",
    "added": "2026-11-26",
-   "updated": "2026-11-26",
+   "updated": "2026-12-22",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/ba55-0.4.0.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/ba55-1.0.fwsc",
    "slice": 2048
   },
   {
@@ -9988,11 +9988,11 @@
    "url": "",
    "abi": "",
    "size": 612218,
-   "pkg": "https://thefirmwarehub.com/fw/mdma-0.8.5.fwsc",
-   "pkgVersion": "0.8.5",
+   "pkg": "https://thefirmwarehub.com/fw/mdma-1.2.3.fwsc",
+   "pkgVersion": "1.2.3",
    "license": "GPL-3.0",
    "added": "2026-11-26",
-   "updated": "2026-11-26",
+   "updated": "2026-12-22",
    "clock": 52,
    "midiCh": 65535,
    "calibPkg": "https://thefirmwarehub.com/fw/mdma-0.8.5.fwsc",
@@ -10674,14 +10674,14 @@
    "url": "",
    "abi": "",
    "size": 610286,
-   "pkg": "https://thefirmwarehub.com/fw/orrery-1.4.0.fwsc",
-   "pkgVersion": "1.4.0",
+   "pkg": "https://thefirmwarehub.com/fw/orrery-1.4.1.fwsc",
+   "pkgVersion": "1.4.1",
    "license": "GPL-3.0",
    "added": "2026-12-02",
-   "updated": "2026-12-20",
+   "updated": "2026-12-22",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/orrery-1.4.0.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/orrery-1.4.1.fwsc",
    "slice": 2048
   },
   {
@@ -11226,14 +11226,14 @@
    "url": "",
    "abi": "",
    "size": 612264,
-   "pkg": "https://thefirmwarehub.com/fw/stardistroyer-0.5.5-beta.fwsc",
-   "pkgVersion": "0.5.5-beta",
+   "pkg": "https://thefirmwarehub.com/fw/stardistroyer-0.5.6-beta.fwsc",
+   "pkgVersion": "0.5.6-beta",
    "license": "GPL-3.0",
    "added": "2026-12-04",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "clock": 152,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/stardistroyer-0.5.5-beta.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/stardistroyer-0.5.6-beta.fwsc",
    "slice": 2048
   },
   {
@@ -12065,7 +12065,11 @@
    "pkgVersion": "0.4.2",
    "license": "GPL-3.0",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-09",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/redoutable-0.4.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "QC-33",
@@ -12084,7 +12088,11 @@
    "pkgVersion": "1-v0.1.5",
    "license": "MPL-2.0",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-09",
+   "clock": 77,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/qc33-1-v0.1.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "Xchord",
@@ -12103,7 +12111,11 @@
    "pkgVersion": "0.4.4",
    "license": "GPL-3.0",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-09",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/xchord-0.4.4.fwsc",
+   "slice": 2048
   },
   {
    "name": "KALK",
@@ -12122,7 +12134,11 @@
    "pkgVersion": "0.8.1",
    "license": "GPL-3.0",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-09",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/kalk-0.8.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Balsas Groovebox",
@@ -12141,7 +12157,11 @@
    "pkgVersion": "0.10.0",
    "license": "",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-09",
+   "clock": 52,
+   "midiCh": 15615,
+   "calibPkg": "https://thefirmwarehub.com/fw/balsasgroovebox-0.10.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "AmperBeats",
@@ -12160,7 +12180,11 @@
    "pkgVersion": "1.0.1",
    "license": "MPL-2.0",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-09",
+   "clock": 102,
+   "midiCh": 767,
+   "calibPkg": "https://thefirmwarehub.com/fw/amperbeats-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "FMPC3000",
@@ -12179,7 +12203,11 @@
    "pkgVersion": "0.1.1",
    "license": "GPL-3.0",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-10",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/fmpc3000-0.1.1+89706825.fwsc",
+   "slice": 2048
   },
   {
    "name": "FINGERPAINT",
@@ -12198,7 +12226,11 @@
    "pkgVersion": "1.4",
    "license": "MIT",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-10",
+   "clock": 102,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/fingerpaint-1.4.fwsc",
+   "slice": 2048
   },
   {
    "name": "Chimes",
@@ -12217,7 +12249,11 @@
    "pkgVersion": "1.4.12-rc.1",
    "license": "GPL-3.0",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-10",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/chimes-1.4.12-rc.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "RANDOM-SLEIGHT",
@@ -12236,7 +12272,11 @@
    "pkgVersion": "0.2",
    "license": "GPL-3.0",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-10",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/randomsleight-0.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "SwitchBlade 2.0",
@@ -12255,7 +12295,11 @@
    "pkgVersion": "2.0",
    "license": "GPL-3.0",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-10",
+   "clock": 90,
+   "midiCh": 15,
+   "calibPkg": "https://thefirmwarehub.com/fw/switchblade20-2.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "BAP-1",
@@ -12274,7 +12318,11 @@
    "pkgVersion": "1.0.15",
    "license": "GPL-3.0",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-10",
+   "clock": 127,
+   "midiCh": 65534,
+   "calibPkg": "https://thefirmwarehub.com/fw/bap1-1.0.15.fwsc",
+   "slice": 2048
   },
   {
    "name": "πToresQ",
@@ -12312,7 +12360,11 @@
    "pkgVersion": "1.2.1",
    "license": "GPL-3.0",
    "added": "2026-12-10",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 52,
+   "midiCh": 31,
+   "calibPkg": "https://thefirmwarehub.com/fw/geomeusic-1.2.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Wirfahrn",
@@ -12331,7 +12383,11 @@
    "pkgVersion": "1.0.2",
    "license": "GPL-3.0",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-10",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/wirfahrn-1.0.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "Radio To Drone",
@@ -12346,11 +12402,15 @@
    "url": "",
    "abi": "",
    "size": 653844,
-   "pkg": "https://thefirmwarehub.com/fw/radiotodrone-1.0.9.fwsc",
-   "pkgVersion": "1.0.9",
+   "pkg": "https://thefirmwarehub.com/fw/radiotodrone-1.2.0.fwsc",
+   "pkgVersion": "1.2.0",
    "license": "MPL-2.0",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-22",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/radiotodrone-1.2.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Son of Perk",
@@ -12369,7 +12429,11 @@
    "pkgVersion": "1.0",
    "license": "GPL-3.0",
    "added": "2026-12-10",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 115,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/sonofperk-1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "BLOOM",
@@ -12388,7 +12452,11 @@
    "pkgVersion": "0.7",
    "license": "MPL-2.0",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-10",
+   "clock": 90,
+   "midiCh": 65527,
+   "calibPkg": "https://thefirmwarehub.com/fw/bloom-0.7.fwsc",
+   "slice": 2048
   },
   {
    "name": "POLY5",
@@ -12407,7 +12475,11 @@
    "pkgVersion": "1.4",
    "license": "GPL-3.0",
    "added": "2026-12-11",
-   "updated": "2026-12-11"
+   "updated": "2026-12-11",
+   "clock": 102,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/poly5-1.4.fwsc",
+   "slice": 2048
   },
   {
    "name": "DEVIANT",
@@ -12426,7 +12498,11 @@
    "pkgVersion": "0.6",
    "license": "GPL-3.0",
    "added": "2026-12-11",
-   "updated": "2026-12-11"
+   "updated": "2026-12-11",
+   "clock": 77,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/deviant-0.6.fwsc",
+   "slice": 2048
   },
   {
    "name": "Helios",
@@ -12445,7 +12521,11 @@
    "pkgVersion": "1.1",
    "license": "GPL-3.0",
    "added": "2026-12-11",
-   "updated": "2026-12-11"
+   "updated": "2026-12-11",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/helios-1.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "ESTELA",
@@ -12464,7 +12544,11 @@
    "pkgVersion": "1.1.1",
    "license": "MPL-2.0",
    "added": "2026-12-11",
-   "updated": "2026-12-11"
+   "updated": "2026-12-11",
+   "clock": 77,
+   "midiCh": 61440,
+   "calibPkg": "https://thefirmwarehub.com/fw/estela-1.1.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "FractalScope",
@@ -12483,7 +12567,11 @@
    "pkgVersion": "3.1",
    "license": "MPL-2.0",
    "added": "2026-12-11",
-   "updated": "2026-12-11"
+   "updated": "2026-12-11",
+   "clock": 115,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/fractalscope-3.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "ChordCompanion",
@@ -12502,7 +12590,11 @@
    "pkgVersion": "0.5.3",
    "license": "MPL-2.0",
    "added": "2026-12-11",
-   "updated": "2026-12-11"
+   "updated": "2026-12-11",
+   "clock": 127,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/chordcompanion-0.5.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "Skrewell-FM1",
@@ -12521,7 +12613,11 @@
    "pkgVersion": "1.8.5",
    "license": "GPL-3.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 52,
+   "midiCh": 65528,
+   "calibPkg": "https://thefirmwarehub.com/fw/skrewellfm1-1.8.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "Subtract 101",
@@ -12540,7 +12636,11 @@
    "pkgVersion": "0.1-beta7",
    "license": "MPL-2.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/subtract101-0.1-beta7.fwsc",
+   "slice": 2048
   },
   {
    "name": "FMLOOP",
@@ -12559,7 +12659,11 @@
    "pkgVersion": "2.2.1",
    "license": "MIT",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 77,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/fmloop-2.2.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Verbalizer",
@@ -12578,7 +12682,11 @@
    "pkgVersion": "1.5.0",
    "license": "",
    "added": "2026-12-12",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 165,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/verbalizer-1.5.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Gabare",
@@ -12597,7 +12705,11 @@
    "pkgVersion": "0.15",
    "license": "GPL-3.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/gabare-0.15.fwsc",
+   "slice": 2048
   },
   {
    "name": "Walkstation",
@@ -12616,7 +12728,11 @@
    "pkgVersion": "1.01",
    "license": "GPL-3.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 90,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/walkstation-1.01.fwsc",
+   "slice": 2048
   },
   {
    "name": "SOEDOKU — ORBIT × TRIBE",
@@ -12654,7 +12770,11 @@
    "pkgVersion": "0.38.1",
    "license": "GPL-3.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 140,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/harmodin-0.38.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "DRIFT STATE",
@@ -12673,7 +12793,11 @@
    "pkgVersion": "1.0.0-rc50",
    "license": "GPL-3.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/driftstate-1.0.0-rc50.fwsc",
+   "slice": 2048
   },
   {
    "name": "PIKOVIBE",
@@ -12692,7 +12816,11 @@
    "pkgVersion": "4.2.1",
    "license": "MIT",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 90,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/pikovibe-4.2.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Lezvie",
@@ -12711,7 +12839,11 @@
    "pkgVersion": "0.21",
    "license": "GPL-3.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/lezvie-0.21.fwsc",
+   "slice": 2048
   },
   {
    "name": "DWGS-8000",
@@ -12730,7 +12862,11 @@
    "pkgVersion": "1.2.0",
    "license": "GPL-3.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 77,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/dwgs8000-1.2.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "SENPAI PLAYER",
@@ -12749,7 +12885,11 @@
    "pkgVersion": "1.1.4",
    "license": "GPL-3.0",
    "added": "2026-12-12",
-   "updated": "2026-12-12"
+   "updated": "2026-12-12",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/senpaiplayer-1.1.4.fwsc",
+   "slice": 2048
   },
   {
    "name": "Schéma Sound-1",
@@ -12783,11 +12923,15 @@
    "url": "",
    "abi": "",
    "size": 615646,
-   "pkg": "https://thefirmwarehub.com/fw/vcsfm1-1.4.0.fwsc",
-   "pkgVersion": "1.4.0",
+   "pkg": "https://thefirmwarehub.com/fw/vcsfm1-1.5.1.fwsc",
+   "pkgVersion": "1.5.1",
    "license": "MIT",
    "added": "2026-12-13",
-   "updated": "2026-12-13"
+   "updated": "2026-12-22",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/vcsfm1-1.5.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Phosphor FM",
@@ -12806,7 +12950,11 @@
    "pkgVersion": "1.1.0",
    "license": "GPL-3.0",
    "added": "2026-12-13",
-   "updated": "2026-12-13"
+   "updated": "2026-12-13",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/phosphorfm-1.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "FMM-O)))",
@@ -12825,7 +12973,11 @@
    "pkgVersion": "0.1.8",
    "license": "MPL-2.0",
    "added": "2026-12-13",
-   "updated": "2026-12-13"
+   "updated": "2026-12-13",
+   "clock": 360,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/fmmo-0.1.8.fwsc",
+   "slice": 2048
   },
   {
    "name": "Walzwerk",
@@ -12844,7 +12996,11 @@
    "pkgVersion": "1.0",
    "license": "GPL-3.0",
    "added": "2026-12-13",
-   "updated": "2026-12-13"
+   "updated": "2026-12-13",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/walzwerk-1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "DRIFTLAND",
@@ -12863,7 +13019,11 @@
    "pkgVersion": "0.2",
    "license": "GPL-3.0",
    "added": "2026-12-13",
-   "updated": "2026-12-13"
+   "updated": "2026-12-13",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/driftland-0.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "SUM-1",
@@ -12882,7 +13042,11 @@
    "pkgVersion": "0.11.2",
    "license": "MPL-2.0",
    "added": "2026-12-13",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/sum1-0.11.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "IDMachine PULSE",
@@ -12901,7 +13065,11 @@
    "pkgVersion": "0.37.2",
    "license": "",
    "added": "2026-12-13",
-   "updated": "2026-12-13"
+   "updated": "2026-12-13",
+   "clock": 102,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/idmachinepulse-0.37.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "Playroom",
@@ -12920,7 +13088,11 @@
    "pkgVersion": "1.0.0",
    "license": "MIT",
    "added": "2026-12-14",
-   "updated": "2026-12-14"
+   "updated": "2026-12-14",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/playroom-1.0.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "6❄7 (6 Snowflake 7)",
@@ -12958,7 +13130,11 @@
    "pkgVersion": "0.1",
    "license": "MPL-2.0",
    "added": "2026-12-14",
-   "updated": "2026-12-14"
+   "updated": "2026-12-14",
+   "clock": 52,
+   "midiCh": 15,
+   "calibPkg": "https://thefirmwarehub.com/fw/floor-0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "ANTHEM",
@@ -12977,7 +13153,11 @@
    "pkgVersion": "0.1",
    "license": "MPL-2.0",
    "added": "2026-12-14",
-   "updated": "2026-12-14"
+   "updated": "2026-12-14",
+   "clock": 90,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/anthem-0.1.fwsc",
+   "slice": 8192
   },
   {
    "name": "NIMB-101",
@@ -12996,7 +13176,11 @@
    "pkgVersion": "0.1.3",
    "license": "MPL-2.0",
    "added": "2026-12-14",
-   "updated": "2026-12-14"
+   "updated": "2026-12-14",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/nimb101-0.1.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "SEQ-1",
@@ -13015,7 +13199,11 @@
    "pkgVersion": "0.4.1",
    "license": "GPL-3.0",
    "added": "2026-12-14",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/seq1-0.4.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Aspen Breeze",
@@ -13034,7 +13222,11 @@
    "pkgVersion": "0.9.11",
    "license": "MPL-2.0",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 77,
+   "midiCh": 65532,
+   "calibPkg": "https://thefirmwarehub.com/fw/aspenbreeze-0.9.11.fwsc",
+   "slice": 2048
   },
   {
    "name": "Overfall FM",
@@ -13049,11 +13241,15 @@
    "url": "",
    "abi": "",
    "size": 610286,
-   "pkg": "https://thefirmwarehub.com/fw/overfallfm-0.7.3.fwsc",
-   "pkgVersion": "0.7.3",
+   "pkg": "https://thefirmwarehub.com/fw/overfallfm-0.7.4.fwsc",
+   "pkgVersion": "0.7.4",
    "license": "GPL-3.0",
    "added": "2026-12-15",
-   "updated": "2026-12-21"
+   "updated": "2026-12-22",
+   "clock": 90,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/overfallfm-0.7.4.fwsc",
+   "slice": 8192
   },
   {
    "name": "BIG SCREEN DEEP LIGHT",
@@ -13072,7 +13268,11 @@
    "pkgVersion": "1.0.0",
    "license": "",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 127,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/bigscreendeeplight-1.0.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "BoarO",
@@ -13091,7 +13291,11 @@
    "pkgVersion": "1.1.0",
    "license": "MPL-2.0",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 52,
+   "midiCh": 1,
+   "calibPkg": "https://thefirmwarehub.com/fw/boaro-1.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "GENER8",
@@ -13201,11 +13405,11 @@
    "url": "",
    "abi": "",
    "size": 612223,
-   "pkg": "https://thefirmwarehub.com/fw/muckefm-0.8.10.fwsc",
-   "pkgVersion": "0.8.10",
+   "pkg": "https://thefirmwarehub.com/fw/muckefm-0.8.19.fwsc",
+   "pkgVersion": "0.8.19",
    "license": "MPL-2.0",
    "added": "2026-12-15",
-   "updated": "2026-12-21"
+   "updated": "2026-12-22"
   },
   {
    "name": "ALEMAJER33",
@@ -13315,11 +13519,11 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/memcard-1.0+517fdd42.fwsc",
-   "pkgVersion": "1.0",
+   "pkg": "https://thefirmwarehub.com/fw/memcard-1.0.1.fwsc",
+   "pkgVersion": "1.0.1",
    "license": "GPL-3.0",
    "added": "2026-12-16",
-   "updated": "2026-12-21"
+   "updated": "2026-12-22"
   },
   {
    "name": "Phreak",
@@ -13524,11 +13728,11 @@
    "url": "",
    "abi": "",
    "size": 609857,
-   "pkg": "https://thefirmwarehub.com/fw/camelgroove-0.2.66-beta.fwsc",
-   "pkgVersion": "0.2.66-beta",
+   "pkg": "https://thefirmwarehub.com/fw/camelgroove-0.2.67-beta.fwsc",
+   "pkgVersion": "0.2.67-beta",
    "license": "GPL-3.0",
    "added": "2026-12-18",
-   "updated": "2026-12-21"
+   "updated": "2026-12-22"
   },
   {
    "name": "AETHER-FM1",
@@ -13619,11 +13823,11 @@
    "url": "",
    "abi": "",
    "size": 612264,
-   "pkg": "https://thefirmwarehub.com/fw/littleguys-1.1.fwsc",
-   "pkgVersion": "1.1",
+   "pkg": "https://thefirmwarehub.com/fw/littleguys-1.1.1.fwsc",
+   "pkgVersion": "1.1.1",
    "license": "GPL-3.0",
    "added": "2026-12-19",
-   "updated": "2026-12-19"
+   "updated": "2026-12-22"
   },
   {
    "name": "GRANULAR-1",
@@ -13657,11 +13861,11 @@
    "url": "",
    "abi": "",
    "size": 616816,
-   "pkg": "https://thefirmwarehub.com/fw/frost1-0.6-beta.fwsc",
-   "pkgVersion": "0.6-beta",
+   "pkg": "https://thefirmwarehub.com/fw/frost1-0.9.2-beta.fwsc",
+   "pkgVersion": "0.9.2-beta",
    "license": "MPL-2.0",
    "added": "2026-12-19",
-   "updated": "2026-12-19"
+   "updated": "2026-12-22"
   },
   {
    "name": "DCO-2",
@@ -13676,11 +13880,11 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/dco2-1.0.0.fwsc",
-   "pkgVersion": "1.0.0",
+   "pkg": "https://thefirmwarehub.com/fw/dco2-1.1.0.fwsc",
+   "pkgVersion": "1.1.0",
    "license": "GPL-3.0",
    "added": "2026-12-19",
-   "updated": "2026-12-19"
+   "updated": "2026-12-22"
   },
   {
    "name": "Khoomei",
@@ -13714,11 +13918,11 @@
    "url": "",
    "abi": "",
    "size": 616099,
-   "pkg": "https://thefirmwarehub.com/fw/ta1wan-1.0.0.fwsc",
-   "pkgVersion": "1.0.0",
+   "pkg": "https://thefirmwarehub.com/fw/ta1wan-1.1.7.fwsc",
+   "pkgVersion": "1.1.7",
    "license": "MIT",
    "added": "2026-12-19",
-   "updated": "2026-12-19"
+   "updated": "2026-12-22"
   },
   {
    "name": "Simurgh",
@@ -13771,11 +13975,11 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/aftabthesun-1.2.0.fwsc",
-   "pkgVersion": "1.2.0",
+   "pkg": "https://thefirmwarehub.com/fw/aftabthesun-1.6.0.fwsc",
+   "pkgVersion": "1.6.0",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-21"
+   "updated": "2026-12-22"
   },
   {
    "name": "PRISM",
@@ -13866,11 +14070,11 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/submerged-1.0.2.fwsc",
-   "pkgVersion": "1.0.2",
+   "pkg": "https://thefirmwarehub.com/fw/submerged-1.0.6.fwsc",
+   "pkgVersion": "1.0.6",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-22"
   },
   {
    "name": "Porchlight",
@@ -13904,11 +14108,11 @@
    "url": "",
    "abi": "",
    "size": 616816,
-   "pkg": "https://thefirmwarehub.com/fw/dimma-0.8.fwsc",
-   "pkgVersion": "0.8",
+   "pkg": "https://thefirmwarehub.com/fw/dimma-1.0.fwsc",
+   "pkgVersion": "1.0",
    "license": "MPL-2.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-22"
   },
   {
    "name": "Quietude",
@@ -14075,11 +14279,11 @@
    "url": "",
    "abi": "",
    "size": 610732,
-   "pkg": "https://thefirmwarehub.com/fw/rock1-0.7.1.fwsc",
-   "pkgVersion": "0.7.1",
+   "pkg": "https://thefirmwarehub.com/fw/rock1-0.8.0.fwsc",
+   "pkgVersion": "0.8.0",
    "license": "GPL-3.0",
    "added": "2026-12-21",
-   "updated": "2026-12-21"
+   "updated": "2026-12-22"
   },
   {
    "name": "OXIDE",
@@ -14151,11 +14355,106 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/rmi74-1.0.fwsc",
-   "pkgVersion": "1.0",
+   "pkg": "https://thefirmwarehub.com/fw/rmi74-1.1.fwsc",
+   "pkgVersion": "1.1",
    "license": "MPL-2.0",
    "added": "2026-12-21",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "Tranquility Bass",
+   "author": "Hans G. Meier (smogdog)",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Born of a lifelong love for Apollo and the 80s hip hop I grew up on: a drum machine with breakbeat-style kits playing inside a generative space score…",
+   "repo": "smogdog/tranquilitybass",
+   "page": "https://github.com/smogdog/tranquilitybass",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616895,
+   "pkg": "https://thefirmwarehub.com/fw/tranquilitybass-0.9.fwsc",
+   "pkgVersion": "0.9",
+   "license": "CC0-1.0",
+   "added": "2026-12-21",
    "updated": "2026-12-21"
+  },
+  {
+   "name": "DEAF",
+   "author": "Gil",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Hip-hop chord firmware, built on Felucca. CoralFlower-style chord mode on the home screen, every Felucca synth and sound, hip-hop drum kits, and a BU…",
+   "repo": "gilhorevai/DEAF",
+   "page": "https://github.com/gilhorevai/DEAF",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612216,
+   "pkg": "https://thefirmwarehub.com/fw/deaf-1.0-beta2.fwsc",
+   "pkgVersion": "1.0-beta2",
+   "license": "GPL-3.0",
+   "added": "2026-12-21",
+   "updated": "2026-12-21"
+  },
+  {
+   "name": "Pocket",
+   "author": "chalybion37",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A generative drummer that starts playing when you power on. Pick a style and one of six kits, let the arrangement evolve, then hold any of 27 keys to…",
+   "repo": "chalybion37/fm1-pocket",
+   "page": "https://github.com/chalybion37/fm1-pocket",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616895,
+   "pkg": "https://thefirmwarehub.com/fw/pocket-0.40.fwsc",
+   "pkgVersion": "0.40",
+   "license": "MPL-2.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "FM338",
+   "author": "Vegnus",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "An acid groovebox for the FM-1 with two 303-style synths, 808 and 909 drum machines, four pattern banks per track, song arrangement, Step FX and live…",
+   "repo": "quadracollision/fm338",
+   "page": "https://github.com/quadracollision/fm338",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 611985,
+   "pkg": "https://thefirmwarehub.com/fw/fm338-0.1.1.fwsc",
+   "pkgVersion": "0.1.1",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "GOA1",
+   "author": "fabianv78",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "GOA-1 turns the FM-1 into a Goa trance groovebox: rolling bass, drums and a squelchy acid lead with step editing. Hold REC for a riser and drop, GLO…",
+   "repo": "fabianv78/goa1",
+   "page": "https://github.com/fabianv78/goa1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616895,
+   "pkg": "https://thefirmwarehub.com/fw/goa1-0.1.fwsc",
+   "pkgVersion": "0.1",
+   "license": "MPL-2.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
   }
  ],
  "hwSource": "https://github.com/joakimeriksson/fm1-emu (web/firmwares.json)"

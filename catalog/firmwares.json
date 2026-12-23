@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/aroum/fm1-custom-fw",
- "generated": "2026-12-22 11:32",
+ "generated": "2026-12-23 11:29",
  "firmwares": [
   {
    "name": "FM-1 original firmware",
@@ -1655,14 +1655,14 @@
    "url": "",
    "abi": "",
    "size": 0,
-   "pkg": "https://thefirmwarehub.com/fw/jiant-V10.9.55+03e8101e.fwsc",
-   "pkgVersion": "V10.9.55",
+   "pkg": "https://thefirmwarehub.com/fw/jiant-V10.9.61.fwsc",
+   "pkgVersion": "V10.9.61",
    "license": "GPL-3.0",
    "added": "2026-10-10",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/jiant-V10.9.55+03e8101e.fwsc",
-   "updated": "2026-12-22",
+   "calibPkg": "https://thefirmwarehub.com/fw/jiant-V10.9.61.fwsc",
+   "updated": "2026-12-23",
    "slice": 8192
   },
   {
@@ -3201,14 +3201,14 @@
    "url": "https://raw.githubusercontent.com/charlesvestal/fm1-loom/gh-pages/emu/app.wasm",
    "abi": "web",
    "size": 1116987,
-   "pkg": "https://thefirmwarehub.com/fw/loom-0.41.fwsc",
-   "pkgVersion": "0.41",
+   "pkg": "https://thefirmwarehub.com/fw/loom-0.42.1.fwsc",
+   "pkgVersion": "0.42.1",
    "license": "MPL-2.0",
    "added": "2026-10-22",
    "clock": 52,
    "midiCh": 254,
-   "calibPkg": "https://thefirmwarehub.com/fw/loom-0.41.fwsc",
-   "updated": "2026-12-21",
+   "calibPkg": "https://thefirmwarehub.com/fw/loom-0.42.1.fwsc",
+   "updated": "2026-12-23",
    "slice": 2048
   },
   {
@@ -4251,9 +4251,9 @@
    "size": 979372,
    "verified": "exports (site), start-up checked by FM-9 at install",
    "added": "2026-12-03",
-   "pkg": "https://thefirmwarehub.com/https://github.com/mikejohnsonbeats/OG-Synth-source/releases/download/v3.2.0/ogs-3.2.0.fwsc",
-   "pkgVersion": "3.2.0",
-   "updated": "2026-12-19"
+   "pkg": "https://thefirmwarehub.com/https://github.com/mikejohnsonbeats/OG-Synth-source/releases/download/v3.3.0/ogs-3.3.0.fwsc",
+   "pkgVersion": "3.3.0",
+   "updated": "2026-12-23"
   },
   {
    "name": "QUADRO",
@@ -6245,14 +6245,15 @@
    "url": "",
    "abi": "",
    "size": 612225,
-   "pkg": "https://thefirmwarehub.com/fw/cultbox-1.2.fwsc",
-   "pkgVersion": "1.2",
+   "pkg": "https://thefirmwarehub.com/fw/cultbox-1.3.fwsc",
+   "pkgVersion": "1.3",
    "license": "GPL-3.0",
    "added": "2026-11-07",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/cultbox-1.2.fwsc",
-   "slice": 2048
+   "calibPkg": "https://thefirmwarehub.com/fw/cultbox-1.3.fwsc",
+   "slice": 2048,
+   "updated": "2026-12-23"
   },
   {
    "name": "Piterfly",
@@ -6381,14 +6382,14 @@
    "url": "",
    "abi": "",
    "size": 612234,
-   "pkg": "https://thefirmwarehub.com/fw/mvance-4.4.1.fwsc",
-   "pkgVersion": "4.4.1",
+   "pkg": "https://thefirmwarehub.com/fw/mvance-4.5.fwsc",
+   "pkgVersion": "4.5",
    "license": "GPL-3.0",
    "added": "2026-11-09",
-   "updated": "2026-12-21",
+   "updated": "2026-12-23",
    "clock": 77,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/mvance-4.4.1.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/mvance-4.5.fwsc",
    "slice": 8192
   },
   {
@@ -7861,14 +7862,14 @@
    "url": "",
    "abi": "",
    "size": 610959,
-   "pkg": "https://thefirmwarehub.com/fw/quantumgammawave-3.5.16.fwsc",
-   "pkgVersion": "3.5.16",
+   "pkg": "https://thefirmwarehub.com/fw/quantumgammawave-3.5.36.fwsc",
+   "pkgVersion": "3.5.36",
    "license": "GPL-3.0",
    "added": "2026-11-17",
-   "updated": "2026-12-22",
+   "updated": "2026-12-23",
    "clock": 52,
    "midiCh": 15,
-   "calibPkg": "https://thefirmwarehub.com/fw/quantumgammawave-3.5.16.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/quantumgammawave-3.5.36.fwsc",
    "slice": 8192
   },
   {
@@ -8390,14 +8391,14 @@
    "url": "",
    "abi": "",
    "size": 612224,
-   "pkg": "https://thefirmwarehub.com/fw/textura-0.3.6.fwsc",
-   "pkgVersion": "0.3.6",
+   "pkg": "https://thefirmwarehub.com/fw/textura-0.3.9.fwsc",
+   "pkgVersion": "0.3.9",
    "license": "GPL-3.0",
    "added": "2026-11-18",
-   "updated": "2026-12-22",
+   "updated": "2026-12-23",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/textura-0.3.6.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/textura-0.3.9.fwsc",
    "slice": 2048
   },
   {
@@ -9988,14 +9989,14 @@
    "url": "",
    "abi": "",
    "size": 612218,
-   "pkg": "https://thefirmwarehub.com/fw/mdma-1.2.3.fwsc",
-   "pkgVersion": "1.2.3",
+   "pkg": "https://thefirmwarehub.com/fw/mdma-1.2.6.fwsc",
+   "pkgVersion": "1.2.6",
    "license": "GPL-3.0",
    "added": "2026-11-26",
-   "updated": "2026-12-22",
+   "updated": "2026-12-23",
    "clock": 52,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/mdma-0.8.5.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/mdma-1.2.6.fwsc",
    "slice": 2048
   },
   {
@@ -10766,14 +10767,14 @@
    "url": "",
    "abi": "",
    "size": 610286,
-   "pkg": "https://thefirmwarehub.com/fw/cumbia-1.0.5.fwsc",
-   "pkgVersion": "1.0.5",
+   "pkg": "https://thefirmwarehub.com/fw/cumbia-1.2.fwsc",
+   "pkgVersion": "1.2",
    "license": "GPL-3.0",
    "added": "2026-12-02",
-   "updated": "2026-12-02",
+   "updated": "2026-12-23",
    "clock": 77,
    "midiCh": 31,
-   "calibPkg": "https://thefirmwarehub.com/fw/cumbia-1.0.5.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/cumbia-1.2.fwsc",
    "slice": 2048
   },
   {
@@ -11019,14 +11020,14 @@
    "url": "",
    "abi": "",
    "size": 616816,
-   "pkg": "https://thefirmwarehub.com/fw/lofm1-0.4.0.fwsc",
-   "pkgVersion": "0.4.0",
+   "pkg": "https://thefirmwarehub.com/fw/lofm1-0.5.0.fwsc",
+   "pkgVersion": "0.5.0",
    "license": "GPL-3.0",
    "added": "2026-12-03",
-   "updated": "2026-12-03",
+   "updated": "2026-12-23",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/lofm1-0.4.0.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/lofm1-0.5.0.fwsc",
    "slice": 2048
   },
   {
@@ -11383,14 +11384,14 @@
    "url": "",
    "abi": "",
    "size": 610286,
-   "pkg": "https://thefirmwarehub.com/fw/playloopfm-2.5.5.fwsc",
-   "pkgVersion": "2.5.5",
+   "pkg": "https://thefirmwarehub.com/fw/playloopfm-2.6.1.fwsc",
+   "pkgVersion": "2.6.1",
    "license": "GPL-3.0",
    "added": "2026-12-05",
-   "updated": "2026-12-20",
+   "updated": "2026-12-23",
    "clock": 52,
    "midiCh": 512,
-   "calibPkg": "https://thefirmwarehub.com/fw/playloopfm-2.5.5.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/playloopfm-2.6.1.fwsc",
    "slice": 2048
   },
   {
@@ -12402,14 +12403,14 @@
    "url": "",
    "abi": "",
    "size": 653844,
-   "pkg": "https://thefirmwarehub.com/fw/radiotodrone-1.2.0.fwsc",
-   "pkgVersion": "1.2.0",
+   "pkg": "https://thefirmwarehub.com/fw/radiotodrone-1.2.1.fwsc",
+   "pkgVersion": "1.2.1",
    "license": "MPL-2.0",
    "added": "2026-12-10",
-   "updated": "2026-12-22",
+   "updated": "2026-12-23",
    "clock": 52,
    "midiCh": 0,
-   "calibPkg": "https://thefirmwarehub.com/fw/radiotodrone-1.2.0.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/radiotodrone-1.2.1.fwsc",
    "slice": 2048
   },
   {
@@ -13241,14 +13242,14 @@
    "url": "",
    "abi": "",
    "size": 610286,
-   "pkg": "https://thefirmwarehub.com/fw/overfallfm-0.7.4.fwsc",
-   "pkgVersion": "0.7.4",
+   "pkg": "https://thefirmwarehub.com/fw/overfallfm-0.7.5.fwsc",
+   "pkgVersion": "0.7.5",
    "license": "GPL-3.0",
    "added": "2026-12-15",
-   "updated": "2026-12-22",
+   "updated": "2026-12-23",
    "clock": 90,
    "midiCh": 65535,
-   "calibPkg": "https://thefirmwarehub.com/fw/overfallfm-0.7.4.fwsc",
+   "calibPkg": "https://thefirmwarehub.com/fw/overfallfm-0.7.5.fwsc",
    "slice": 8192
   },
   {
@@ -13314,7 +13315,11 @@
    "pkgVersion": "0.1",
    "license": "MPL-2.0",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/gener8-0.1.fwsc",
+   "slice": 8192
   },
   {
    "name": "Coracle",
@@ -13333,7 +13338,11 @@
    "pkgVersion": "1.4.7",
    "license": "GPL-3.0",
    "added": "2026-12-15",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 52,
+   "midiCh": 63,
+   "calibPkg": "https://thefirmwarehub.com/fw/coracle-1.4.7.fwsc",
+   "slice": 2048
   },
   {
    "name": "丝竹 SiZhu",
@@ -13371,7 +13380,11 @@
    "pkgVersion": "1.0.1",
    "license": "GPL-3.0",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/nd07monolith-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "CLMNT",
@@ -13390,7 +13403,11 @@
    "pkgVersion": "1.0.5",
    "license": "GPL-3.0",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/clmnt-1.0.5.fwsc",
+   "slice": 2048
   },
   {
    "name": "MUCKE FM",
@@ -13405,11 +13422,15 @@
    "url": "",
    "abi": "",
    "size": 612223,
-   "pkg": "https://thefirmwarehub.com/fw/muckefm-0.8.19.fwsc",
-   "pkgVersion": "0.8.19",
+   "pkg": "https://thefirmwarehub.com/fw/muckefm-0.8.31.fwsc",
+   "pkgVersion": "0.8.31",
    "license": "MPL-2.0",
    "added": "2026-12-15",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/muckefm-0.8.31.fwsc",
+   "slice": 2048
   },
   {
    "name": "ALEMAJER33",
@@ -13428,7 +13449,11 @@
    "pkgVersion": "0.7.1",
    "license": "GPL-3.0",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 115,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/alemajer33-0.7.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Warehouse Planet",
@@ -13447,7 +13472,11 @@
    "pkgVersion": "0.2.3",
    "license": "MPL-2.0",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 115,
+   "midiCh": 65531,
+   "calibPkg": "https://thefirmwarehub.com/fw/warehouseplanet-0.2.3.fwsc",
+   "slice": 8192
   },
   {
    "name": "LUCID TAPE",
@@ -13466,7 +13495,11 @@
    "pkgVersion": "0.1",
    "license": "GPL-3.0",
    "added": "2026-12-15",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "clock": 90,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/lucidtape-0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "TODDLER JAMS",
@@ -13485,7 +13518,11 @@
    "pkgVersion": "0.1",
    "license": "GPL-3.0",
    "added": "2026-12-16",
-   "updated": "2026-12-16"
+   "updated": "2026-12-16",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/toddlerjams-0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "FMini-1 Pro",
@@ -13504,7 +13541,11 @@
    "pkgVersion": "1.0.3",
    "license": "GPL-3.0",
    "added": "2026-12-16",
-   "updated": "2026-12-16"
+   "updated": "2026-12-16",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/fmini1pro-1.0.3.fwsc",
+   "slice": 2048
   },
   {
    "name": "MemCard",
@@ -13523,7 +13564,11 @@
    "pkgVersion": "1.0.1",
    "license": "GPL-3.0",
    "added": "2026-12-16",
-   "updated": "2026-12-22"
+   "updated": "2026-12-22",
+   "clock": 52,
+   "midiCh": 63,
+   "calibPkg": "https://thefirmwarehub.com/fw/memcard-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Phreak",
@@ -13542,7 +13587,11 @@
    "pkgVersion": "0.9.214",
    "license": "GPL-3.0",
    "added": "2026-12-16",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 115,
+   "midiCh": 15,
+   "calibPkg": "https://thefirmwarehub.com/fw/phreak-0.9.214+73336121.fwsc",
+   "slice": 2048
   },
   {
    "name": "Electro Six",
@@ -13561,7 +13610,11 @@
    "pkgVersion": "1.0",
    "license": "GPL-3.0",
    "added": "2026-12-17",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 140,
+   "midiCh": 512,
+   "calibPkg": "https://thefirmwarehub.com/fw/electrosix-1.0.fwsc",
+   "slice": 8192
   },
   {
    "name": "HAKKE",
@@ -13580,7 +13633,11 @@
    "pkgVersion": "1.0.1",
    "license": "MPL-2.0",
    "added": "2026-12-17",
-   "updated": "2026-12-17"
+   "updated": "2026-12-17",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/hakke-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "KIFRAME",
@@ -13599,7 +13656,11 @@
    "pkgVersion": "2.2",
    "license": "MPL-2.0",
    "added": "2026-12-17",
-   "updated": "2026-12-17"
+   "updated": "2026-12-17",
+   "clock": 77,
+   "midiCh": 65023,
+   "calibPkg": "https://thefirmwarehub.com/fw/kiframe-2.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "FM-ARCAVE",
@@ -13614,11 +13675,15 @@
    "url": "",
    "abi": "",
    "size": 612234,
-   "pkg": "https://thefirmwarehub.com/fw/fmarcave-0.33.3.fwsc",
-   "pkgVersion": "0.33.3",
+   "pkg": "https://thefirmwarehub.com/fw/fmarcave-0.34.fwsc",
+   "pkgVersion": "0.34",
    "license": "GPL-3.0",
    "added": "2026-12-17",
-   "updated": "2026-12-17"
+   "updated": "2026-12-23",
+   "clock": 77,
+   "midiCh": 64439,
+   "calibPkg": "https://thefirmwarehub.com/fw/fmarcave-0.34.fwsc",
+   "slice": 8192
   },
   {
    "name": "XORBIT",
@@ -13637,7 +13702,11 @@
    "pkgVersion": "1.0.0",
    "license": "GPL-3.0",
    "added": "2026-12-17",
-   "updated": "2026-12-17"
+   "updated": "2026-12-17",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/xorbit-1.0.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "NRDLR / The Nerdler",
@@ -13656,7 +13725,11 @@
    "pkgVersion": "1.0.0",
    "license": "",
    "added": "2026-12-17",
-   "updated": "2026-12-17"
+   "updated": "2026-12-17",
+   "clock": 52,
+   "midiCh": 1,
+   "calibPkg": "https://thefirmwarehub.com/fw/nrdlr-1.0.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "DuBStatioN",
@@ -13675,7 +13748,11 @@
    "pkgVersion": "1.3.0",
    "license": "MPL-2.0",
    "added": "2026-12-17",
-   "updated": "2026-12-17"
+   "updated": "2026-12-17",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/dubstation-1.3.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "WAVE",
@@ -13694,7 +13771,11 @@
    "pkgVersion": "0.5.2",
    "license": "GPL-3.0",
    "added": "2026-12-18",
-   "updated": "2026-12-18"
+   "updated": "2026-12-18",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/wave-0.5.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "ETHER",
@@ -13713,7 +13794,11 @@
    "pkgVersion": "1.9",
    "license": "GPL-3.0",
    "added": "2026-12-18",
-   "updated": "2026-12-18"
+   "updated": "2026-12-18",
+   "clock": 165,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/ether-1.9.fwsc",
+   "slice": 2048
   },
   {
    "name": "Camel Groove",
@@ -13728,11 +13813,15 @@
    "url": "",
    "abi": "",
    "size": 609857,
-   "pkg": "https://thefirmwarehub.com/fw/camelgroove-0.2.67-beta.fwsc",
-   "pkgVersion": "0.2.67-beta",
+   "pkg": "https://thefirmwarehub.com/fw/camelgroove-0.2.68-beta.fwsc",
+   "pkgVersion": "0.2.68-beta",
    "license": "GPL-3.0",
    "added": "2026-12-18",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23",
+   "clock": 52,
+   "midiCh": 62,
+   "calibPkg": "https://thefirmwarehub.com/fw/camelgroove-0.2.68-beta.fwsc",
+   "slice": 2048
   },
   {
    "name": "AETHER-FM1",
@@ -13751,7 +13840,11 @@
    "pkgVersion": "1.0.1",
    "license": "",
    "added": "2026-12-18",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 165,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/aether-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "RAVE 93",
@@ -13770,7 +13863,11 @@
    "pkgVersion": "1.2.0",
    "license": "GPL-3.0",
    "added": "2026-12-18",
-   "updated": "2026-12-18"
+   "updated": "2026-12-18",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/rave93-1.2.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "FMTRON",
@@ -13789,7 +13886,11 @@
    "pkgVersion": "1.9.53",
    "license": "GPL-3.0",
    "added": "2026-12-18",
-   "updated": "2026-12-18"
+   "updated": "2026-12-18",
+   "clock": 77,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/fmtron-1.9.53.fwsc",
+   "slice": 8192
   },
   {
    "name": "Batuque BR",
@@ -13808,7 +13909,11 @@
    "pkgVersion": "0.2",
    "license": "GPL-3.0",
    "added": "2026-12-18",
-   "updated": "2026-12-18"
+   "updated": "2026-12-18",
+   "clock": 77,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/batuquebr-0.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "Little Guys",
@@ -13823,11 +13928,15 @@
    "url": "",
    "abi": "",
    "size": 612264,
-   "pkg": "https://thefirmwarehub.com/fw/littleguys-1.1.1.fwsc",
-   "pkgVersion": "1.1.1",
+   "pkg": "https://thefirmwarehub.com/fw/littleguys-1.1.2.fwsc",
+   "pkgVersion": "1.1.2",
    "license": "GPL-3.0",
    "added": "2026-12-19",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23",
+   "clock": 77,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/littleguys-1.1.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "GRANULAR-1",
@@ -13846,7 +13955,11 @@
    "pkgVersion": "1.1",
    "license": "GPL-3.0",
    "added": "2026-12-19",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 77,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/granular1-1.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "FROST-1",
@@ -13865,7 +13978,11 @@
    "pkgVersion": "0.9.2-beta",
    "license": "MPL-2.0",
    "added": "2026-12-19",
-   "updated": "2026-12-22"
+   "updated": "2026-12-22",
+   "clock": 102,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/frost1-0.9.2-beta.fwsc",
+   "slice": 8192
   },
   {
    "name": "DCO-2",
@@ -13884,7 +14001,11 @@
    "pkgVersion": "1.1.0",
    "license": "GPL-3.0",
    "added": "2026-12-19",
-   "updated": "2026-12-22"
+   "updated": "2026-12-22",
+   "clock": 90,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/dco2-1.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Khoomei",
@@ -13903,7 +14024,11 @@
    "pkgVersion": "1.2",
    "license": "GPL-3.0",
    "added": "2026-12-19",
-   "updated": "2026-12-19"
+   "updated": "2026-12-19",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/khoomei-1.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "TA1WAN",
@@ -13922,7 +14047,11 @@
    "pkgVersion": "1.1.7",
    "license": "MIT",
    "added": "2026-12-19",
-   "updated": "2026-12-22"
+   "updated": "2026-12-22",
+   "clock": 77,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/ta1wan-1.1.7.fwsc",
+   "slice": 8192
   },
   {
    "name": "Simurgh",
@@ -13941,7 +14070,11 @@
    "pkgVersion": "1.1.1",
    "license": "AGPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/simurgh-1.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "EAR-Training",
@@ -13960,7 +14093,11 @@
    "pkgVersion": "1.0.0",
    "license": "",
    "added": "2026-12-20",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/eartraining-1.0.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "AFTAB (The SUN)",
@@ -13975,11 +14112,15 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/aftabthesun-1.6.0.fwsc",
-   "pkgVersion": "1.6.0",
+   "pkg": "https://thefirmwarehub.com/fw/aftabthesun-1.7.2.fwsc",
+   "pkgVersion": "1.7.2",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23",
+   "clock": 65,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/aftabthesun-1.7.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "PRISM",
@@ -13998,7 +14139,11 @@
    "pkgVersion": "1.1",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/prism-1.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "GENO-1",
@@ -14017,7 +14162,11 @@
    "pkgVersion": "18-pre2",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 90,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/geno1-18-pre2.fwsc",
+   "slice": 2048
   },
   {
    "name": "Hexagon-78",
@@ -14036,7 +14185,11 @@
    "pkgVersion": "1.0.1",
    "license": "MPL-2.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 152,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/hexagon78-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "The tech Bilionaire molester",
@@ -14055,7 +14208,11 @@
    "pkgVersion": "9.9.7",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 90,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/thetechbilionairemoleste-9.9.7.fwsc",
+   "slice": 2048
   },
   {
    "name": "Submerged",
@@ -14074,7 +14231,11 @@
    "pkgVersion": "1.0.6",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-22"
+   "updated": "2026-12-22",
+   "clock": 65,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/submerged-1.0.6.fwsc",
+   "slice": 2048
   },
   {
    "name": "Porchlight",
@@ -14089,11 +14250,15 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/porchlight-0.5.3-rc1.fwsc",
-   "pkgVersion": "0.5.3-rc1",
+   "pkg": "https://thefirmwarehub.com/fw/porchlight-0.6.3-lab4.fwsc",
+   "pkgVersion": "0.6.3-lab4",
    "license": "MIT",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-23",
+   "clock": 102,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/porchlight-0.6.3-lab4.fwsc",
+   "slice": 2048
   },
   {
    "name": "DIMMA",
@@ -14112,7 +14277,11 @@
    "pkgVersion": "1.0",
    "license": "MPL-2.0",
    "added": "2026-12-20",
-   "updated": "2026-12-22"
+   "updated": "2026-12-22",
+   "clock": 102,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/dimma-1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Quietude",
@@ -14131,7 +14300,11 @@
    "pkgVersion": "1.0",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/quietude-1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "Sunset Driver",
@@ -14150,7 +14323,11 @@
    "pkgVersion": "0.2",
    "license": "MPL-2.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 90,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/sunsetdriver-0.2.fwsc",
+   "slice": 8192
   },
   {
    "name": "Tiny Waves",
@@ -14169,7 +14346,11 @@
    "pkgVersion": "1.1.0",
    "license": "AGPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/tinywaves-1.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "ELEMENTS",
@@ -14188,7 +14369,11 @@
    "pkgVersion": "1.0.2",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/elements-1.0.2.fwsc",
+   "slice": 2048
   },
   {
    "name": "AERIAL",
@@ -14207,7 +14392,11 @@
    "pkgVersion": "0.3.1",
    "license": "GPL-3.0",
    "added": "2026-12-20",
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "clock": 52,
+   "midiCh": 28084,
+   "calibPkg": "https://thefirmwarehub.com/fw/aerial-0.3.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "NULL CHANNEL",
@@ -14226,7 +14415,11 @@
    "pkgVersion": "1.0",
    "license": "GPL-3.0",
    "added": "2026-12-21",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 77,
+   "midiCh": 65534,
+   "calibPkg": "https://thefirmwarehub.com/fw/nullchannel-1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "DRILL-16",
@@ -14245,7 +14438,11 @@
    "pkgVersion": "2.0.0",
    "license": "MPL-2.0",
    "added": "2026-12-21",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 127,
+   "midiCh": 49150,
+   "calibPkg": "https://thefirmwarehub.com/fw/drilldrone-2.0.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "ESS-1",
@@ -14264,7 +14461,11 @@
    "pkgVersion": "2.1.0",
    "license": "MPL-2.0",
    "added": "2026-12-21",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 127,
+   "midiCh": 31,
+   "calibPkg": "https://thefirmwarehub.com/fw/ess1-2.1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "ROCK-1",
@@ -14279,11 +14480,15 @@
    "url": "",
    "abi": "",
    "size": 610732,
-   "pkg": "https://thefirmwarehub.com/fw/rock1-0.8.0.fwsc",
-   "pkgVersion": "0.8.0",
+   "pkg": "https://thefirmwarehub.com/fw/rock1-0.9.0.fwsc",
+   "pkgVersion": "0.9.0",
    "license": "GPL-3.0",
    "added": "2026-12-21",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23",
+   "clock": 52,
+   "midiCh": 65526,
+   "calibPkg": "https://thefirmwarehub.com/fw/rock1-0.9.0.fwsc",
+   "slice": 8192
   },
   {
    "name": "OXIDE",
@@ -14302,7 +14507,11 @@
    "pkgVersion": "1.4",
    "license": "GPL-3.0",
    "added": "2026-12-21",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 77,
+   "midiCh": 49504,
+   "calibPkg": "https://thefirmwarehub.com/fw/oxide-1.4.fwsc",
+   "slice": 2048
   },
   {
    "name": "EMPTY32",
@@ -14321,7 +14530,11 @@
    "pkgVersion": "1.0",
    "license": "GPL-2.0",
    "added": "2026-12-21",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 52,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/empty32-1.0.fwsc",
+   "slice": 2048
   },
   {
    "name": "mellodron",
@@ -14340,7 +14553,11 @@
    "pkgVersion": "1.0.1",
    "license": "GPL-3.0",
    "added": "2026-12-21",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/mellodron-1.0.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "RMI-74",
@@ -14359,7 +14576,11 @@
    "pkgVersion": "1.1",
    "license": "MPL-2.0",
    "added": "2026-12-21",
-   "updated": "2026-12-22"
+   "updated": "2026-12-22",
+   "clock": 52,
+   "midiCh": 65535,
+   "calibPkg": "https://thefirmwarehub.com/fw/rmi74-1.1.fwsc",
+   "slice": 2048
   },
   {
    "name": "Tranquility Bass",
@@ -14378,7 +14599,11 @@
    "pkgVersion": "0.9",
    "license": "CC0-1.0",
    "added": "2026-12-21",
-   "updated": "2026-12-21"
+   "updated": "2026-12-21",
+   "clock": 152,
+   "midiCh": 0,
+   "calibPkg": "https://thefirmwarehub.com/fw/tranquilitybass-0.9.fwsc",
+   "slice": 2048
   },
   {
    "name": "DEAF",
@@ -14412,11 +14637,11 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/pocket-0.40.fwsc",
-   "pkgVersion": "0.40",
+   "pkg": "https://thefirmwarehub.com/fw/pocket-0.43.fwsc",
+   "pkgVersion": "0.43",
    "license": "MPL-2.0",
    "added": "2026-12-22",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23"
   },
   {
    "name": "FM338",
@@ -14431,11 +14656,11 @@
    "url": "",
    "abi": "",
    "size": 611985,
-   "pkg": "https://thefirmwarehub.com/fw/fm338-0.1.1.fwsc",
-   "pkgVersion": "0.1.1",
+   "pkg": "https://thefirmwarehub.com/fw/fm338-0.1.2.fwsc",
+   "pkgVersion": "0.1.2",
    "license": "GPL-3.0",
    "added": "2026-12-22",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23"
   },
   {
    "name": "GOA1",
@@ -14450,11 +14675,334 @@
    "url": "",
    "abi": "",
    "size": 616895,
-   "pkg": "https://thefirmwarehub.com/fw/goa1-0.1.fwsc",
-   "pkgVersion": "0.1",
+   "pkg": "https://thefirmwarehub.com/fw/goa1-0.1.1.fwsc",
+   "pkgVersion": "0.1.1",
+   "license": "MPL-2.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-23"
+  },
+  {
+   "name": "Matrix 6000",
+   "author": "Conte Audio Lab",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A six-voice synth after the Oberheim Matrix-1000: its own operating system or your OS ROM, the CEM3396 voices and the modulation matrix, 100 sounds o…",
+   "repo": "fredconte-code/matrix-6000",
+   "page": "https://github.com/fredconte-code/matrix-6000",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616895,
+   "pkg": "https://thefirmwarehub.com/fw/matrix6000-1.0.0.fwsc",
+   "pkgVersion": "1.0.0",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "AFTERBURNER",
+   "author": "kink80",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A six-part Strudel groovebox. Split steps, alternate notes, write a rhythm for each drum and move the arrangement through chord changes. Map four kno…",
+   "repo": "kink80/afterburner-fm1",
+   "page": "https://github.com/kink80/afterburner-fm1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 610082,
+   "pkg": "https://thefirmwarehub.com/fw/afterburner-0.8.0.fwsc",
+   "pkgVersion": "0.8.0",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "NOCLIP",
+   "author": "isaacdemeers",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "NOCLIP turns the FM-1 into a 23-engine synth with 407 sounds. Blend USB audio with your playing, move notes in the sequencer and save favourite pages…",
+   "repo": "isaacdemeers/noclip",
+   "page": "https://github.com/isaacdemeers/noclip",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 610105,
+   "pkg": "https://thefirmwarehub.com/fw/noclip-1.1.0.fwsc",
+   "pkgVersion": "1.1.0",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "KRATER-KAT Vol. 01 — Day Shift",
+   "author": "AKA Jules",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Day Shift brings eight soul melodies, eight hip-hop drum loops and eight scratches to the FM-1. Chop drums on the left and melodies on the right, pla…",
+   "repo": "Julian071799/KRATER-KAT",
+   "page": "https://github.com/Julian071799/KRATER-KAT",
+   "compatible": false,
+   "reason": "does not start in FM-9 (chip emulation)",
+   "url": "",
+   "abi": "",
+   "size": 616714,
+   "pkg": "https://thefirmwarehub.com/fw/kraterkatvol01dayshift-1.0.0.fwsc",
+   "pkgVersion": "1.0.0",
    "license": "MPL-2.0",
    "added": "2026-12-22",
    "updated": "2026-12-22"
+  },
+  {
+   "name": "Chord Jam FM-1",
+   "author": "Winnie Gotmilk",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A fun test of Chord Jam on the FM-1. Pick one of 12 genres and a small band plays chord progressions as a song, with drums, bass and a little tune. P…",
+   "repo": "winniegotmilk/ChordJam-FM1",
+   "page": "https://github.com/winniegotmilk/ChordJam-FM1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612237,
+   "pkg": "https://thefirmwarehub.com/fw/chordjamfm1-0.1.1.fwsc",
+   "pkgVersion": "0.1.1",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "LIVEnPERF",
+   "author": "Jimmhy Araya",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Sound first: 23 engines, with every sound and control carefully tested to keep glitches and artifacts out of your show. Built for the stage: tap temp…",
+   "repo": "jimmhyaraya/livenperf",
+   "page": "https://github.com/jimmhyaraya/livenperf",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 610645,
+   "pkg": "https://thefirmwarehub.com/fw/livenperf-2.5.1.fwsc",
+   "pkgVersion": "2.5.1",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "Blueberry",
+   "author": "Jonathon S",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "An eight-track groovebox for the M-VAVE FM-1 with wavetable and Glass instruments, sampled drum kits, an 11-section sequencer, parameter locks, live…",
+   "repo": "Jonathon-S/FM1-Blueberry",
+   "page": "https://github.com/Jonathon-S/FM1-Blueberry",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 795722,
+   "pkg": "https://thefirmwarehub.com/fw/blueberry-0.1.6.fwsc",
+   "pkgVersion": "0.1.6",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "BIANCOSARTI",
+   "author": "Gian Marco Panzironi",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Eight classic keyboards: CP70, Rhodes, Wurlitzer, Pianet and Juno-106 from recordings; B-3, Minimoog and Prophet-5 modelled. An arpeggiator for the s…",
+   "repo": "gmpanzironi/biancosarti",
+   "page": "https://github.com/gmpanzironi/biancosarti",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 915921,
+   "pkg": "https://thefirmwarehub.com/fw/biancosarti-0.4-beta.fwsc",
+   "pkgVersion": "0.4-beta",
+   "license": "MPL-2.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "DEAD AIR",
+   "author": "OXIDE",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A haunted radio sampler. Tune twelve stations of static, voices and bells, catch the last second you heard and loop it on two varispeed tape reels wi…",
+   "repo": "toonvank/fm1-dead-air",
+   "page": "https://github.com/toonvank/fm1-dead-air",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616895,
+   "pkg": "https://thefirmwarehub.com/fw/deadair-0.4.1.fwsc",
+   "pkgVersion": "0.4.1",
+   "license": "MPL-2.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "Laboratory",
+   "author": "Haze Anderson",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A function generator and two-channel oscilloscope for making and measuring sounds, with USB audio and a four-slot stereo effects test bench.",
+   "repo": "BridgeTech-Agent-Lab/foundation-laboratory",
+   "page": "https://github.com/BridgeTech-Agent-Lab/foundation-laboratory",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616816,
+   "pkg": "https://thefirmwarehub.com/fw/laboratory-1.0.5.fwsc",
+   "pkgVersion": "1.0.5",
+   "license": "MPL-2.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "NOEL-1",
+   "author": "fabianv78",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Thirty-three Christmas carols, thirteen of them German, with melody and accompaniment. Sing along: a 3-2-1 count-in gives you the first note. Play al…",
+   "repo": "fabianv78/noel1",
+   "page": "https://github.com/fabianv78/noel1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616895,
+   "pkg": "https://thefirmwarehub.com/fw/noel1-0.4.1.fwsc",
+   "pkgVersion": "0.4.1",
+   "license": "MPL-2.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "Trombone Trainer",
+   "author": "Phantazometha",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A tool for trombone training",
+   "repo": "Phantazometha/trombone_trainer",
+   "page": "https://github.com/Phantazometha/trombone_trainer",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 612263,
+   "pkg": "https://thefirmwarehub.com/fw/trombonetrainer-1.0.fwsc",
+   "pkgVersion": "1.0",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "LANTERN",
+   "author": "Phillip Amend",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A cozy-cyberpunk groovebox: six tracks (synthesized drums and five instruments), eight sections with a song chain, live recording, step painting, cho…",
+   "repo": "PhillipAmend/lantern",
+   "page": "https://github.com/PhillipAmend/lantern",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 610131,
+   "pkg": "https://thefirmwarehub.com/fw/lantern-0.1.fwsc",
+   "pkgVersion": "0.1",
+   "license": "GPL-3.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "HUE-1",
+   "author": "ghaliela",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Learn music from zero on the FM-1. 32 short lessons, from what a sound is to a track of your own, then 31 songs to learn and 8 full mixes to build la…",
+   "repo": "ghaliela/hue-1",
+   "page": "https://github.com/ghaliela/hue-1",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616895,
+   "pkg": "https://thefirmwarehub.com/fw/hue1-0.2.1.fwsc",
+   "pkgVersion": "0.2.1",
+   "license": "MPL-2.0",
+   "added": "2026-12-22",
+   "updated": "2026-12-22"
+  },
+  {
+   "name": "FM1 Foundation",
+   "author": "Haze Anderson",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Build polished FM-1 instruments faster with Foundation's responsive accelerating encoders, reusable page families, consistent navigation and LED beha…",
+   "repo": "BridgeTech-Agent-Lab/foundation",
+   "page": "https://github.com/BridgeTech-Agent-Lab/foundation",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616816,
+   "pkg": "https://thefirmwarehub.com/fw/foundation-1.0.7.fwsc",
+   "pkgVersion": "1.0.7",
+   "license": "MPL-2.0",
+   "added": "2026-12-23",
+   "updated": "2026-12-23"
+  },
+  {
+   "name": "Vibe Zoo",
+   "author": "Hidden Forest",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "Dance music loops from seven animals: house, indie dance, tech house, techno, acid, funk and disco, and Latin tech house. Press play, add a bass, and…",
+   "repo": "hiddenforest-ent/vibe-zoo",
+   "page": "https://github.com/hiddenforest-ent/vibe-zoo",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616707,
+   "pkg": "https://thefirmwarehub.com/fw/vibezoo-1.0.fwsc",
+   "pkgVersion": "1.0",
+   "license": "MPL-2.0",
+   "added": "2026-12-23",
+   "updated": "2026-12-23"
+  },
+  {
+   "name": "HALATION",
+   "author": "bagelism",
+   "group": "thefirmwarehub.com",
+   "section": "Sound & groovebox",
+   "desc": "A generative dark synth groovebox: four synth tracks and a drum machine that play by themselves or under your hands, with an ASCII tunnel that bends…",
+   "repo": "sog-maker/halation",
+   "page": "https://github.com/sog-maker/halation",
+   "compatible": true,
+   "reason": "",
+   "url": "",
+   "abi": "",
+   "size": 616895,
+   "pkg": "https://thefirmwarehub.com/fw/halation-1.2.1.fwsc",
+   "pkgVersion": "1.2.1",
+   "license": "MPL-2.0",
+   "added": "2026-12-23",
+   "updated": "2026-12-23"
   }
  ],
  "hwSource": "https://github.com/joakimeriksson/fm1-emu (web/firmwares.json)"

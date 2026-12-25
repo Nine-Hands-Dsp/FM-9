@@ -146,7 +146,8 @@ FM9Editor::FM9Editor (FM9Processor& p) : AudioProcessorEditor (p), proc (p)
     getConstrainer()->setFixedAspectRatio (baseW / baseH);
     setSize (roundToInt (defH * baseW / baseH), defH);
     // taille choisie au menu de cette instance, sinon celle de « Default size »
-    setScaledHeight (sizeHeight (NineHandsWindow::openIndex ("FM-9", proc.uiSizeIdx.load(), numSizes)));
+    // taille de la fenetre : celle choisie pour elle (enregistree avec le projet), sinon la taille par defaut
+    sizeKeeper.open (*this, WigaWindowSize::file ("FM-9"), proc.ownSize, { { 60, sizeHeight (0) }, { 75, sizeHeight (1) }, { 100, sizeHeight (2) }, { 125, sizeHeight (3) } }, maxH, [this] (int h) { setScaledHeight (h); });
     octave = (int) proc.uiState.getProperty ("octave", 0);
     kbTrans = (int) proc.uiState.getProperty ("transpose", 0);
     syncShift();
@@ -1117,7 +1118,7 @@ void FM9Editor::timerCallback()
     const double now = Time::getMillisecondCounterHiRes();
     if (getPeer() != lastPeer || now - lastRendererCheckMs > 1000.0) { lastRendererCheckMs = now; useSoftwareRenderer(); }
     hostLock.track (*this);
-    sizeKeeper.tick (*this, getHeight(), [this] { return sizeHeight (NineHandsWindow::openIndex ("FM-9", proc.uiSizeIdx.load(), numSizes)); }, [this] (int h) { setScaledHeight (h); });
+    sizeKeeper.tick();
     // commandes physiques pilotees en MIDI Learn (SELECT, PRESETS, ALGORITHM, KNOB1-4, OCT- / OCT+)
     for (int i = 0; i < FM9Processor::numCtl; ++i)
         if (const int st = proc.ctlSteps[(size_t) i].exchange (0); st != 0)
@@ -2281,10 +2282,9 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
     menu.addSubMenu ("Skin", skinMenu);
     {
         // Plugin size : 60 / 75 / 100 % + 125 % (propre a la FM-9)
-        const char* names[numSizes] = { "60 %", "75 %", "100 %", "125 %" };
         int heights[numSizes];
         for (int i = 0; i < numSizes; ++i) heights[i] = sizeHeight (i);
-        menu.addSubMenu ("Plugin Size", NineHandsWindow::sizeMenu ("FM-9", numSizes, names, heights, getHeight()));
+        menu.addSubMenu ("Plugin Size", sizeKeeper.menu());
     }
     menu.addSubMenu ("Glow Intensity", NineHandsWindow::glowMenu (glowPercent()));
 
@@ -2310,9 +2310,7 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
                 ed.chooser->launchAsync (flags, [fn] (const FileChooser& fc) { if (fc.getResult() != File()) fn (fc.getResult()); });
             };
             {
-                int inst = pr.uiSizeIdx.load();
-                const int sz = NineHandsWindow::handleSize (r, "FM-9", numSizes, inst);
-                if (sz >= 0) { pr.uiSizeIdx = inst; ed.setScaledHeight (sizeHeight (sz)); return; }
+                if (ed.sizeKeeper.handle (r)) return;
                 if (const int pc = NineHandsWindow::handleGlow (r, "FM-9")) { ed.setGlowPercent (pc); return; }
             }
             if (r >= 4000 && r < 4000 + FM9Processor::numCtl) pr.startMidiLearn (FM9Processor::ctlId (r - 4000));

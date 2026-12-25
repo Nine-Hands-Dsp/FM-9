@@ -1,4 +1,4 @@
-// FM-9 (NINE HANDS | DSP) - facade, fonctionnement du manuel de la FM-1
+// FM-9 (NINE HANDS | DSP) - facade et fonctionnement
 #include "PluginEditor.h"
 #include "FirmwareCatalog.h"
 #include "WigaWindowSize.h"
@@ -29,7 +29,7 @@ static const char* fnNames[12] = { "FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HO
 static const char* blackNames[11] = { "OP1", "OP2", "OP3", "OP4", "OP5", "OP6", "PIT", "GLO", "MONO", "POLY", "" };
 static const int whiteOffs[16] = { 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26 };
 static const int blackOffs[11] = { 1, 3, 5, 8, 10, 13, 15, 17, 20, 22, 25 };
-static constexpr int baseNote = 53;               // FM-1 : note = position + 53 + octave x 12 + transposition
+static constexpr int baseNote = 53;               // note = position + 53 + octave x 12 + transposition
 
 static Font fontOf (const Typeface::Ptr& tf, float h) { return Font (FontOptions (tf).withHeight (h)); }
 
@@ -146,7 +146,7 @@ FM9Editor::FM9Editor (FM9Processor& p) : AudioProcessorEditor (p), proc (p)
     getConstrainer()->setFixedAspectRatio (baseW / baseH);
     setSize (roundToInt (defH * baseW / baseH), defH);
     // taille choisie au menu de cette instance, sinon celle de « Default size »
-    // taille de la fenetre : celle choisie pour elle (enregistree avec le projet), sinon la taille par defaut
+    // taille de la fenetre : celle choisie pour elle (le temps de la session), sinon la taille par defaut
     sizeKeeper.open (*this, WigaWindowSize::file ("FM-9"), proc.ownSize, { { 60, sizeHeight (0) }, { 75, sizeHeight (1) }, { 100, sizeHeight (2) }, { 125, sizeHeight (3) } }, maxH, [this] (int h) { setScaledHeight (h); });
     octave = (int) proc.uiState.getProperty ("octave", 0);
     kbTrans = (int) proc.uiState.getProperty ("transpose", 0);
@@ -458,7 +458,7 @@ bool FM9Editor::blinkOn (double periodMs) const
     return std::fmod (Time::getMillisecondCounterHiRes(), periodMs) < periodMs * 0.5;
 }
 
-// -------------------------------------------------------------------------------------------- pages (manuel FM-1)
+// -------------------------------------------------------------------------------------------- pages
 int& FM9Editor::pageRef() { return mode == mOp ? opPages[op] : pages[mode]; }
 
 FM9Editor::PageInfo FM9Editor::pageInfo() const
@@ -1622,7 +1622,7 @@ void FM9Editor::drawScreen (Graphics& g)
             txt (slotValue (pi.s[k]), f.withTrimmedRight (2.4f * u), 5.4f * u, cText, Justification::centredRight, bold);
             if (auto* p = proc.apvts.getParameter (pi.s[k].id))
             {
-                // valeur en blocs, comme les barres de la FM-1
+                // valeur en blocs
                 const int blocks = 20, on = roundToInt (p->getValue() * blocks);
                 auto bar = Rectangle<float> (f.getX() + 2.4f * u, f.getBottom() - 2.2f * u, f.getWidth() - 4.8f * u, 1.2f * u);
                 const float bw = bar.getWidth() / blocks;

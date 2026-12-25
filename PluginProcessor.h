@@ -150,7 +150,7 @@ public:
     std::atomic<int> pendingProgram { -1 };   // Program Change MIDI (applique par le timer)
     juce::AudioProcessorValueTreeState apvts;
     juce::ValueTree uiState { "UI" };         // glow, skin... (thread de messages)
-    NineHandsSize::OwnSize ownSize;          // taille choisie pour cette fenêtre, enregistrée avec le projet
+    NineHandsSize::OwnSize ownSize;          // taille choisie pour cette fenêtre, le temps de la session
 
     void sendChangeMessageToUi() { uiEvent.fetch_add (1); }
     static juce::File userFolder();           // reglages : banques .syx, skins .fm9skin

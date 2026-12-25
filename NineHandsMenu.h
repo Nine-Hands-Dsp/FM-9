@@ -22,7 +22,7 @@ namespace NineHandsMenu
     struct Fonts { Typeface::Ptr reg, med, bold; };
     inline Font fnt (const Typeface::Ptr& tf, float h) { return tf != nullptr ? Font (FontOptions (tf).withHeight (h)) : Font (FontOptions (h)); }
 
-    enum Ico { icoNone = 0, icoDot, icoSave, icoLoad, icoClear, icoMidi, icoLatch, icoSize, icoPreset, icoGate, icoSettings, icoInfo, icoPedal, icoKnob, icoSwitch, icoGlow };
+    enum Ico { icoNone = 0, icoDot, icoSave, icoLoad, icoClear, icoMidi, icoLatch, icoSize, icoPreset, icoGate, icoSettings, icoInfo, icoPedal, icoKnob, icoSwitch, icoGlow, icoFolder };
 
     // icone choisie d'apres le texte : memes regles que l'editeur de menus (WYSIWYG) de NINE HANDS | DSP
     inline int iconFor (const String& t)
@@ -46,7 +46,8 @@ namespace NineHandsMenu
         if (has ("midi") || has ("learn") || has ("program change") || has ("nks")) return icoMidi;
         if (has ("save")) return icoSave;
         if (word ("clear") || word ("cancel") || word ("reset") || word ("restore")) return icoClear;
-        if (has ("load") || has ("open") || has ("folder") || has ("choose") || has ("show")) return icoLoad;
+        if (has ("folder")) return icoFolder;
+        if (has ("load") || has ("open") || has ("choose") || has ("show")) return icoLoad;
         if (has ("preset") || has ("user") || has ("factory") || has ("memory") || has ("sounds") || has ("voice")) return icoPreset;
         if (has ("gate")) return icoGate;
         if (has ("settings")) return icoSettings;
@@ -111,6 +112,7 @@ namespace NineHandsMenu
             case icoSwitch:   circ (8, 10.5f, 3.5f); line (8, 10.5f, 8, 2.5f); break;
             case icoGlow:     circ (8, 8, 2.8f); for (int i = 0; i < 8; ++i) { const float a = (float) i * MathConstants<float>::pi / 4.0f;
                                   line (8 + 4.6f * std::cos (a), 8 + 4.6f * std::sin (a), 8 + 6.6f * std::cos (a), 8 + 6.6f * std::sin (a)); } break;
+            case icoFolder:   p.startNewSubPath (P (2, 4)); p.lineTo (P (6.2f, 4)); p.lineTo (P (7.8f, 5.8f)); p.lineTo (P (14, 5.8f)); p.lineTo (P (14, 13)); p.lineTo (P (2, 13)); p.closeSubPath(); break;
             default: break;
         }
         g.setColour (c);

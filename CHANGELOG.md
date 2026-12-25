@@ -1,5 +1,11 @@
 # FM-9 - historique des modifications
 
+## 1.5.8 (25 déc. 2026)
+- La liste des presets s'ouvre centrée sur le titre de l'écran.
+- Taille par défaut de la fenêtre : elle est gardée dans tous les cas (projet rouvert, chaîne ou preset rappelé), et les fenêtres déjà ouvertes la suivent.
+- Potards toujours nets en rotation (plus de flou).
+- Menus communs avec une majuscule à chaque mot.
+
 ## 1.5.7 (20 déc. 2026)
 - Nom de fabricant « Nine Hands DSP » au lieu de « NINE HANDS | DSP » : REAPER range désormais le plugin dans le dossier « Nine Hands DSP » (il coupait l'ancien nom au « | » et affichait « NINE HANDS »). Les projets existants retrouvent le plugin normalement.
 

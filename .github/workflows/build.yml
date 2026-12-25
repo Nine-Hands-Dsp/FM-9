@@ -67,7 +67,7 @@ jobs:
           gh release upload "$TAG" FM-9-VST3-macOS.zip --clobber
 
   # Publie la version (tag v<VERSION de CMakeLists>) en Release GitHub, fichiers a nom fixe :
-  # les liens .../releases/latest/download/FM-9-VST3-<OS>.zip du README suivent chaque version.
+  # les liens .../releases/latest/download/FM-9-VST3-<OS>.zip suivent chaque version.
   release:
     # la version Windows sort sans attendre le Mac (files macOS de GitHub parfois saturees) ;
     # le job macOS ajoute son archive a la meme version des qu'il a tourne

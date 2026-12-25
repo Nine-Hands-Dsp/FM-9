@@ -711,15 +711,15 @@ public:
         juce::PopupMenu m, rem;
         menuLnf.textScale = addMenuTextScale();
         m.setLookAndFeel (&menuLnf);
-        m.addSectionHeader ("Install manually");
-        m.addItem (1, "Install a firmware file (.fwsc or .wasm)...", onInstallFile != nullptr);
-        m.addItem (2, "Install from a link (GitHub or The Firmware Hub)...", onInstallLink != nullptr);
+        m.addSectionHeader ("Install Manually");
+        m.addItem (1, "Install A Firmware File (.fwsc Or .wasm)...", onInstallFile != nullptr);
+        m.addItem (2, "Install From A Link (GitHub Or The Firmware Hub)...", onInstallLink != nullptr);
         m.addSeparator();
-        m.addSectionHeader ("Firmware lists");
-        m.addItem (3, "Add a firmware list (link to its JSON)...");
+        m.addSectionHeader ("Firmware Lists");
+        m.addItem (3, "Add A Firmware List (Link To Its JSON)...");
         const auto lists = FirmwareCatalog::userLists();
         for (int i = 0; i < lists.size(); ++i) rem.addItem (10 + i, lists[i]);
-        m.addSubMenu ("Remove a list", rem, ! lists.isEmpty());
+        m.addSubMenu ("Remove A List", rem, ! lists.isEmpty());
         return m;
     }
 private:
@@ -1052,7 +1052,7 @@ private:
                 // clic droit sur un firmware installe : le supprimer completement
                 if (! inst || owner->onDelete == nullptr) return;
                 juce::PopupMenu m;
-                m.addItem (1, "Delete " + e.name + " (everything installed)");
+                m.addItem (1, "Delete " + e.name + " (Everything Installed)");
                 m.showMenuAsync (juce::PopupMenu::Options().withMousePosition(),
                     [o = juce::Component::SafePointer<FirmwareCatalogView> (owner), stem = e.fileName()] (int r) { if (r == 1 && o != nullptr && o->onDelete) o->onDelete (stem); });
                 return;

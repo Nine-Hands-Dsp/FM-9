@@ -155,6 +155,7 @@ private:
     std::unique_ptr<juce::Drawable> logo, fm9Logo;
     NineHandsMenu::MenuLnf menuLnf;
     NineHandsWindow::HostLock hostLock;    // fenetre du DAW : jamais sous 60 %, jamais au-dela de 150 %
+    NineHandsWindow::SizeKeeper sizeKeeper;
     std::unique_ptr<juce::FileChooser> chooser;
 
     nh::RotaryLayers::Layers knobLayers, encLayers;

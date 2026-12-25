@@ -148,7 +148,8 @@ public:
     juce::MidiKeyboardState keyboardState;    // clavier de la facade (souris)
     std::atomic<int> pendingProgram { -1 };   // Program Change MIDI (applique par le timer)
     juce::AudioProcessorValueTreeState apvts;
-    juce::ValueTree uiState { "UI" };         // taille, glow... (thread de messages)
+    juce::ValueTree uiState { "UI" };         // glow, skin... (thread de messages)
+    std::atomic<int> uiSizeIdx { -1 };      // taille choisie au menu de cette instance (-1 = taille par defaut), pas enregistree avec le projet
 
     void sendChangeMessageToUi() { uiEvent.fetch_add (1); }
     static juce::File userFolder();           // reglages : banques .syx, skins .fm9skin

@@ -8,7 +8,7 @@ namespace L = fm9::layout;
 
 // --------------------------------------------------------------------------------------------- couleurs
 // --------------------------------------------------------------------------------------------- skins
-// coloris officiels de la M-VAVE FM-1 (m-vave.com) : coque, silicone, serigraphie
+// coloris d'usine : coque, silicone, serigraphie
 struct FM9Skin { const char* id; const char* name; uint32 shell, pad, keys, ink; };
 static const FM9Skin skins[] = {             // memes valeurs que tools/make_art.py (SKINS)
     { "black",      "Black",       0xff3d3d3c, 0xff303032, 0xff1e1f22, 0xffe9e7e3 },
@@ -145,8 +145,8 @@ FM9Editor::FM9Editor (FM9Processor& p) : AudioProcessorEditor (p), proc (p)
     hostLock.setLimits (roundToInt (defH * baseW / baseH), defH, roundToInt (maxH * baseW / baseH), maxH);
     getConstrainer()->setFixedAspectRatio (baseW / baseH);
     setSize (roundToInt (defH * baseW / baseH), defH);
-    // taille choisie au menu pour ce projet, sinon celle de « Default size (new windows) »
-    setScaledHeight (sizeHeight (NineHandsWindow::openIndex ("FM-9", (int) proc.uiState.getProperty ("uiSize", -1), numSizes)));
+    // taille choisie au menu de cette instance, sinon celle de « Default size »
+    setScaledHeight (sizeHeight (NineHandsWindow::openIndex ("FM-9", proc.uiSizeIdx.load(), numSizes)));
     octave = (int) proc.uiState.getProperty ("octave", 0);
     kbTrans = (int) proc.uiState.getProperty ("transpose", 0);
     syncShift();
@@ -159,6 +159,7 @@ FM9Editor::FM9Editor (FM9Processor& p) : AudioProcessorEditor (p), proc (p)
 
 FM9Editor::~FM9Editor()
 {
+    PopupMenu::dismissAllActiveMenus();
     proc.ctlUi.store (false);
     stopTimer();
     releaseMouseNote();
@@ -943,7 +944,7 @@ FM9Editor::ScreenZone FM9Editor::screenZoneAt (Point<float> p, int& index) const
 
 void FM9Editor::showPresetMenu()
 {
-    // liste des presets ouverte la ou l'on clique (banques A a D)
+    // liste des presets (banques A a D), centree sur le titre de l'ecran
     PopupMenu menu;
     for (int b = 0; b < FM9Processor::numBanks; ++b)
     {
@@ -956,7 +957,7 @@ void FM9Editor::showPresetMenu()
         menu.addSubMenu ("Bank " + String::charToString ((juce_wchar) ('A' + b)), bank, true, nullptr, proc.getCurrentProgram() / FM9Processor::bankSize == b);
     }
     menu.setLookAndFeel (&menuLnf);
-    menu.showMenuAsync (PopupMenu::Options().withMousePosition(),
+    menu.showMenuAsync (NineHandsWindow::centredOn (menu, menuLnf, localAreaToGlobal (toPx (L::screen.withHeight (L::screen.getWidth() * 0.13f)))),
         [safe = Component::SafePointer<FM9Editor> (this)] (int r)
         {
             if (safe == nullptr || r <= 0) return;
@@ -1116,6 +1117,7 @@ void FM9Editor::timerCallback()
     const double now = Time::getMillisecondCounterHiRes();
     if (getPeer() != lastPeer || now - lastRendererCheckMs > 1000.0) { lastRendererCheckMs = now; useSoftwareRenderer(); }
     hostLock.track (*this);
+    sizeKeeper.tick (*this, getHeight(), [this] { return sizeHeight (NineHandsWindow::openIndex ("FM-9", proc.uiSizeIdx.load(), numSizes)); }, [this] (int h) { setScaledHeight (h); });
     // commandes physiques pilotees en MIDI Learn (SELECT, PRESETS, ALGORITHM, KNOB1-4, OCT- / OCT+)
     for (int i = 0; i < FM9Processor::numCtl; ++i)
         if (const int st = proc.ctlSteps[(size_t) i].exchange (0); st != 0)
@@ -1970,45 +1972,45 @@ void FM9Editor::setSnapshotColours (const String& spec)
 PopupMenu FM9Editor::buildSkinMenu()
 {
     PopupMenu skinMenu;
-    skinMenu.addSectionHeader ("FM-1 colors");
+    skinMenu.addSectionHeader ("Factory Colors");
     for (int i = 0; i < numSkins; ++i) skinMenu.addItem (900 + i, skins[i].name, true, skinIndex() == i);
     const auto userList = userSkins();
     const auto curName = proc.uiState.getProperty ("skinName").toString();
     if (! userList.isEmpty())
     {
         skinMenu.addSeparator();
-        skinMenu.addSectionHeader ("My skins");
+        skinMenu.addSectionHeader ("My Skins");
         for (int i = 0; i < userList.size() && i < 90; ++i)
             skinMenu.addItem (1900 + i, userList[i].getFileNameWithoutExtension(), true, skinIndex() < 0 && curName == userList[i].getFileNameWithoutExtension());
     }
-    if (skinIndex() < 0 && curName.isEmpty()) skinMenu.addItem (920, "Custom (not saved)", false, true);
+    if (skinIndex() < 0 && curName.isEmpty()) skinMenu.addItem (920, "Custom (Not Saved)", false, true);
     skinMenu.addSeparator();
-    skinMenu.addItem (950, "Edit colours...");
-    skinMenu.addItem (951, "Save skin as preset...");
+    skinMenu.addItem (950, "Edit Colours...");
+    skinMenu.addItem (951, "Save Skin As Preset...");
     {
         // skin des nouvelles instances de FM-9
         PopupMenu st;
         const auto cur = startupSkin();
-        st.addSectionHeader ("FM-1 colors");
+        st.addSectionHeader ("Factory Colors");
         for (int i = 0; i < numSkins; ++i) st.addItem (2100 + i, skins[i].name, true, cur == String ("f:") + skins[i].id);
         if (! userList.isEmpty())
         {
             st.addSeparator();
-            st.addSectionHeader ("My skins");
+            st.addSectionHeader ("My Skins");
             for (int i = 0; i < userList.size() && i < 90; ++i)
                 st.addItem (2200 + i, userList[i].getFileNameWithoutExtension(), true, cur == "u:" + userList[i].getFileNameWithoutExtension());
         }
-        skinMenu.addSubMenu ("Startup skin", st);
+        skinMenu.addSubMenu ("Startup Skin", st);
     }
     if (! userList.isEmpty())
     {
         PopupMenu del;
         for (int i = 0; i < userList.size() && i < 90; ++i) del.addItem (2000 + i, userList[i].getFileNameWithoutExtension());
-        skinMenu.addSubMenu ("Delete skin", del);
+        skinMenu.addSubMenu ("Delete Skin", del);
     }
-    NineHandsMenu::addItem (skinMenu, 952, "Import skin (.fm9skin)...", NineHandsMenu::icoLoad);
-    NineHandsMenu::addItem (skinMenu, 953, "Export skin (.fm9skin)...", NineHandsMenu::icoLoad);
-    skinMenu.addItem (954, "Open skins folder");
+    NineHandsMenu::addItem (skinMenu, 952, "Import Skin (.fm9skin)...", NineHandsMenu::icoLoad);
+    NineHandsMenu::addItem (skinMenu, 953, "Export Skin (.fm9skin)...", NineHandsMenu::icoLoad);
+    skinMenu.addItem (954, "Open Skins Folder");
     return skinMenu;
 }
 
@@ -2052,9 +2054,9 @@ Image FM9Editor::renderMenuPreview (const PopupMenu& m, const String& highlight,
 PopupMenu FM9Editor::buildMainMenuForPreview()
 {
     PopupMenu m;
-    m.addItem (1, "Load preset"); m.addItem (2, "Save preset to...");
+    m.addItem (1, "Load Preset"); m.addItem (2, "Save Preset To...");
     m.addSeparator();
-    m.addItem (3, "Firmware"); m.addItem (4, "Plugin size"); m.addItem (5, "Glow");
+    m.addItem (3, "Firmware"); m.addItem (4, "Plugin Size"); m.addItem (5, "Glow");
     PopupMenu sk = buildSkinMenu(); m.addSubMenu ("Skin", sk);
     m.addItem (6, "Effects"); m.addItem (7, "MIDI"); m.addItem (8, "NKS");
     return m;
@@ -2084,13 +2086,13 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
         if (isCtl) assign = proc.learnedSourceName (id);
         else if (const int cc = proc.learnedCcFor (id); cc >= 0) assign = "CC " + String (cc);
         addHeader (menu, menuLnf.f, isCtl && ctl >= FM9Processor::firstButton ? icoSwitch : icoKnob, accent, name,
-                   "MIDI: " + (assign.isNotEmpty() ? assign : String ("not assigned")));
+                   "MIDI: " + (assign.isNotEmpty() ? assign : String ("Not Assigned")));
         menu.addItem (isCtl ? 4 : 1, "MIDI Learn: " + name, true, proc.isLearning() && proc.getLearnTarget() == id);
         menu.addItem (isCtl ? 5 : 2, "Clear MIDI: " + name, assign.isNotEmpty());
-        menu.addItem (3, "Cancel MIDI learn", proc.isLearning());
+        menu.addItem (3, "Cancel MIDI Learn", proc.isLearning());
         return menu;
     }
-    addHeader (menu, menuLnf.f, icoPedal, accent, "FM-9", "FM synthesizer  v" + String (JucePlugin_VersionString));
+    addHeader (menu, menuLnf.f, icoPedal, accent, "FM-9", "FM Synthesizer  v" + String (JucePlugin_VersionString));
 
     PopupMenu banks;
     for (int b = 0; b < FM9Processor::numBanks; ++b)
@@ -2103,30 +2105,30 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             bank.addItem (1000 + idx, FM9Processor::programLabel (idx) + "  " + String (fm9::voiceName (proc.bankVoice (idx))), true, proc.getCurrentProgram() == idx);
         }
         bank.addSeparator();
-        bank.addItem (300 + b, "Load DX7 SysEx bank (.syx) into " + bn + "...");
-        bank.addItem (310 + b, "Save bank " + bn + " as SysEx (.syx)...");
-        bank.addItem (320 + b, b == 0 ? "Reset bank A to factory presets" : "Reset bank " + bn + " (init voices)");
+        bank.addItem (300 + b, "Load DX7 SysEx Bank (.syx) Into " + bn + "...");
+        bank.addItem (310 + b, "Save Bank " + bn + " As SysEx (.syx)...");
+        bank.addItem (320 + b, b == 0 ? "Reset Bank A To Factory Presets" : "Reset Bank " + bn + " (Init Voices)");
         banks.addSubMenu ("Bank " + bn + "  (" + FM9Processor::programLabel (b * 32) + "-" + FM9Processor::programLabel (b * 32 + 31) + ")", bank);
     }
-    NineHandsMenu::addSubMenu (menu, "Load preset", banks, NineHandsMenu::icoPreset);
-    menu.addItem (330, "Save preset to...");
+    NineHandsMenu::addSubMenu (menu, "Load Preset", banks, NineHandsMenu::icoPreset);
+    menu.addItem (330, "Save Preset To...");
     PopupMenu voice;
-    voice.addItem (331, "Load single voice (.syx)");
-    voice.addItem (332, "Save voice as SysEx (.syx)...");
-    voice.addItem (333, "Rename voice");
+    voice.addItem (331, "Load Single Voice (.syx)");
+    voice.addItem (332, "Save Voice As SysEx (.syx)...");
+    voice.addItem (333, "Rename Voice");
     menu.addSubMenu ("Voice", voice);
     menu.addSeparator();
 
     PopupMenu settings;
     settings.addSectionHeader ("Sync");
-    settings.addItem (471, "Delay synced to tempo", true, getParam ("delaySync") > 0.5f);
+    settings.addItem (471, "Delay Synced To Tempo", true, getParam ("delaySync") > 0.5f);
     {
         PopupMenu div;
         for (int i = 0; i < fm9::delayDivNames().size(); ++i) div.addItem (480 + i, fm9::delayDivNames()[i], true, roundToInt (getParam ("delayDiv")) == i);
-        settings.addSubMenu ("Delay division", div);
+        settings.addSubMenu ("Delay Division", div);
     }
     settings.addSectionHeader ("Effects");
-    settings.addItem (470, "Reset effects order (FX + SEL to move)");
+    settings.addItem (470, "Reset Effects Order (FX + SEL To Move)");
     menu.addSubMenu ("Settings", settings);
 
     PopupMenu firmware;
@@ -2141,14 +2143,14 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             firmware.addItem (699, now, true, true);         // (lisible ; le choisir ne fait rien)
             firmware.addSeparator();
         }
-        firmware.addItem (700, "FM-9 synthesizer (built-in)", true, cur.isEmpty());
+        firmware.addItem (700, "FM-9 Synthesizer (Built-In)", true, cur.isEmpty());
         // les firmwares se lancent et se suppriment depuis le catalogue (bouton Load, corbeille)
         firmware.addSeparator();
         firmware.addSectionHeader ("Install");
-        NineHandsMenu::addItem (firmware, 804, "Browse catalog", NineHandsMenu::icoSave);
-        NineHandsMenu::addItem (firmware, 801, "Install from GitHub or The Firmware Hub", NineHandsMenu::icoSave);
-        NineHandsMenu::addItem (firmware, 802, "Install from disk", NineHandsMenu::icoLoad);
-        firmware.addItem (803, "Open firmware folder");
+        NineHandsMenu::addItem (firmware, 804, "Browse Catalog", NineHandsMenu::icoSave);
+        NineHandsMenu::addItem (firmware, 801, "Install From GitHub Or The Firmware Hub", NineHandsMenu::icoSave);
+        NineHandsMenu::addItem (firmware, 802, "Install From Disk", NineHandsMenu::icoLoad);
+        firmware.addItem (803, "Open Firmware Folder");
         firmware.addSeparator();
         firmware.addSectionHeader ("Engine");
         {
@@ -2159,7 +2161,7 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             const bool hwNow = fwNow != nullptr && fwNow->abi() == fm9::FirmwareHost::Abi::hw;
             const int running = hwNow ? fwNow->liveMhz.load() : 0;
             // Auto : l'horloge mesuree pour chaque firmware (catalogue ou calibrage), ajustee pendant le jeu
-            clk.addItem (845, "Auto (set for each firmware)" + String (mhz == 0 && running > 0 ? "  -  now " + String (running) + " MHz" : String()), true, mhz == 0);
+            clk.addItem (845, "Auto (Set For Each Firmware)" + String (mhz == 0 && running > 0 ? "  -  Now " + String (running) + " MHz" : String()), true, mhz == 0);
             clk.addSeparator();
             const int fixed[] = { 60, 80, 120, 160, 240, 360, 480 };
             const int ids[] = { 843, 844, 846, 847, 848, 849, 850 };
@@ -2168,20 +2170,20 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             clk.addSeparator();
             const int dm = fm9::FirmwareHost::defaultMhz();
             auto clkName = [] (int m) { return m <= 0 ? String ("Auto") : String (m) + " MHz"; };
-            clk.addItem (854, dm == mhz ? "Default: " + clkName (dm) : "Save " + clkName (mhz) + " as default", dm != mhz, false);
+            clk.addItem (854, dm == mhz ? "Default: " + clkName (dm) : "Save " + clkName (mhz) + " As Default", dm != mhz, false);
             const bool aut = fm9::FirmwareHost::hwAutoMargin().load();
-            buf.addItem (858, "Automatic (grows if the host renders ahead)", true, aut);
+            buf.addItem (858, "Automatic (Grows If The Host Renders Ahead)", true, aut);
             buf.addSeparator();
-            buf.addItem (855, "Low latency (35 ms)", true, ! aut && mar == 1536);
+            buf.addItem (855, "Low Latency (35 ms)", true, ! aut && mar == 1536);
             buf.addItem (856, "Normal (70 ms)", true, ! aut && mar == 3072);
             buf.addItem (857, "Safe (140 ms)", true, ! aut && mar == 6144);
             buf.addSeparator();
             auto bufName = [] (bool a, int m) { return a ? String ("Automatic") : m == 3072 ? String ("Normal") : m == 6144 ? String ("Safe") : String ("Low latency"); };
             const int db = fm9::FirmwareHost::defaultBuffer();
             const bool isDef = aut ? db <= 0 : db == mar;
-            buf.addItem (859, isDef ? "Default: " + bufName (db <= 0, db) : "Save " + bufName (aut, mar) + " as default", ! isDef, false);
-            firmware.addSubMenu ("Chip clock", clk);
-            firmware.addSubMenu ("Emulation buffer", buf);
+            buf.addItem (859, isDef ? "Default: " + bufName (db <= 0, db) : "Save " + bufName (aut, mar) + " As Default", ! isDef, false);
+            firmware.addSubMenu ("Chip Clock", clk);
+            firmware.addSubMenu ("Emulation Buffer", buf);
             PopupMenu och;
             const int oc = proc.fwOutCh.load();
             String det;
@@ -2196,7 +2198,7 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             }
             else if (hwNow && fm9::FirmwareHost::isCalibrating (proc.firmwareStem())) det = "measuring...";
             och.addItem (877, "Auto" + String (det.isNotEmpty() ? "  (" + det + ")" : String()), true, oc == FM9Processor::fwChAuto);
-            och.addItem (860, "As received", true, oc == 0);
+            och.addItem (860, "As Received", true, oc == 0);
             och.addSeparator();
             for (int c = 1; c <= 16; ++c) och.addItem (860 + c, "Channel " + String (c), true, oc == c);
             // clavier maitre : notes MIDI, ou touches de la FM-1 pour les firmwares qui n'ecoutent pas le MIDI
@@ -2205,10 +2207,10 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             const String autoWhat = ! (hwNow && proc.fwMidiKnown.load()) ? String ("MIDI notes") : proc.fwChannels.load() == 0 ? String ("FM-1 keys") : String ("MIDI notes");
             kbm.addItem (880, "Auto  (" + autoWhat + ")", true, km == 0);
             kbm.addSeparator();
-            kbm.addItem (881, "FM-1 keys (like playing on the FM-1)", true, km == 1);
-            kbm.addItem (882, "MIDI notes", true, km == 2);
-            firmware.addSubMenu ("Master keyboard plays", kbm);
-            firmware.addSubMenu ("MIDI channel sent to firmware", och);
+            kbm.addItem (881, "FM-1 Keys (Like Playing On The FM-1)", true, km == 1);
+            kbm.addItem (882, "MIDI Notes", true, km == 2);
+            firmware.addSubMenu ("Master Keyboard Plays", kbm);
+            firmware.addSubMenu ("MIDI Channel Sent To Firmware", och);
             // surveillance en direct de l'emulation
             if (hwNow)
             {
@@ -2223,7 +2225,7 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
             }
         }
     }
-    menu.addSubMenu ("Firmware: " + (proc.getFirmwareName().isNotEmpty() ? loadedFirmwareLabel() : String ("FM-9 (built-in)")), firmware);
+    menu.addSubMenu ("Firmware: " + (proc.getFirmwareName().isNotEmpty() ? loadedFirmwareLabel() : String ("FM-9 (Built-In)")), firmware);
     menu.addSeparator();
 
     PopupMenu midi;
@@ -2234,12 +2236,12 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
         const auto n = FM9Processor::ctlName (i);
         const String label = (n == "FX" || n == "LFO") ? n : n == "PLAY/STOP" ? String ("Play/Stop")
                            : n.startsWith ("KNOB") ? "Knob " + n.substring (4) : n.substring (0, 1) + n.substring (1).toLowerCase();
-        midi.addItem (4000 + i, "Learn: " + label + " (" + (src.isNotEmpty() ? src : String ("not assigned")) + ")",
+        midi.addItem (4000 + i, "Learn: " + label + " (" + (src.isNotEmpty() ? src : String ("Not Assigned")) + ")",
                       true, proc.isLearning() && proc.getLearnTarget() == FM9Processor::ctlId (i));
     }
     midi.addSeparator();
-    midi.addItem (3, "Cancel MIDI learn", proc.isLearning());
-    midi.addItem (600, "Clear all MIDI assignments");
+    midi.addItem (3, "Cancel MIDI Learn", proc.isLearning());
+    midi.addItem (600, "Clear All MIDI Assignments");
     midi.addSeparator();
     midi.addSectionHeader ("FM-9");
     {
@@ -2248,20 +2250,20 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
         auto files = proc.midiMapFolder().findChildFiles (File::findFiles, false, "*.fm9midi");
         files.sort();
         for (int i = 0; i < jmin (100, files.size()); ++i) maps.addItem (2400 + i, files[i].getFileNameWithoutExtension());
-        if (files.isEmpty()) maps.addItem (639, "(no saved MIDI map)", false);
-        midi.addItem (630, "Save MIDI map");
-        midi.addSubMenu ("Load MIDI map", maps);
-        midi.addItem (631, "Use current assignments for new FM-9 instances");
-        midi.addItem (632, "Forget the default MIDI map", proc.defaultMidiMapFile().existsAsFile());
-        midi.addItem (633, "Open MIDI maps folder");
+        if (files.isEmpty()) maps.addItem (639, "(No Saved MIDI Map)", false);
+        midi.addItem (630, "Save MIDI Map");
+        midi.addSubMenu ("Load MIDI Map", maps);
+        midi.addItem (631, "Use Current Assignments For New FM-9 Instances");
+        midi.addItem (632, "Forget The Default MIDI Map", proc.defaultMidiMapFile().existsAsFile());
+        midi.addItem (633, "Open MIDI Maps Folder");
     }
     midi.addSeparator();
     {
         PopupMenu ctl;
-        ctl.addItem (610, "None (MIDI Learn only)", true, proc.ctlProfile.load() == 0);
+        ctl.addItem (610, "None (MIDI Learn Only)", true, proc.ctlProfile.load() == 0);
         ctl.addItem (611, "Arturia KeyStep 37", true, proc.ctlProfile.load() == 1);
         ctl.addSeparator();
-        ctl.addSectionHeader ("KeyStep 37 knobs (Shift + Chord = CC banks)");
+        ctl.addSectionHeader ("KeyStep 37 Knobs (Shift + Chord = CC Banks)");
         for (auto& b : FM9Processor::keyStepBankNames()) ctl.addItem (612, b, false);
         ctl.addItem (612, "Mod strip = mod wheel, pitch strip = bend, aftertouch, sustain", false);
         ctl.addItem (612, "MIDI Learn always has priority", false);
@@ -2270,9 +2272,9 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
     midi.addItem (614, "FM-9 keys follow your keyboard's octave", true, proc.kbFollow.load());
     menu.addSubMenu ("MIDI", midi);
     PopupMenu nksMenu;
-    nksMenu.addItem (620, "Export NKS library (Komplete Kontrol / Maschine)");
-    nksMenu.addItem (621, "Save current preset as NKS (.nksf)...");
-    nksMenu.addItem (622, "Open NKS user folder");
+    nksMenu.addItem (620, "Export NKS Library (Komplete Kontrol / Maschine)");
+    nksMenu.addItem (621, "Save Current Preset As NKS (.nksf)...");
+    nksMenu.addItem (622, "Open NKS User Folder");
     menu.addSubMenu ("NKS", nksMenu);
     menu.addSeparator();
     PopupMenu skinMenu = buildSkinMenu();
@@ -2282,9 +2284,9 @@ PopupMenu FM9Editor::buildContextMenu (const String& learnId, int ctl)
         const char* names[numSizes] = { "60 %", "75 %", "100 %", "125 %" };
         int heights[numSizes];
         for (int i = 0; i < numSizes; ++i) heights[i] = sizeHeight (i);
-        menu.addSubMenu ("Plugin size", NineHandsWindow::sizeMenu ("FM-9", numSizes, names, heights, getHeight()));
+        menu.addSubMenu ("Plugin Size", NineHandsWindow::sizeMenu ("FM-9", numSizes, names, heights, getHeight()));
     }
-    menu.addSubMenu ("Glow intensity", NineHandsWindow::glowMenu (glowPercent()));
+    menu.addSubMenu ("Glow Intensity", NineHandsWindow::glowMenu (glowPercent()));
 
     return menu;
 }
@@ -2308,9 +2310,9 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
                 ed.chooser->launchAsync (flags, [fn] (const FileChooser& fc) { if (fc.getResult() != File()) fn (fc.getResult()); });
             };
             {
-                int inst = (int) pr.uiState.getProperty ("uiSize", -1);
+                int inst = pr.uiSizeIdx.load();
                 const int sz = NineHandsWindow::handleSize (r, "FM-9", numSizes, inst);
-                if (sz >= 0) { pr.uiState.setProperty ("uiSize", inst, nullptr); ed.setScaledHeight (sizeHeight (sz)); return; }
+                if (sz >= 0) { pr.uiSizeIdx = inst; ed.setScaledHeight (sizeHeight (sz)); return; }
                 if (const int pc = NineHandsWindow::handleGlow (r, "FM-9")) { ed.setGlowPercent (pc); return; }
             }
             if (r >= 4000 && r < 4000 + FM9Processor::numCtl) pr.startMidiLearn (FM9Processor::ctlId (r - 4000));
@@ -2337,7 +2339,7 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
             else if (r >= 310 && r < 314)
             {
                 const int b = r - 310;
-                syxChooser (true, "Save bank as DX7 SysEx", [safe, b] (const File& f) { if (safe != nullptr) safe->proc.exportBank (f.withFileExtension ("syx"), b); });
+                syxChooser (true, "Save bank as DX7 SysEx", [safe, b] (const File& f) { if (safe != nullptr) safe->proc.exportBank (NineHandsSettings::withExtension (f, "syx"), b); });
             }
             else if (r >= 320 && r < 324) pr.resetBankToFactory (r - 320);
             else if (r == 330) ed.openSaveDrum();
@@ -2347,7 +2349,7 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
                     if (safe != nullptr) safe->popup ("SysEx", safe->proc.importSysexFile (f, safe->proc.getCurrentProgram() / FM9Processor::bankSize) ? "Voice loaded" : "Not a DX7 file");
                 });
             else if (r == 332)
-                syxChooser (true, "Save voice as DX7 SysEx", [safe] (const File& f) { if (safe != nullptr) safe->proc.exportVoice (f.withFileExtension ("syx")); });
+                syxChooser (true, "Save voice as DX7 SysEx", [safe] (const File& f) { if (safe != nullptr) safe->proc.exportVoice (NineHandsSettings::withExtension (f, "syx")); });
             else if (r == 333) ed.renameVoice();
             else if (r == 470) pr.setFxOrder ({ fm9::fxFilter, fm9::fxReverb, fm9::fxDelay, fm9::fxDrive, fm9::fxChorus, fm9::fxPhaser });
             else if (r == 471) ed.setParam ("delaySync", ed.getParam ("delaySync") > 0.5f ? 0.0f : 1.0f);
@@ -2384,7 +2386,7 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
                 {
                     const auto f = fc.getResult();
                     if (safe == nullptr || f == File()) return;
-                    const auto out = f.withFileExtension ("fm9skin");
+                    const auto out = NineHandsSettings::withExtension (f, "fm9skin");
                     safe->popup ("Skin", out.replaceWithText (safe->currentSkinJson (nm.isNotEmpty() ? nm : out.getFileNameWithoutExtension())) ? "Exported" : "Not saved");
                 });
             }
@@ -2408,7 +2410,7 @@ void FM9Editor::showContextMenu (const String& learnId, int ctl)
                 ed.chooser->launchAsync (FileBrowserComponent::saveMode | FileBrowserComponent::canSelectFiles | FileBrowserComponent::warnAboutOverwriting, [safe] (const FileChooser& fc)
                 {
                     if (safe == nullptr || fc.getResult() == File()) return;
-                    safe->popup ("NKS", safe->proc.exportNksPreset (-1, fc.getResult().withFileExtension ("nksf")) ? "Saved" : "Not saved");
+                    safe->popup ("NKS", safe->proc.exportNksPreset (-1, NineHandsSettings::withExtension (fc.getResult(), "nksf")) ? "Saved" : "Not saved");
                 });
             }
             else if (r == 622) { FM9Processor::nksUserFolder().createDirectory(); FM9Processor::nksUserFolder().startAsProcess(); }
@@ -2653,7 +2655,7 @@ void FM9Editor::midiMapAction (int r)
             [safe = Component::SafePointer<FM9Editor> (this)] (const FileChooser& fc)
             {
                 if (safe == nullptr || fc.getResult() == File()) return;
-                const auto f = fc.getResult().withFileExtension ("fm9midi");
+                const auto f = NineHandsSettings::withExtension (fc.getResult(), "fm9midi");
                 if (safe->proc.saveMidiMap (f)) safe->popup ("MIDI map saved", f.getFileNameWithoutExtension());
             });
     }
@@ -2731,7 +2733,7 @@ void FM9Editor::deleteUserSkin (const File& f)
 {
     // confirmation au style de FM-9 ; seuls les skins perso se suppriment (les coloris de la FM-1 restent)
     const auto nm = f.getFileNameWithoutExtension();
-    auto* c = new FM9Confirm (med, bold, "Delete " + nm + "?", "This skin preset is removed from this computer. The FM-1 colors stay available.", "Delete");
+    auto* c = new FM9Confirm (med, bold, "Delete " + nm + "?", "This skin preset is removed from this computer. The factory colors stay available.", "Delete");
     c->onResult = [self = Component::SafePointer<FM9Editor> (this), f, nm] (bool ok)
     {
         if (self == nullptr || ! ok) return;

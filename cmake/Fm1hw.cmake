@@ -1,9 +1,9 @@
-# FM-9 : : fm1hw/ + third_party/fm1-emu, licence MIT), lie en bibliotheque statique.
+# FM-9 : moteur du firmware en Rust (fm1hw/ + third_party/fm1-emu, licence MIT), lie en bibliotheque statique.
 # Fournit la cible "fm1hw" a lier au plugin. macOS : binaire universel (arm64 + x86_64, lipo).
 find_program(CARGO cargo HINTS "$ENV{HOME}/.cargo/bin" "$ENV{USERPROFILE}/.cargo/bin")
 if(NOT CARGO)
   message(FATAL_ERROR
-    "Rust est introuvable (programme cargo) : FM-9 en a besoin pour.\n"
+    "Rust est introuvable (programme cargo) : FM-9 en a besoin pour son moteur de firmware.\n"
     "Installez-le une fois depuis https://rustup.rs (Windows : rustup-init.exe, choix par defaut 1), "
     "puis fermez et relancez votre outil de compilation (ou l'invite de commandes) avant de recompiler.")
 endif()

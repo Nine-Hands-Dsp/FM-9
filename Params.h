@@ -3,6 +3,7 @@
 #include <JuceHeader.h>
 #include "Dx7Patch.h"
 #include "ArpSeq.h"
+#include "NineHandsText.h"
 
 namespace fm9
 {
@@ -43,11 +44,14 @@ inline double delayDivBeats (int i)
     return b[juce::jlimit (0, 11, i)];
 }
 
+inline double filterHz (float v) { return 100.0 * std::pow (200.0, (double) v); }          // filtre : 100 Hz a 20 kHz
+
 inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
 {
     using namespace juce;
     AudioProcessorValueTreeState::ParameterLayout L;
     int version = 1;
+    namespace T = NineHandsText;                                // textes montres par le DAW : unites et decimales utiles
     const auto init = initVoice();
 
     for (int op = 1; op <= 6; ++op)
@@ -90,10 +94,10 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
         grp->addChild (std::make_unique<AudioParameterChoice> (ParameterID { "wheelDest", version }, "Mod Wheel Target", StringArray { "PITCH", "PITCH+AMP", "AMP" }, 0));
         grp->addChild (std::make_unique<AudioParameterInt> (ParameterID { "atRange", version }, "Aftertouch Range", 0, 99, 0));
         grp->addChild (std::make_unique<AudioParameterBool> (ParameterID { "adsrOn", version }, "ADSR", false));
-        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "attack", version }, "Attack", NormalisableRange<float> (0.001f, 5.0f, 0.0f, 0.35f), 0.005f));
-        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "decay", version }, "Decay", NormalisableRange<float> (0.01f, 5.0f, 0.0f, 0.35f), 0.3f));
-        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "sustain", version }, "Sustain", NormalisableRange<float> (0.0f, 1.0f), 1.0f));
-        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "release", version }, "Release", NormalisableRange<float> (0.01f, 8.0f, 0.0f, 0.35f), 0.3f));
+        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "attack", version }, "Attack", NormalisableRange<float> (0.001f, 5.0f, 0.0f, 0.35f), 0.005f, T::time (5.0f)));
+        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "decay", version }, "Decay", NormalisableRange<float> (0.01f, 5.0f, 0.0f, 0.35f), 0.3f, T::time (5.0f)));
+        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "sustain", version }, "Sustain", NormalisableRange<float> (0.0f, 1.0f), 1.0f, T::percent01()));
+        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "release", version }, "Release", NormalisableRange<float> (0.01f, 8.0f, 0.0f, 0.35f), 0.3f, T::time (8.0f)));
         L.add (std::move (grp));
     }
     {
@@ -101,13 +105,16 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
         const float defMix[6] { 1.0f, 0.5f, 0.5f, 0.6f, 0.3f, 0.3f };
         const float defA[6] { 0.75f, 0.3f, 0.3f, 0.4f, 0.55f, 0.5f };
         const float defB[6] { 0.2f, 0.5f, 0.5f, 0.6f, 0.35f, 0.5f };
-        for (int f = 0; f < 6; ++f)
+        const auto cutoff = T::with ([] (float v) { return T::hertz (filterHz (v)); },
+                                     [] (const String& t) { return (float) (std::log (jmax (1.0f, T::hertz (t)) / 100.0) / std::log (200.0)); });
+        for (int f = 0; f < 6; ++f)                    // ordre de FxId : 0 = filtre, 3 = drive
         {
             const String nm = String (fxLabels[f]).substring (0, 1) + String (fxLabels[f]).substring (1).toLowerCase();
             grp->addChild (std::make_unique<AudioParameterBool> (ParameterID { fxId (f, "on"), version }, nm + " On", false));
-            grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { fxId (f, "mix"), version }, nm + (f == fxDrive ? " Level" : " Mix"), NormalisableRange<float> (0, 1), defMix[f]));
-            grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { fxId (f, "a"), version }, nm + " " + String (fxALabels[f]).toLowerCase(), NormalisableRange<float> (0, 1), defA[f]));
-            grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { fxId (f, "b"), version }, nm + " " + String (fxBLabels[f]).toLowerCase(), NormalisableRange<float> (0, 1), defB[f]));
+            grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { fxId (f, "mix"), version }, nm + (f == 3 ? " Level" : " Mix"), NormalisableRange<float> (0, 1), defMix[f], T::percent01()));
+            grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { fxId (f, "a"), version }, nm + " " + fxALabels[f], NormalisableRange<float> (0, 1), defA[f],
+                                                                  f == 0 ? cutoff : T::percent01()));
+            grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { fxId (f, "b"), version }, nm + " " + fxBLabels[f], NormalisableRange<float> (0, 1), defB[f], T::percent01()));
         }
         grp->addChild (std::make_unique<AudioParameterChoice> (ParameterID { "filterType", version }, "Filter Type", StringArray { "LOW-PASS", "HIGH-PASS", "BAND-PASS" }, 0));
         grp->addChild (std::make_unique<AudioParameterChoice> (ParameterID { "reverbType", version }, "Reverb Type", StringArray { "ROOM", "HALL", "PLATE" }, 1));
@@ -115,14 +122,17 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
         grp->addChild (std::make_unique<AudioParameterChoice> (ParameterID { "delayDiv", version }, "Delay Division", delayDivNames(), 6));
         L.add (std::move (grp));
     }
+    // comme sur l'ecran : gate de 0 a 100 % de sa course, swing de 50 a 75 %
+    const auto gate = T::with ([] (float v) { return T::fixed ((v - 0.2) / 0.8 * 100.0, 0) + " %"; }, [] (const String& t) { return 0.2f + 0.008f * T::number (t); });
+    const auto swing = T::with ([] (float v) { return T::fixed (50.0 + v * 50.0, 0) + " %"; }, [] (const String& t) { return (T::number (t, 50.0f) - 50.0f) * 0.02f; });
     {
         auto grp = std::make_unique<AudioProcessorParameterGroup> ("arp", "Arpeggiator", "|");
         grp->addChild (std::make_unique<AudioParameterBool> (ParameterID { "arpOn", version }, "Arp On", false));
         grp->addChild (std::make_unique<AudioParameterChoice> (ParameterID { "arpMode", version }, "Arp Mode", Arpeggiator::modeNames(), 0));
         grp->addChild (std::make_unique<AudioParameterInt> (ParameterID { "arpOct", version }, "Arp Octaves", 1, 4, 1));
         grp->addChild (std::make_unique<AudioParameterChoice> (ParameterID { "arpRate", version }, "Arp Rate", rateNames(), 3));
-        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "arpGate", version }, "Arp Gate", NormalisableRange<float> (0.2f, 1.0f), 0.5f));
-        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "arpSwing", version }, "Arp Swing", NormalisableRange<float> (0.0f, 0.5f), 0.0f));
+        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "arpGate", version }, "Arp Gate", NormalisableRange<float> (0.2f, 1.0f), 0.5f, gate));
+        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "arpSwing", version }, "Arp Swing", NormalisableRange<float> (0.0f, 0.5f), 0.0f, swing));
         grp->addChild (std::make_unique<AudioParameterBool> (ParameterID { "arpLatch", version }, "Arp Latch", false));
         L.add (std::move (grp));
     }
@@ -133,8 +143,8 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
         grp->addChild (std::make_unique<AudioParameterBool> (ParameterID { "seqRec", version }, "Seq Rec", false));
         grp->addChild (std::make_unique<AudioParameterChoice> (ParameterID { "seqMode", version }, "Seq Mode", StringArray { "MONO", "POLY" }, 1));
         grp->addChild (std::make_unique<AudioParameterChoice> (ParameterID { "seqRate", version }, "Seq Rate", rateNames(), 3));
-        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "seqGate", version }, "Seq Gate", NormalisableRange<float> (0.2f, 1.0f), 0.5f));
-        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "seqSwing", version }, "Seq Swing", NormalisableRange<float> (0.0f, 0.5f), 0.0f));
+        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "seqGate", version }, "Seq Gate", NormalisableRange<float> (0.2f, 1.0f), 0.5f, gate));
+        grp->addChild (std::make_unique<AudioParameterFloat> (ParameterID { "seqSwing", version }, "Seq Swing", NormalisableRange<float> (0.0f, 0.5f), 0.0f, swing));
         grp->addChild (std::make_unique<AudioParameterInt> (ParameterID { "seqTrans", version }, "Seq Transpose", -24, 24, 0));
         grp->addChild (std::make_unique<AudioParameterInt> (ParameterID { "seqPattern", version }, "Seq Pattern", 1, 16, 1));
         grp->addChild (std::make_unique<AudioParameterInt> (ParameterID { "seqLen", version }, "Seq Steps", 1, 16, 16));

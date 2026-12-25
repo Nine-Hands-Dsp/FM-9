@@ -1,5 +1,10 @@
 # FM-9 - historique des modifications
 
+## 1.5.9 (25 déc. 2026)
+- Valeurs des réglages dans le DAW : temps de l'enveloppe en ms ou s, coupure du filtre en Hz, gate et swing comme sur l'écran, le reste en %. Elles s'affichaient en chiffres bruts à sept décimales.
+- Une valeur tapée dans le DAW est comprise telle qu'elle est affichée.
+- Noms des réglages d'effets dans le DAW avec une majuscule à chaque mot (« Filter Cutoff », « Distortion Level »).
+
 ## 1.5.8 (25 déc. 2026)
 - La liste des presets s'ouvre centrée sur le titre de l'écran.
 - Taille par défaut de la fenêtre : elle est gardée dans tous les cas (projet rouvert, chaîne ou preset rappelé), et les fenêtres déjà ouvertes la suivent.
